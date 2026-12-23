@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "tz.massai.pdfconvertorpro",
-        "sha256_cert_fingerprints": ["F1:54:21:7E:78:95:1D:EF:3E:89:6C:E4:F9:2A:03:C5:75:96:AF:08:F0:73:90:18:B5:D6:87:56:CA:00:DC:41"]
+        "package_name": "io.github.edwinmasai_collab.twa",
+        "sha256_cert_fingerprints": ["0D:D7:7C:96:79:6E:5A:7A:2B:87:A8:67:DC:86:F0:49:AC:6A:94:E9:4C:37:BF:6B:1D:19:18:12:DD:DF:8B:46"]
       }
     }]
