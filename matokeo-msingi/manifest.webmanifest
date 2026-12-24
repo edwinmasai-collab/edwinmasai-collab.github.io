@@ -1,0 +1,38 @@
+{
+ "name": "MASSAI PSS – Mfumo wa Matokeo (Shule za Msingi)",
+ "short_name": "MASSAI PSS",
+ "description": "Mfumo wa Kisasa wa Matokeo – Shule za Msingi (Darasa la I–VII). Designer: Edwin Brown Massai © 2026",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#070B10",
+ "theme_color": "#0B3A5C",
+ "lang": "sw",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ADVANCE RESULT SYSTEM FOR UPPER SECONDARY LEVEL",
+  "short_name": "ARS Matokeo",
+  "description": "Mfumo wa matokeo ya Kidato cha Tano na Sita - Edwin Brown Massai (c) 2026",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06152B",
+  "theme_color": "#0B2545",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

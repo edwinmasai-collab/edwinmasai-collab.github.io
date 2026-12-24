@@ -1,20 +1,78 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MASSAI APPS — Edwin Brown Massai</title>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1530"><title>MASSAI HUB — Mifumo yote ya Edwin Brown Massai</title>
+<meta name="description" content="MASSAI HUB: mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja.">
+<link rel="icon" href="massai-pro.png">
 <style>
-body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0b1530;color:#eef2ff}
-header{padding:28px 20px;text-align:center;background:linear-gradient(90deg,#1eb53a 0 33%,#fcd116 33% 36%,#000 36% 64%,#fcd116 64% 67%,#00a3dd 67%);}
-header h1{margin:0;font-size:1.6rem;background:#0b1530cc;display:inline-block;padding:10px 18px;border-radius:12px}
-main{max-width:900px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-a.card{display:flex;gap:14px;align-items:center;background:#13214a;border:1px solid #24356b;border-radius:16px;padding:16px;color:inherit;text-decoration:none}
-a.card:hover{border-color:#fcd116}
-a.card img{width:64px;height:64px;border-radius:50%}
-a.card b{display:block;font-size:1.02rem}a.card small{color:#a9b6dd}
-footer{text-align:center;color:#a9b6dd;font-size:.85rem;padding:24px 12px 36px}
+:root{--bg:#0b1530;--card:#13214a;--line:#24356b;--gold:#fcd116;--green:#1eb53a;--blue:#00a3dd;--txt:#eef2ff;--mut:#a9b6dd}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{position:relative;padding:34px 18px 26px;text-align:center;background:linear-gradient(100deg,#1eb53a 0 32%,#fcd116 32% 35%,#111 35% 65%,#fcd116 65% 68%,#00a3dd 68%);overflow:hidden}
+header .box{display:inline-block;background:#0b1530e6;border:1px solid #ffffff22;padding:16px 26px;border-radius:18px;box-shadow:0 14px 40px #0008;max-width:94%}
+header h1{margin:0;font-size:clamp(1.5rem,4vw,2.3rem);letter-spacing:1px}header h1 b{color:var(--gold)}
+header p{margin:6px 0 0;color:#d6defa;font-size:.95rem}
+.bar{max-width:1180px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1;min-width:220px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#0f1b3d;color:var(--txt);font-size:1rem;outline:none}
+.bar input:focus{border-color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:#0f1b3d;color:var(--mut);padding:9px 13px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.85rem}
+.tabs button.on{background:var(--gold);color:#1b1300;border-color:var(--gold)}
+main{max-width:1180px;margin:8px auto;padding:0 16px 10px}
+h2{font-size:1.05rem;margin:26px 4px 12px;color:var(--gold);letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,#16275a,#111d42);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.15s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 30px #0006}
+.top{display:flex;gap:13px;align-items:center}
+.ic{width:58px;height:58px;border-radius:16px;flex:0 0 58px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--c1,#2563eb),var(--c2,#0e7490));overflow:hidden;box-shadow:0 6px 16px #0007}
+.ic img{width:100%;height:100%;object-fit:cover}
+.top b{display:block;font-size:1rem;line-height:1.25}.top small{color:var(--mut);font-size:.82rem;line-height:1.35;display:block;margin-top:3px}
+.act{display:flex;gap:8px;margin-top:auto}
+.act a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:.85rem;padding:10px;border-radius:11px}
+.go{background:var(--gold);color:#1b1300}.apk{background:#0f1b3d;color:var(--txt);border:1px solid var(--line);flex:0 0 auto!important;padding:10px 14px!important}
+.apk:hover{border-color:var(--green)}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#1eb53a33;color:#7ee29a;margin-top:5px}
+.tag.off{background:#00a3dd33;color:#7fd6f5}
+.empty{color:var(--mut);padding:20px;text-align:center;display:none}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 12px 40px;border-top:1px solid #ffffff12;margin-top:30px}
+footer b{color:var(--txt)}
 </style></head><body>
-<header><h1>MASSAI APPS</h1></header>
-<main>
-  <a class="card" href="massai-pro/"><img src="massai-pro.png" alt=""><span><b>MASSAI PROFESSIONAL CONVERTOR</b><small>PDF • Scanner • Transcriber • Translator</small></span></a>
-</main>
-<footer>Edwin Brown Massai © 2026 — HATERS MAKE US PERFECT<br>WhatsApp +255 762 083 408 • Call/SMS +255 711 509 830 • edwinmasai@gmail.com</footer>
+<header><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
+<div class="bar"><input id="q" placeholder="🔎 Tafuta mfumo… (mf. matokeo, maktaba, ratiba)" autocomplete="off"><div class="tabs" id="tabs"></div></div>
+<main id="main"></main><div class="empty" id="empty">Hakuna mfumo unaolingana na utafutaji.</div>
+<footer><b>Edwin Brown Massai © 2026</b> — Mmiliki, Mbunifu na Mtengenezaji · HATERS MAKE US PERFECT<br>WhatsApp +255 762 083 408 · Simu +255 711 509 830 · +255 502 256 · edwinmasai@gmail.com</footer>
+<script>
+const CATS=[['shule','🏫 Usimamizi wa Shule'],['taaluma','📚 Taaluma na Ufundishaji'],['matokeo','📊 Matokeo na Mitihani'],['apps','📱 Apps Nyingine']];
+const A=[
+ ['shule','mradi-live/','MRADI LIVE','Ufuatiliaji wa mradi wa ujenzi: BOQ na uhalisia, kazi, fedha, hatua na picha','mradi-live/icon-192.png','downloads/MRADI_LIVE.apk',1],
+ ['shule','uripoti/','URIPOTI KIDATO CHA KWANZA','Taarifa ya uripoti wa kidato cha kwanza — shule na Halmashauri','uripoti/icon-192.png','downloads/URIPOTI_KIDATO_CHA_KWANZA.apk',1],
+ ['shule','maktaba/','SCHOOL LIBRARY','Mfumo wa maktaba na kuazimisha vitabu','maktaba/icon-192.png','downloads/SCHOOL_LIBRARY.apk',1],
+ ['shule','ssis/','SSIS — Taarifa za Shule','Secondary School\'s Information System na tathmini ya walimu (SQA)','ssis/icon-192.png','',1],
+ ['shule','michango/','MFUMO WA MICHANGO','Michango ya wanafunzi: fedha, chakula na vifaa','michango/icon-192.png','',1],
+ ['shule','brs/','MBRS — Bank Reconciliation','Ulinganisho wa benki wa kila mwezi (toleo tupu kwa shule yoyote)','brs/icons/icon-192.png','',0],
+ ['taaluma','timetable/','MASSAI TIMETABLE STUDIO','Ratiba ya shule: O-level, A-level na zote','timetable/icon-192.png','downloads/MASSAI_TIMETABLE_STUDIO.apk',1],
+ ['taaluma','lesson-plan/','LESSON PLAN STUDIO','Maandalio ya somo kwa mtaala wa umahiri','lesson-plan/icon-192.png','',1],
+ ['taaluma','scheme-of-work/','SCHEME OF WORK STUDIO','Azimio la kazi kwa kila somo na kidato','scheme-of-work/icon-192.png','',1],
+ ['taaluma','logbook/','LOGBOOK STUDIO','Log book za masomo','logbook/icon-192.png','',1],
+ ['taaluma','maandalio/','MFUMO WA KUANDAA MAANDALIO','Kuandaa maandalio ya masomo','📝','',0],
+ ['taaluma','exam-generator/','MASSAI EXAMINATION GENERATOR','Kutunga mitihani na maswali','🧪','',0],
+ ['taaluma','necta-archive/','MASSAI NECTA ARCHIVE','Fomu za NECTA na sitting plan','🗂️','',0],
+ ['matokeo','mirs/','MIRS — Interactive Results','Matokeo ya shule kwa walimu wengi, online na offline','mirs/icon.svg','',1],
+ ['matokeo','matokeo-olevel/','MRS — Matokeo O-Level','Matokeo ya elimu ya chini ya sekondari (Kidato I–IV)','matokeo-olevel/icon-192.png','',1],
+ ['matokeo','ars/','ARS — Advance Results','Matokeo ya kidato cha tano na sita','ars/icon.svg','',1],
+ ['matokeo','matokeo-msingi/','MASSAI PSS — Matokeo Msingi','Matokeo ya shule za msingi (Darasa I–VII)','matokeo-msingi/icon-192.png','',1],
+ ['matokeo','matokeo-wilaya/','MATOKEO YA WILAYA','Matokeo ya shule zote za sekondari za wilaya','🏛️','',0],
+ ['apps','massai-pro/','MASSAI PROFESSIONAL CONVERTOR','PDF · Scanner · Transcriber · Translator','massai-pro.png','',2],
+ ['apps','massai-mix/','MASSAI MIX DJ','DJ na kicheza muziki','🎧','',2],
+ ['apps','massai-archive/','MASSAI ARCHIVE PRO','Hifadhi ya nyaraka na maktaba binafsi','🗄️','',2],
+ ['apps','tripleafm/','TRIPLE A FM 88.5','App ya redio Triple A FM — Arusha','📻','',2]];
+const COL=[['#2563eb','#0e7490'],['#16a34a','#065f46'],['#f59e0b','#b45309'],['#db2777','#7e22ce'],['#0891b2','#1e3a8a']];
+let CAT='';const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+ document.getElementById('tabs').innerHTML=[['','Zote']].concat(CATS).map(([k,l])=>`<button class="${CAT===k?'on':''}" onclick="CAT='${k}';draw()">${l}</button>`).join('');
+ document.getElementById('main').innerHTML=CATS.filter(c=>!CAT||c[0]===CAT).map(([k,l])=>{const L=A.filter(a=>a[0]===k&&(!q||(a[2]+' '+a[3]).toLowerCase().includes(q)));n+=L.length;if(!L.length)return'';
+  return `<h2>${l} <small>${L.length}</small></h2><div class="grid">${L.map((a,i)=>{const [c1,c2]=COL[(i+k.length)%COL.length],img=/\.(png|svg)$/.test(a[4]);
+  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':''}</div></div>
+  <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}</div></div>`}).join('')}</div>`}).join('');
+ document.getElementById('empty').style.display=n?'none':'block';}
+document.getElementById('q').oninput=draw;draw();
+</script>
 </body></html>
