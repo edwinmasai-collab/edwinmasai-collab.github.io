@@ -1,24 +1,38 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "tz.massai.pdfconvertorpro",
-    "sha256_cert_fingerprints": ["F1:54:21:7E:78:95:1D:EF:3E:89:6C:E4:F9:2A:03:C5:75:96:AF:08:F0:73:90:18:B5:D6:87:56:CA:00:DC:41"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tz.massai.pdfconvertorpro",
+      "sha256_cert_fingerprints": [
+        "F1:54:21:7E:78:95:1D:EF:3E:89:6C:E4:F9:2A:03:C5:75:96:AF:08:F0:73:90:18:B5:D6:87:56:CA:00:DC:41"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.twa",
+      "sha256_cert_fingerprints": [
+        "AC:57:32:53:3C:CA:3D:DA:D4:64:FD:4B:F5:FF:53:F7:36:00:16:68:AB:A7:70:EC:A6:E3:28:25:94:FD:CC:E5"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tz.co.triplea.fm",
+      "sha256_cert_fingerprints": [
+        "23:E7:12:CF:F7:4F:EA:8B:F3:45:57:61:E5:6A:FC:96:1A:4D:E1:34:0C:25:68:87:97:C0:EE:41:C1:00:02:F5"
+      ]
+    }
   }
-},
-{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "io.github.edwinmasai_collab.twa",
-    "sha256_cert_fingerprints": ["0D:D7:7C:96:79:6E:5A:7A:2B:87:A8:67:DC:86:F0:49:AC:6A:94:E9:4C:37:BF:6B:1D:19:18:12:DD:DF:8B:46"]
-  }
-},
-{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "tz.co.triplea.fm",
-    "sha256_cert_fingerprints": ["23:E7:12:CF:F7:4F:EA:8B:F3:45:57:61:E5:6A:FC:96:1A:4D:E1:34:0C:25:68:87:97:C0:EE:41:C1:00:02:F5"]
-  }
-}]
+]
