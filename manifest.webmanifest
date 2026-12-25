@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "MASSAI HUB — Mifumo ya Edwin Brown Massai",
+  "short_name": "MASSAI HUB",
+  "description": "Mifumo yote ya shule, taaluma, matokeo na usimamizi mahali pamoja — Edwin Brown Massai © 2026",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1530",
+  "theme_color": "#0b1530",
+  "lang": "sw",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "/icons/hub-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/hub-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/hub-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/icons/hub-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Lesson Plan", "url": "/lesson-plan/", "icons": [{"src": "/icons/hub-192.png", "sizes": "192x192"}]},
+    {"name": "Scheme of Work", "url": "/scheme-of-work/", "icons": [{"src": "/icons/hub-192.png", "sizes": "192x192"}]},
+    {"name": "Matokeo (MIRS)", "url": "/mirs/", "icons": [{"src": "/icons/hub-192.png", "sizes": "192x192"}]},
+    {"name": "Uripoti Kidato cha Kwanza", "url": "/uripoti/", "icons": [{"src": "/icons/hub-192.png", "sizes": "192x192"}]}
+  ]
+}

@@ -2,7 +2,10 @@
 <html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1530"><title>MASSAI HUB — Mifumo yote ya Edwin Brown Massai</title>
 <meta name="description" content="MASSAI HUB: mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja.">
-<link rel="icon" href="massai-pro.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MASSAI HUB"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#0b1530;--card:#13214a;--line:#24356b;--gold:#fcd116;--green:#1eb53a;--blue:#00a3dd;--txt:#eef2ff;--mut:#a9b6dd}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
@@ -31,6 +34,9 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 .apk:hover{border-color:var(--green)}
 .tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#1eb53a33;color:#7ee29a;margin-top:5px}
 .tag.off{background:#00a3dd33;color:#7fd6f5}
+.inst{display:none;position:fixed;right:16px;bottom:16px;z-index:50;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px 12px 14px;background:linear-gradient(135deg,#1eb53a,#0e7a2c);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 14px 30px -12px #000c;font-family:inherit}
+.inst b{font-size:1.4rem}.inst small{display:block;font-weight:600;opacity:.85;font-size:.72rem;text-align:left}.inst.on{display:flex}
+.ios{position:fixed;inset:auto 12px 12px 12px;z-index:60;background:#fff;color:#111;border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -10px #000;display:none;font-size:.95rem}.ios.on{display:block}.ios button{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
 .empty{color:var(--mut);padding:20px;text-align:center;display:none}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 12px 40px;border-top:1px solid #ffffff12;margin-top:30px}
 footer b{color:var(--txt)}
@@ -38,6 +44,8 @@ footer b{color:var(--txt)}
 <header><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
 <div class="bar"><input id="q" placeholder="🔎 Tafuta mfumo… (mf. matokeo, maktaba, ratiba)" autocomplete="off"><div class="tabs" id="tabs"></div></div>
 <main id="main"></main><div class="empty" id="empty">Hakuna mfumo unaolingana na utafutaji.</div>
+<button class="inst" id="inst" onclick="installApp()"><b>📲</b><span>SAKINISHA APP<small>Install MASSAI HUB</small></span></button>
+<div class="ios" id="ios"><button onclick="this.parentNode.classList.remove('on')">✕</button><b>Kusakinisha kwenye iPhone/iPad:</b><br>1. Bonyeza kitufe cha <b>Share</b> (⬆) chini ya Safari.<br>2. Chagua <b>"Add to Home Screen"</b>.<br>3. Bonyeza <b>Add</b>. MASSAI HUB itakaa kama app.</div>
 <footer><b>Edwin Brown Massai © 2026</b> — Mmiliki, Mbunifu na Mtengenezaji · HATERS MAKE US PERFECT<br>WhatsApp +255 762 083 408 · Simu +255 711 509 830 · +255 502 256 · edwinmasai@gmail.com</footer>
 <script>
 const CATS=[['shule','🏫 Usimamizi wa Shule'],['taaluma','📚 Taaluma na Ufundishaji'],['matokeo','📊 Matokeo na Mitihani'],['apps','📱 Apps Nyingine']];
@@ -74,5 +82,11 @@ function draw(){const q=document.getElementById('q').value.trim().toLowerCase();
   <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}</div></div>`}).join('')}</div>`}).join('');
  document.getElementById('empty').style.display=n?'none':'block';}
 document.getElementById('q').oninput=draw;draw();
+let DP=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(!standalone)document.getElementById('inst').classList.add('on');});
+window.addEventListener('appinstalled',()=>{document.getElementById('inst').classList.remove('on');DP=null;});
+if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('inst').classList.add('on');
+async function installApp(){if(DP){DP.prompt();const r=await DP.userChoice;if(r.outcome==='accepted')document.getElementById('inst').classList.remove('on');DP=null;}else if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('ios').classList.add('on');else alert('Fungua menyu ya browser (⋮) kisha chagua "Install app" au "Add to Home screen".');}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 </script>
 </body></html>
