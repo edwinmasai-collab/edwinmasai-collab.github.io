@@ -2,7 +2,16 @@
 const {TwaManifest, TwaGenerator, ConsoleLog} = require('@bubblewrap/core');
 const A = JSON.parse(process.env.APP);
 (async () => {
-  const m = await TwaManifest.fromWebManifest(process.env.MFURL || A.mfurl || `https://edwinmasai-collab.github.io/${A.slug}/${A.mf}`);
+  const m = A.manual ? new TwaManifest({
+      packageId: A.pkg, host: A.manual.host, name: A.name, launcherName: A.short, display: 'standalone', orientation: 'default',
+      themeColor: A.manual.theme, themeColorDark: A.manual.theme, navigationColor: A.manual.theme, navigationColorDark: A.manual.theme,
+      navigationDividerColor: A.manual.theme, navigationDividerColorDark: A.manual.theme, backgroundColor: A.manual.theme,
+      enableNotifications: false, startUrl: A.manual.startUrl, iconUrl: A.manual.icon, maskableIconUrl: A.manual.icon,
+      splashScreenFadeOutDuration: 300, signingKey: {path: './android.keystore', alias: 'massai'}, appVersionName: '1.0.0', appVersionCode: 1,
+      shortcuts: [], generatorApp: 'bubblewrap-cli', webManifestUrl: 'https://edwinmasai-collab.github.io/results-analyzer/manifest.json',
+      fallbackType: 'customtabs', features: {}, alphaDependencies: {enabled: false}, enableSiteSettingsShortcut: true, isChromeOSOnly: false,
+      isMetaQuest: false, fullScopeUrl: 'https://' + A.manual.host + '/', minSdkVersion: 21, protocolHandlers: [], fileHandlers: [], displayOverride: []
+    }) : await TwaManifest.fromWebManifest(process.env.MFURL || A.mfurl || `https://edwinmasai-collab.github.io/${A.slug}/${A.mf}`);
   m.packageId = A.pkg;
   m.name = A.name;
   m.launcherName = A.short;
