@@ -34,5 +34,17 @@
         "23:E7:12:CF:F7:4F:EA:8B:F3:45:57:61:E5:6A:FC:96:1A:4D:E1:34:0C:25:68:87:97:C0:EE:41:C1:00:02:F5"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.transcriber",
+      "sha256_cert_fingerprints": [
+        "00:58:15:1F:74:27:2F:A9:AB:1D:F3:BB:94:D3:2B:79:5C:11:2A:A3:D4:F3:8D:DA:21:65:1D:2E:00:01:E6:AF"
+      ]
+    }
   }
 ]
