@@ -34,6 +34,16 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 .apk:hover{border-color:var(--green)}
 .tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#1eb53a33;color:#7ee29a;margin-top:5px}
 .tag.off{background:#00a3dd33;color:#7fd6f5}
+.upd{position:absolute;top:12px;right:12px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:999px;padding:9px 15px 9px 11px;background:#0b1530e6;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -10px #000;font-family:inherit;border:1px solid #ffffff33}
+.upd b{font-size:1.2rem}.upd span{font-size:.78rem;text-align:left;line-height:1.15}.upd small{display:block;font-weight:600;opacity:.8;font-size:.66rem}.upd i{position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff3b3b;display:none;box-shadow:0 0 0 2px #0b1530}.upd i.on{display:block}
+.upd.busy b{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.net{position:absolute;top:14px;left:12px;z-index:5;font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:999px;background:#0b1530e6;color:#fcd116;display:none}.net.on{display:inline-block}
+@media(max-width:560px){.upd span{display:none}.upd{padding:10px}.net{top:58px}}
+.off{display:inline-block;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#fcd11633;color:#fcd116;margin-left:4px}
+.prog{position:fixed;inset:0;background:#000a;z-index:70;display:grid;place-items:center;padding:16px}.prog>div{background:#13214a;border:1px solid var(--line);border-radius:18px;padding:18px 20px;width:min(520px,96vw);max-height:86vh;overflow:auto}
+.prog h3{margin:0 0 8px;color:var(--gold)}.prog .pb{height:10px;background:#0b1530;border-radius:99px;overflow:hidden;margin:10px 0}.prog .pb i{display:block;height:100%;background:linear-gradient(90deg,#1eb53a,#fcd116);width:0;transition:.3s}
+.prog ul{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--mut)}.prog li{padding:3px 0}.prog li b{color:#7ee29a}.prog li.x b{color:#ff8a8a}
+
 .inst{display:none;position:fixed;right:16px;bottom:16px;z-index:50;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px 12px 14px;background:linear-gradient(135deg,#1eb53a,#0e7a2c);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 14px 30px -12px #000c;font-family:inherit}
 .inst b{font-size:1.4rem}.inst small{display:block;font-weight:600;opacity:.85;font-size:.72rem;text-align:left}.inst.on{display:flex}
 .ios{position:fixed;inset:auto 12px 12px 12px;z-index:60;background:#fff;color:#111;border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -10px #000;display:none;font-size:.95rem}.ios.on{display:block}.ios button{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
@@ -41,7 +51,7 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 12px 40px;border-top:1px solid #ffffff12;margin-top:30px}
 footer b{color:var(--txt)}
 </style></head><body>
-<header><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
+<header><button class="upd" id="upd" onclick="hubUpdate()" title="Sasisha hub na mifumo yote; pakua kwa matumizi ya offline"><b>🔄</b><span>UPDATE HUB<small id="updS">Sasisha + offline</small></span><i id="updDot"></i></button><span class="net" id="net"></span><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
 <div class="bar"><input id="q" placeholder="🔎 Tafuta mfumo… (mf. matokeo, maktaba, ratiba)" autocomplete="off"><div class="tabs" id="tabs"></div></div>
 <main id="main"></main><div class="empty" id="empty">Hakuna mfumo unaolingana na utafutaji.</div>
 <button class="inst" id="inst" onclick="installApp()"><b>📲</b><span>SAKINISHA APP<small>Install MASSAI HUB</small></span></button>
@@ -81,10 +91,33 @@ function draw(){const q=document.getElementById('q').value.trim().toLowerCase();
  document.getElementById('tabs').innerHTML=[['','Zote']].concat(CATS).map(([k,l])=>`<button class="${CAT===k?'on':''}" onclick="CAT='${k}';draw()">${l}</button>`).join('');
  document.getElementById('main').innerHTML=CATS.filter(c=>!CAT||c[0]===CAT).map(([k,l])=>{const L=A.filter(a=>a[0]===k&&(!q||(a[2]+' '+a[3]).toLowerCase().includes(q)));n+=L.length;if(!L.length)return'';
   return `<h2>${l} <small>${L.length}</small></h2><div class="grid">${L.map((a,i)=>{const [c1,c2]=COL[(i+k.length)%COL.length],img=/\.(png|svg)$/.test(a[4]);
-  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':a[6]===3?'<span class="tag">🔐 Online · Password</span>':''}</div></div>
+  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':a[6]===3?'<span class="tag">🔐 Online · Password</span>':''}${OFF.has(a[1].replace(/\/$/,''))?'<span class="off">✔ Ipo offline</span>':''}</div></div>
   <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}</div></div>`}).join('')}</div>`}).join('');
  document.getElementById('empty').style.display=n?'none':'block';}
+let OFF=new Set();
 document.getElementById('q').oninput=draw;draw();
+const SLUGS=A.map(a=>a[1]).filter(u=>/^[a-z0-9-]+\/$/.test(u)&&!['massai-pro/','massai-mix/','massai-archive/','tripleafm/'].includes(u)).map(u=>u.slice(0,-1));
+async function offScan(){try{const ks=await caches.keys();OFF=new Set(SLUGS.filter(s=>ks.some(k=>k.startsWith('hub-'+s+'-')&&!k.endsWith('-img'))));draw();}catch(e){}}
+function netShow(){const n=document.getElementById('net');n.textContent=navigator.onLine?'':'📴 BILA MTANDAO — mifumo iliyopakuliwa inafanya kazi';n.classList.toggle('on',!navigator.onLine);}
+addEventListener('online',netShow);addEventListener('offline',netShow);netShow();
+async function verCheck(){try{const r=await fetch('/version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();const cur=localStorage.getItem('hub_v');document.getElementById('updDot').classList.toggle('on',cur!==j.v);document.getElementById('updS').textContent=cur===j.v?'Toleo '+j.v.slice(0,8):'Toleo jipya lipo';return j;}catch(e){return null;}}
+async function hubUpdate(){
+  const b=document.getElementById('upd');if(b.classList.contains('busy'))return;
+  if(!navigator.onLine){alert('Unahitaji mtandao ili kusasisha. / You need a connection to update.');return;}
+  if(!('serviceWorker' in navigator)){alert('Kivinjari hiki hakiwezi kuhifadhi mifumo kwa offline.');return;}
+  b.classList.add('busy');const j=await verCheck();
+  const box=document.createElement('div');box.className='prog';box.innerHTML='<div><h3>🔄 INASASISHA MASSAI HUB</h3><p style="margin:0;color:#d6defa;font-size:.88rem">Inapakua toleo jipya la hub na mifumo yote kwa matumizi ya <b>offline</b>…</p><div class="pb"><i id="pbi"></i></div><ul id="pl"></ul><p id="pd" style="text-align:right;margin:8px 0 0"></p></div>';document.body.appendChild(box);
+  const L=box.querySelector('#pl'),bar=box.querySelector('#pbi'),all=['/'].concat(SLUGS);let done=0,ok=0;
+  const step=(name,good)=>{done++;if(good)ok++;bar.style.width=(100*done/all.length)+'%';L.insertAdjacentHTML('afterbegin','<li class="'+(good?'':'x')+'"><b>'+(good?'✔':'✕')+'</b> '+name+'</li>');};
+  const wait=reg=>new Promise(res=>{const w=reg.installing||reg.waiting;if(!w)return res(true);const t=setTimeout(()=>res(true),30000);w.addEventListener('statechange',()=>{if(w.state==='activated'||w.state==='installed'){clearTimeout(t);res(true);}if(w.state==='redundant'){clearTimeout(t);res(false);}});});
+  const one=async s=>{const scope=s==='/'?'/':'/'+s+'/';try{let reg=await navigator.serviceWorker.getRegistration(scope);if(reg&&new URL(reg.scope).pathname!==scope)reg=null;if(!reg)reg=await navigator.serviceWorker.register(scope+'sw.js',{scope});else await reg.update();const g=await wait(reg);step(s==='/'?'MASSAI HUB':s,g);}catch(e){step(s+' ('+String(e.message).slice(0,40)+')',false);}};
+  const q=all.slice();await Promise.all([0,1,2,3].map(async()=>{while(q.length)await one(q.shift());}));
+  if(j)localStorage.setItem('hub_v',j.v);
+  box.querySelector('#pd').innerHTML='<b style="color:#7ee29a">Imekamilika: '+ok+'/'+all.length+'</b> &nbsp; <button class="upd" style="position:static;display:inline-flex" onclick="location.reload()"><b>↻</b><span>FUNGUA UPYA</span></button>';
+  b.classList.remove('busy');offScan();verCheck();
+}
+verCheck();offScan();
+
 let DP=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(!standalone)document.getElementById('inst').classList.add('on');});
 window.addEventListener('appinstalled',()=>{document.getElementById('inst').classList.remove('on');DP=null;});

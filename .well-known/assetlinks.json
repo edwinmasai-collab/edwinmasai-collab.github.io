@@ -46,5 +46,233 @@
         "00:58:15:1F:74:27:2F:A9:AB:1D:F3:BB:94:D3:2B:79:5C:11:2A:A3:D4:F3:8D:DA:21:65:1D:2E:00:01:E6:AF"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.mradi_live",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.uripoti",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.maktaba",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.ssis",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.michango",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.brs",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.timetable",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.lesson_plan",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.scheme_of_work",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.logbook",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.maandalio",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.exam_generator",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.necta_archive",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.mirs",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.matokeo_olevel",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.ars",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.matokeo_msingi",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.matokeo_wilaya",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.massai_mastering",
+      "sha256_cert_fingerprints": [
+        "D5:75:73:7C:4F:14:CD:60:9E:64:A7:54:B0:F3:4F:B3:29:29:F6:8E:B7:DF:35:B5:F0:E0:C3:CE:AC:07:28:DD"
+      ]
+    }
   }
 ]
