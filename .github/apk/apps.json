@@ -150,5 +150,22 @@
   "short": "MASTERING",
   "file": "MASSAI_MASTERING",
   "mf": "manifest.json"
+ },
+ {
+  "slug": "massai-pro",
+  "pkg": "io.github.edwinmasai_collab.massai_pro",
+  "name": "MASSAI PROFESSIONAL CONVERTOR",
+  "short": "MASSAI PRO",
+  "file": "MASSAI_PRO_CONVERTOR",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "results-analyzer",
+  "pkg": "io.github.edwinmasai_collab.results_analyzer",
+  "name": "MASSAI RESULTS ANALYZER",
+  "short": "RESULTS",
+  "file": "MASSAI_RESULTS_ANALYZER",
+  "mf": "manifest.json",
+  "mfurl": "https://massai-matokeo.edwinmasai.workers.dev/manifest.json"
  }
 ]

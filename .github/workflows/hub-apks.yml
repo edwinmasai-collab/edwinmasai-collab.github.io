@@ -9,6 +9,7 @@ permissions:
 env:
   VCODE: '1'
   VNAME: '1.0.0'
+  ONLY: 'massai-pro,results-analyzer'   # acha wazi '' kujenga mifumo yote
 jobs:
   setup:
     runs-on: ubuntu-latest
@@ -17,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: m
-        run: echo "apps=$(jq -c . .github/apk/apps.json)" >> $GITHUB_OUTPUT
+        run: |
+          if [ -n "$ONLY" ]; then F=$(jq -c --arg o "$ONLY" '[.[] | select(.slug as $s | ($o|split(",")) | index($s))]' .github/apk/apps.json); else F=$(jq -c . .github/apk/apps.json); fi
+          echo "apps=$F" >> $GITHUB_OUTPUT
   build:
     needs: setup
     runs-on: ubuntu-latest
@@ -34,7 +37,7 @@ jobs:
         with: {node-version: '20'}
       - name: Subiri manifest iwe hewani (GitHub Pages)
         run: |
-          U="https://edwinmasai-collab.github.io/${{ matrix.app.slug }}/${{ matrix.app.mf }}"
+          U="${{ matrix.app.mfurl }}"; [ -z "$U" ] && U="https://edwinmasai-collab.github.io/${{ matrix.app.slug }}/${{ matrix.app.mf }}"
           for i in $(seq 1 60); do
             if curl -sf "$U" | grep -q '"scope"'; then echo "tayari: $U"; exit 0; fi
             echo "inasubiri ($i) $U"; sleep 15
