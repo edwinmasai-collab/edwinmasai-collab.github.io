@@ -32,6 +32,7 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 .act a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:.85rem;padding:10px;border-radius:11px}
 .go{background:var(--gold);color:#1b1300}.apk{background:#0f1b3d;color:var(--txt);border:1px solid var(--line);flex:0 0 auto!important;padding:10px 14px!important}
 .apk:hover{border-color:var(--green)}
+.act a{white-space:nowrap}.act:has(.apk+.apk){gap:6px}.act:has(.apk+.apk) a{padding:10px 7px!important;font-size:.8rem}
 .tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#1eb53a33;color:#7ee29a;margin-top:5px}
 .tag.off{background:#00a3dd33;color:#7fd6f5}
 .upd{position:absolute;top:12px;right:12px;z-index:5;display:flex;align-items:center;gap:8px;border-radius:999px;padding:9px 15px 9px 11px;background:#0b1530e6;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -10px #000;font-family:inherit;border:1px solid #ffffff33}
@@ -82,6 +83,7 @@ const A=[
  ['apps','transcriber/','MASSAI TRANSCRIBER','Sauti au video kuwa maandishi: Kiswahili, English — Word, TXT, SRT','transcriber/icon-192.png','downloads/MASSAI_TRANSCRIBER.apk',1],
  ['apps','massai-pro/','MASSAI PROFESSIONAL CONVERTOR','PDF · Scanner · Transcriber · Translator','massai-pro.png','downloads/MASSAI_PROFESSIONAL_CONVERTOR.apk',2],
  ['apps','massai-mix/','MASSAI MIX DJ','DJ na kicheza muziki','🎧','',2],
+ ['apps','massai-mix/player/','MASSAI VIDEO PLAYER','Video na sauti za aina zote (MP4, MKV, AVI, WMV…): subtitle, orodha, kuendelea ulipoishia, EQ — simu na PC','massai-mix/player/assets/icon-192.png','https://github.com/edwinmasai-collab/massai-mix/releases/download/vplayer-apk-latest/MASSAI_VIDEO_PLAYER.apk',1,'https://github.com/edwinmasai-collab/massai-mix/releases/download/vplayer-pc-latest/MASSAI_VIDEO_PLAYER_PC.zip'],
  ['apps','massai-mastering/','MASSAI MASTERING','Kuboresha na kumaster nyimbo: bass, uwazi, stereo — kumbi, redio na mitandaoni','massai-mastering/icon-192.png','downloads/MASSAI_MASTERING.apk',0],
  ['apps','massai-archive/','MASSAI ARCHIVE PRO','Hifadhi ya nyaraka na maktaba binafsi','🗄️','',2],
  ['apps','tripleafm/','TRIPLE A FM 88.5','App ya redio Triple A FM — Arusha','📻','',2]];
@@ -92,7 +94,7 @@ function draw(){const q=document.getElementById('q').value.trim().toLowerCase();
  document.getElementById('main').innerHTML=CATS.filter(c=>!CAT||c[0]===CAT).map(([k,l])=>{const L=A.filter(a=>a[0]===k&&(!q||(a[2]+' '+a[3]).toLowerCase().includes(q)));n+=L.length;if(!L.length)return'';
   return `<h2>${l} <small>${L.length}</small></h2><div class="grid">${L.map((a,i)=>{const [c1,c2]=COL[(i+k.length)%COL.length],img=/\.(png|svg)$/.test(a[4]);
   return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':a[6]===3?'<span class="tag">🔐 Online · Password</span>':''}${OFF.has(a[1].replace(/\/$/,''))?'<span class="off">✔ Ipo offline</span>':''}</div></div>
-  <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}</div></div>`}).join('')}</div>`}).join('');
+  <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}${a[7]?`<a class="apk" href="${a[7]}" title="Pakua programu ya PC (Windows)">💻 EXE</a>`:''}</div></div>`}).join('')}</div>`}).join('');
  document.getElementById('empty').style.display=n?'none':'block';}
 let OFF=new Set();
 document.getElementById('q').oninput=draw;draw();
