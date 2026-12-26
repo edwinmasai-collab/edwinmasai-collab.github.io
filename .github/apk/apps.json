@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "mradi-live",
+  "pkg": "io.github.edwinmasai_collab.mradi_live",
+  "name": "MRADI LIVE",
+  "short": "MRADI LIVE",
+  "file": "MRADI_LIVE",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "uripoti",
+  "pkg": "io.github.edwinmasai_collab.uripoti",
+  "name": "URIPOTI KIDATO CHA KWANZA",
+  "short": "URIPOTI",
+  "file": "URIPOTI_KIDATO_CHA_KWANZA",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "maktaba",
+  "pkg": "io.github.edwinmasai_collab.maktaba",
+  "name": "SCHOOL LIBRARY",
+  "short": "MAKTABA",
+  "file": "SCHOOL_LIBRARY",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "ssis",
+  "pkg": "io.github.edwinmasai_collab.ssis",
+  "name": "SSIS — Taarifa za Shule",
+  "short": "SSIS",
+  "file": "SSIS",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "michango",
+  "pkg": "io.github.edwinmasai_collab.michango",
+  "name": "MFUMO WA MICHANGO",
+  "short": "MICHANGO",
+  "file": "MICHANGO",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "brs",
+  "pkg": "io.github.edwinmasai_collab.brs",
+  "name": "MBRS — Bank Reconciliation",
+  "short": "MBRS",
+  "file": "MBRS_BANK_RECONCILIATION",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "timetable",
+  "pkg": "io.github.edwinmasai_collab.timetable",
+  "name": "MASSAI TIMETABLE STUDIO",
+  "short": "TIMETABLE",
+  "file": "MASSAI_TIMETABLE_STUDIO",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "lesson-plan",
+  "pkg": "io.github.edwinmasai_collab.lesson_plan",
+  "name": "LESSON PLAN STUDIO",
+  "short": "LESSON PLAN",
+  "file": "LESSON_PLAN_STUDIO",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "scheme-of-work",
+  "pkg": "io.github.edwinmasai_collab.scheme_of_work",
+  "name": "SCHEME OF WORK STUDIO",
+  "short": "SCHEME",
+  "file": "SCHEME_OF_WORK_STUDIO",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "logbook",
+  "pkg": "io.github.edwinmasai_collab.logbook",
+  "name": "LOGBOOK STUDIO",
+  "short": "LOGBOOK",
+  "file": "LOGBOOK_STUDIO",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "maandalio",
+  "pkg": "io.github.edwinmasai_collab.maandalio",
+  "name": "MFUMO WA KUANDAA MAANDALIO",
+  "short": "MAANDALIO",
+  "file": "MAANDALIO",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "exam-generator",
+  "pkg": "io.github.edwinmasai_collab.exam_generator",
+  "name": "MASSAI EXAMINATION GENERATOR",
+  "short": "EXAM GEN",
+  "file": "MASSAI_EXAMINATION_GENERATOR",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "necta-archive",
+  "pkg": "io.github.edwinmasai_collab.necta_archive",
+  "name": "MASSAI NECTA ARCHIVE",
+  "short": "NECTA",
+  "file": "MASSAI_NECTA_ARCHIVE",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "mirs",
+  "pkg": "io.github.edwinmasai_collab.mirs",
+  "name": "MIRS — Interactive Results",
+  "short": "MIRS",
+  "file": "MIRS_MATOKEO",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "matokeo-olevel",
+  "pkg": "io.github.edwinmasai_collab.matokeo_olevel",
+  "name": "MRS — Matokeo O-Level",
+  "short": "MRS",
+  "file": "MRS_MATOKEO_OLEVEL",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "ars",
+  "pkg": "io.github.edwinmasai_collab.ars",
+  "name": "ARS — Advance Results",
+  "short": "ARS",
+  "file": "ARS_MATOKEO_ALEVEL",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "matokeo-msingi",
+  "pkg": "io.github.edwinmasai_collab.matokeo_msingi",
+  "name": "MASSAI PSS — Matokeo Msingi",
+  "short": "PSS",
+  "file": "MASSAI_PSS_MATOKEO_MSINGI",
+  "mf": "manifest.webmanifest"
+ },
+ {
+  "slug": "matokeo-wilaya",
+  "pkg": "io.github.edwinmasai_collab.matokeo_wilaya",
+  "name": "MATOKEO YA WILAYA",
+  "short": "MATOKEO W",
+  "file": "MATOKEO_YA_WILAYA",
+  "mf": "manifest.json"
+ },
+ {
+  "slug": "massai-mastering",
+  "pkg": "io.github.edwinmasai_collab.massai_mastering",
+  "name": "MASSAI MASTERING",
+  "short": "MASTERING",
+  "file": "MASSAI_MASTERING",
+  "mf": "manifest.json"
+ }
+]

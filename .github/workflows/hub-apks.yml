@@ -1,0 +1,72 @@
+name: MASSAI HUB APKs (zote, unsigned)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hub-apks.yml', '.github/apk/apps.json', '.github/apk/gen-app.js']
+permissions:
+  contents: write
+env:
+  VCODE: '1'
+  VNAME: '1.0.0'
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.m.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "apps=$(jq -c . .github/apk/apps.json)" >> $GITHUB_OUTPUT
+  build:
+    needs: setup
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        app: ${{ fromJson(needs.setup.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Subiri manifest iwe hewani (GitHub Pages)
+        run: |
+          U="https://edwinmasai-collab.github.io/${{ matrix.app.slug }}/${{ matrix.app.mf }}"
+          for i in $(seq 1 60); do
+            if curl -sf "$U" | grep -q '"scope"'; then echo "tayari: $U"; exit 0; fi
+            echo "inasubiri ($i) $U"; sleep 15
+          done; echo "manifest haijapatikana"; exit 1
+      - name: Tengeneza mradi wa Android
+        env:
+          APP: ${{ toJson(matrix.app) }}
+        run: |
+          mkdir build && cd build
+          npm init -y >/dev/null && npm i @bubblewrap/core >/dev/null
+          cp ../.github/apk/gen-app.js . && node gen-app.js
+      - name: Jenga APK
+        run: cd build/app && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q
+      - name: Hifadhi
+        run: |
+          mkdir out && cp build/app/app/build/outputs/apk/release/app-release-unsigned.apk "out/${{ matrix.app.file }}-unsigned.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.app.slug }}
+          path: out/
+  collect:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out, pattern: 'apk-*', merge-multiple: true}
+      - name: Weka kwenye tawi hub-apk-build
+        run: |
+          BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          cp $ANDROID_HOME/build-tools/$BT/lib/apksigner.jar out/
+          ls -la out > out/LIST.txt
+          cd out && git init -q && git checkout -q -b hub-apk-build && git add . \
+            && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "hub unsigned apks ($BT) run ${{ github.run_id }}" \
+            && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" hub-apk-build

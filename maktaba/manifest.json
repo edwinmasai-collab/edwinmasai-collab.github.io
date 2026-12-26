@@ -1,23 +1,33 @@
 {
+ "id": "/maktaba/",
  "name": "SCHOOL LIBRARY",
- "short_name": "LIBRARY",
- "description": "Maktaba ya shule \u2014 kuazimisha vitabu",
+ "short_name": "MAKTABA",
+ "description": "Maktaba ya shule — kuazimisha vitabu",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "orientation": "any",
  "background_color": "#0b1730",
  "theme_color": "#0b1730",
+ "lang": "sw",
  "icons": [
   {
    "src": "icon-192.png",
    "sizes": "192x192",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }

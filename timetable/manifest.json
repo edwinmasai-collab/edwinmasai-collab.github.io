@@ -1,1 +1,33 @@
-{"name": "MASSAI TIMETABLE STUDIO", "short_name": "TIMETABLE", "start_url": "./", "display": "standalone", "background_color": "#05281b", "theme_color": "#0F6B4A", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+{
+ "id": "/timetable/",
+ "name": "MASSAI TIMETABLE STUDIO",
+ "short_name": "TIMETABLE",
+ "description": "MASSAI TIMETABLE STUDIO — Edwin Brown Massai © 2026",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05281b",
+ "theme_color": "#0F6B4A",
+ "lang": "sw",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
