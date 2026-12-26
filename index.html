@@ -63,6 +63,7 @@ const A=[
  ['taaluma','maandalio/','MFUMO WA KUANDAA MAANDALIO','Kuandaa maandalio ya masomo','📝','',0],
  ['taaluma','exam-generator/','MASSAI EXAMINATION GENERATOR','Kutunga mitihani na maswali','🧪','',0],
  ['taaluma','necta-archive/','MASSAI NECTA ARCHIVE','Fomu za NECTA na sitting plan','🗂️','',0],
+ ['matokeo','https://massai-matokeo.edwinmasai.workers.dev/','MASSAI RESULTS ANALYZER','Uchambuzi wa matokeo ya NECTA: Darasa la 4 na la 7, Kidato cha 2, 4 na 6 — shule, halmashauri, mkoa na taifa','results-analyzer/icon-192.png','',3],
  ['matokeo','mirs/','MIRS — Interactive Results','Matokeo ya shule kwa walimu wengi, online na offline','mirs/icon.svg','',1],
  ['matokeo','matokeo-olevel/','MRS — Matokeo O-Level','Matokeo ya elimu ya chini ya sekondari (Kidato I–IV)','matokeo-olevel/icon-192.png','',1],
  ['matokeo','ars/','ARS — Advance Results','Matokeo ya kidato cha tano na sita','ars/icon.svg','',1],
@@ -79,7 +80,7 @@ function draw(){const q=document.getElementById('q').value.trim().toLowerCase();
  document.getElementById('tabs').innerHTML=[['','Zote']].concat(CATS).map(([k,l])=>`<button class="${CAT===k?'on':''}" onclick="CAT='${k}';draw()">${l}</button>`).join('');
  document.getElementById('main').innerHTML=CATS.filter(c=>!CAT||c[0]===CAT).map(([k,l])=>{const L=A.filter(a=>a[0]===k&&(!q||(a[2]+' '+a[3]).toLowerCase().includes(q)));n+=L.length;if(!L.length)return'';
   return `<h2>${l} <small>${L.length}</small></h2><div class="grid">${L.map((a,i)=>{const [c1,c2]=COL[(i+k.length)%COL.length],img=/\.(png|svg)$/.test(a[4]);
-  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':''}</div></div>
+  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':a[6]===3?'<span class="tag">🔐 Online · Password</span>':''}</div></div>
   <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}</div></div>`}).join('')}</div>`}).join('');
  document.getElementById('empty').style.display=n?'none':'block';}
 document.getElementById('q').oninput=draw;draw();
