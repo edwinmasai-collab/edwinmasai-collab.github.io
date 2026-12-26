@@ -59,7 +59,9 @@ jobs:
           npm init -y >/dev/null && npm i @bubblewrap/core >/dev/null
           cp ../.github/apk/gen-app.js . && node gen-app.js
       - name: Jenga APK
-        run: cd build/app && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q
+        run: |
+          mkdir -p out; cd build/app && chmod +x gradlew
+          set -o pipefail; ./gradlew assembleRelease --no-daemon 2>&1 | tail -150 | tee "../../out/build-${{ matrix.app.slug }}.log"
       - name: Hifadhi
         run: |
           mkdir out && cp build/app/app/build/outputs/apk/release/app-release-unsigned.apk "out/${{ matrix.app.file }}-unsigned.apk"
