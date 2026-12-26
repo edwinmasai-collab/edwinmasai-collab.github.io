@@ -1,14 +1,26 @@
 [
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "io.github.edwinmasai_collab.twa",
-      "sha256_cert_fingerprints": [
-        "AC:57:32:53:3C:CA:3D:DA:D4:64:FD:4B:F5:FF:53:F7:36:00:16:68:AB:A7:70:EC:A6:E3:28:25:94:FD:CC:E5"
-      ]
-    }
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "io.github.edwinmasai_collab.twa",
+   "sha256_cert_fingerprints": [
+    "AC:57:32:53:3C:CA:3D:DA:D4:64:FD:4B:F5:FF:53:F7:36:00:16:68:AB:A7:70:EC:A6:E3:28:25:94:FD:CC:E5"
+   ]
   }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "io.github.edwinmasai_collab.massai_pro",
+   "sha256_cert_fingerprints": [
+    "0B:4A:40:EE:A4:93:A4:18:F6:28:16:F9:E0:F5:D8:44:03:03:27:87:16:86:BD:4A:32:EC:44:4F:69:30:8C:0E"
+   ]
+  }
+ }
 ]
