@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASSAI TRANSCRIBER</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-64.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#26384a;--ink:#e8eef4;--mut:#93a4b5;--acc:#f2b632;--acc2:#2fb37a;--bad:#e5534b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:10px;background:var(--acc);color:#111;display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{margin:0;font-size:20px;letter-spacing:1px}
+.sub{color:var(--mut);font-size:13px}
+main{max-width:1050px;margin:0 auto;padding:18px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--acc);text-transform:uppercase;letter-spacing:.8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
+select,input[type=text]{background:#0c131b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;min-width:170px}
+button{background:#22344a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.2)}
+button.main{background:var(--acc);color:#111;border-color:var(--acc)}
+button.go{background:var(--acc2);border-color:var(--acc2);color:#fff}
+button.red{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;cursor:pointer;color:var(--mut)}
+.drop.on{border-color:var(--acc);color:var(--ink)}
+.drop b{color:var(--ink)}
+#player{width:100%;max-height:300px;margin-top:12px;display:none;border-radius:8px;background:#000}
+.bar{height:10px;background:#0c131b;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+#status{font-size:13px;color:var(--mut);margin-top:8px;min-height:18px}
+#segs{max-height:520px;overflow:auto;display:grid;gap:4px}
+.seg{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px}
+.seg:hover{background:#1c2a39}
+.seg.now{background:#24364a}
+.ts{flex:0 0 auto;font-family:Consolas,monospace;font-size:12px;color:var(--acc);background:#0c131b;border:1px solid var(--line);border-radius:6px;padding:3px 6px;cursor:pointer}
+.tx{flex:1;outline:none;line-height:1.55;font-size:15px}
+.tx:focus{background:#0c131b;border-radius:6px}
+.hide-ts .ts{display:none}
+.empty{color:var(--mut);text-align:center;padding:30px}
+.tip{font-size:12px;color:var(--mut);line-height:1.5}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px;border-top:1px solid var(--line);line-height:1.7}
+footer b{color:var(--acc)}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:10px">
+  <div>
+    <h1>MASSAI TRANSCRIBER</h1>
+    <div class="sub">Badilisha sauti au video kuwa maandishi — Kiswahili, English na lugha nyingine</div>
+  </div>
+  <a href="/" style="margin-left:auto;color:#f2b632;text-decoration:none;font-weight:700;border:1px solid #26384a;border-radius:8px;padding:8px 12px">⬅ MASSAI HUB</a>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Mipangilio</h2>
+    <div class="row">
+      <div><label>Lugha ya sauti</label>
+        <select id="lang">
+          <option value="swahili">Kiswahili</option>
+          <option value="english">English</option>
+          <option value="">Tambua yenyewe (Auto)</option>
+          <option value="french">Français</option>
+          <option value="arabic">العربية (Arabic)</option>
+        </select></div>
+      <div><label>Kazi</label>
+        <select id="task">
+          <option value="transcribe">Andika kama ilivyo (Transcribe)</option>
+          <option value="translate">Tafsiri kwenda English (Translate)</option>
+        </select></div>
+      <div><label>Ubora wa modeli</label>
+        <select id="model">
+          <option value="Xenova/whisper-tiny">Haraka sana (Tiny ~40MB)</option>
+          <option value="Xenova/whisper-base">Wastani (Base ~80MB)</option>
+          <option value="Xenova/whisper-small" selected>Bora — inashauriwa Kiswahili (Small ~250MB)</option>
+        </select></div>
+      <div><label>Injini</label>
+        <select id="device">
+          <option value="auto">Auto (GPU ikiwepo)</option>
+          <option value="wasm">CPU tu</option>
+        </select></div>
+    </div>
+    <p class="tip">Mara ya kwanza modeli inapakuliwa (internet inahitajika mara moja tu). Baada ya hapo inahifadhiwa kwenye kivinjari na kazi inafanyika ndani ya kompyuta yako — sauti yako haitumwi popote.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Weka sauti au video</h2>
+    <div id="drop" class="drop">
+      <b>Bofya hapa</b> kuchagua faili au liburute na kuliachia hapa<br>
+      <span class="tip">MP3, WAV, M4A, OGG, AAC, MP4, WEBM, MKV …</span>
+    </div>
+    <input id="file" type="file" accept="audio/*,video/*" hidden>
+    <div class="row" style="margin-top:12px">
+      <button id="recBtn">🎙️ Rekodi sauti sasa</button>
+      <span id="recInfo" class="tip"></span>
+    </div>
+    <video id="player" controls></video>
+    <div id="fname" class="tip" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Andika</h2>
+    <div class="row">
+      <button id="startBtn" class="main" disabled>▶ Anza kuandika</button>
+      <button id="stopBtn" class="red" disabled>■ Simamisha</button>
+    </div>
+    <div class="bar" style="margin-top:14px"><div id="prog"></div></div>
+    <div id="status">Chagua faili kwanza.</div>
+  </section>
+
+  <section class="card">
+    <h2>4. Maandishi</h2>
+    <div class="row" style="margin-bottom:12px">
+      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="showTs" checked> Onyesha muda</label>
+      <input type="text" id="title" placeholder="Kichwa cha maandishi (hiari)">
+      <button id="copyBtn">📋 Nakili</button>
+      <button id="txtBtn">⬇ TXT</button>
+      <button id="docBtn" class="go">⬇ Word (.doc)</button>
+      <button id="srtBtn">⬇ SRT (subtitles)</button>
+      <button id="clearBtn">🗑 Futa</button>
+    </div>
+    <div class="tip" style="margin-bottom:8px">Bofya muda kusikiliza sehemu hiyo. Bofya maneno kuyarekebisha moja kwa moja.</div>
+    <div id="segs"><div class="empty">Maandishi yataonekana hapa yakiendelea kuandikwa…</div></div>
+  </section>
+</main>
+
+<footer>
+  <b>MASSAI TRANSCRIBER</b> — HATERS MAKE US PERFECT<br>
+  WhatsApp: +255 762 083 408 · Call/SMS: +255 711 509 830 · +255 502 256 · edwinmasai@gmail.com<br>
+  Edwin Brown Massai © 2026
+</footer>
+
+<script>
+const TJS = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3';
+const SR = 16000;
+const $ = id => document.getElementById(id);
+
+/* ---------- speech engine (runs in a worker, falls back to main thread) ---------- */
+function makeHandler(post, TJS){
+  let asr = null, key = '';
+  return async function(m){
+    try{
+      if(m.type === 'load'){
+        if(asr && key === m.key){ post({type:'ready'}); return; }
+        asr = null;
+        const T = await import(TJS);
+        T.env.allowLocalModels = false;
+        const opts = { device: m.device, progress_callback: p => post({type:'dl', p}) };
+        opts.dtype = m.device === 'webgpu' ? {encoder_model:'fp32', decoder_model_merged:'q4'} : 'q8';
+        asr = await T.pipeline('automatic-speech-recognition', m.model, opts);
+        key = m.key; post({type:'ready'});
+      } else if(m.type === 'run'){
+        const o = { return_timestamps: true, task: m.task };
+        if(m.language) o.language = m.language;
+        const out = await asr(m.audio, o);
+        post({type:'result', idx:m.idx, out});
+      }
+    }catch(err){ post({type:'error', stage:m.type, msg:String((err && err.message) || err)}); }
+  };
+}
+
+let engine = null, onMsg = null;
+function getEngine(){
+  if(engine) return engine;
+  try{
+    const src = `const makeHandler = ${makeHandler.toString()};
+      const h = makeHandler(d => self.postMessage(d), ${JSON.stringify(TJS)});
+      self.onmessage = e => h(e.data);`;
+    const w = new Worker(URL.createObjectURL(new Blob([src], {type:'text/javascript'})), {type:'module'});
+    w.onmessage = e => onMsg && onMsg(e.data);
+    engine = { send: d => w.postMessage(d, d.audio ? [d.audio.buffer] : []), kind:'worker' };
+  }catch(e){
+    const h = makeHandler(d => setTimeout(() => onMsg && onMsg(d)), TJS);
+    engine = { send: d => h(d), kind:'main' };
+  }
+  return engine;
+}
+function call(msg, waitFor){
+  return new Promise((res, rej) => {
+    onMsg = d => {
+      if(d.type === 'dl'){ showDl(d.p); return; }
+      if(d.type === 'error'){ rej(new Error(d.msg)); return; }
+      if(d.type === waitFor) res(d);
+    };
+    getEngine().send(msg);
+  });
+}
+
+/* ---------- state ---------- */
+let mediaFile = null, segs = [], stopFlag = false, busy = false;
+const dlFiles = {};
+
+function setStatus(t){ $('status').textContent = t; }
+function setProg(p){ $('prog').style.width = Math.max(0, Math.min(100, p)) + '%'; }
+function showDl(p){
+  if(p.status === 'progress' && p.file){
+    dlFiles[p.file] = {l:p.loaded||0, t:p.total||0};
+    let l=0,t=0; for(const k in dlFiles){ l+=dlFiles[k].l; t+=dlFiles[k].t; }
+    if(t){ setProg(l/t*100); setStatus(`Inapakua modeli… ${(l/1048576).toFixed(1)} / ${(t/1048576).toFixed(1)} MB (mara ya kwanza tu)`); }
+  } else if(p.status === 'ready'){ setStatus('Modeli inaandaliwa…'); }
+}
+function fmt(s, srt){
+  s = Math.max(0, s||0);
+  const h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = Math.floor(s%60), ms = Math.round((s%1)*1000);
+  const p = n => String(n).padStart(2,'0');
+  if(srt) return `${p(h)}:${p(m)}:${p(sec)},${String(ms).padStart(3,'0')}`;
+  return (h ? h+':' : '') + p(m) + ':' + p(sec);
+}
+
+/* ---------- file input ---------- */
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+$('file').onchange = e => e.target.files[0] && pick(e.target.files[0]);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); };
+drop.ondragleave = () => drop.classList.remove('on');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); e.dataTransfer.files[0] && pick(e.dataTransfer.files[0]); };
+
+function pick(f){
+  mediaFile = f;
+  const v = $('player'); v.src = URL.createObjectURL(f); v.style.display = 'block';
+  v.style.maxHeight = (f.type||'').startsWith('audio') ? '60px' : '300px';
+  $('fname').textContent = `📁 ${f.name} — ${(f.size/1048576).toFixed(1)} MB`;
+  if(!$('title').value) $('title').value = f.name.replace(/\.[^.]+$/,'');
+  $('startBtn').disabled = false;
+  setStatus('Tayari. Bonyeza "Anza kuandika".'); setProg(0);
+}
+
+/* ---------- recording ---------- */
+let rec = null, recChunks = [], recT0 = 0, recTimer = null;
+$('recBtn').onclick = async () => {
+  if(rec && rec.state === 'recording'){ rec.stop(); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    rec = new MediaRecorder(stream); recChunks = [];
+    rec.ondataavailable = e => e.data.size && recChunks.push(e.data);
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); clearInterval(recTimer);
+      $('recBtn').textContent = '🎙️ Rekodi sauti sasa'; $('recInfo').textContent = '';
+      const type = rec.mimeType || 'audio/webm';
+      const ext = type.includes('ogg') ? 'ogg' : type.includes('mp4') ? 'm4a' : 'webm';
+      pick(new File(recChunks, `Rekodi_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.${ext}`, {type}));
+    };
+    rec.start(); recT0 = Date.now();
+    $('recBtn').textContent = '⏹ Maliza kurekodi';
+    recTimer = setInterval(() => { $('recInfo').innerHTML = `<span class="rec-dot"></span>Inarekodi… ${fmt((Date.now()-recT0)/1000)}`; }, 500);
+  }catch(e){ alert('Imeshindwa kufungua maikrofoni: ' + e.message); }
+};
+
+/* ---------- audio decoding & splitting ---------- */
+async function decode(file){
+  const ab = await file.arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC({sampleRate: SR});
+  const buf = await ctx.decodeAudioData(ab);
+  ctx.close && ctx.close();
+  const n = buf.length, ch = buf.numberOfChannels, out = new Float32Array(n);
+  for(let c=0; c<ch; c++){ const d = buf.getChannelData(c); for(let i=0;i<n;i++) out[i] += d[i]/ch; }
+  return out;
+}
+function split(a){
+  const out = [], max = 29*SR, min = 20*SR, win = Math.floor(SR*0.1);
+  let s = 0;
+  while(s < a.length){
+    if(a.length - s <= max){ out.push([s, a.length]); break; }
+    let best = s+max, bestE = Infinity;
+    for(let p = s+min; p+win <= s+max; p += win){
+      let e = 0; for(let i=p; i<p+win; i++) e += a[i]*a[i];
+      if(e < bestE){ bestE = e; best = p + (win>>1); }
+    }
+    out.push([s, best]); s = best;
+  }
+  return out;
+}
+function rms(a, s, e){ let t=0; for(let i=s;i<e;i++) t+=a[i]*a[i]; return Math.sqrt(t/Math.max(1,e-s)); }
+
+/* ---------- transcription ---------- */
+$('startBtn').onclick = run;
+$('stopBtn').onclick = () => { stopFlag = true; setStatus('Inasimamisha baada ya sehemu hii…'); };
+
+async function run(){
+  if(!mediaFile || busy) return;
+  busy = true; stopFlag = false;
+  $('startBtn').disabled = true; $('stopBtn').disabled = false;
+  segs = []; render();
+  try{
+    setStatus('Inasoma sauti kutoka kwenye faili…'); setProg(2);
+    let audio;
+    try{ audio = await decode(mediaFile); }
+    catch(e){ throw new Error('Faili hili halikusomeka. Jaribu MP3/WAV/MP4 au kivinjari cha Chrome.'); }
+    const dur = audio.length / SR;
+
+    let device = $('device').value;
+    if(device === 'auto') device = navigator.gpu ? 'webgpu' : 'wasm';
+    const model = $('model').value;
+    setStatus('Inaandaa modeli…');
+    try{ await call({type:'load', model, device, key:model+device}, 'ready'); }
+    catch(e){
+      if(device === 'webgpu'){ device = 'wasm'; setStatus('GPU imeshindikana, inatumia CPU…');
+        await call({type:'load', model, device, key:model+device}, 'ready'); }
+      else throw e;
+    }
+
+    const parts = split(audio), t0 = Date.now();
+    const language = $('lang').value || null, task = $('task').value;
+    for(let i=0; i<parts.length; i++){
+      if(stopFlag) break;
+      const [s, e] = parts[i], off = s/SR;
+      const done = i/parts.length;
+      const eta = i ? ((Date.now()-t0)/i*(parts.length-i)/1000) : 0;
+      setProg(done*100);
+      setStatus(`Inaandika sehemu ${i+1} kati ya ${parts.length} (${fmt(off)} / ${fmt(dur)})` + (i ? ` — imebaki takriban ${fmt(eta)}` : '') + (device==='webgpu' ? ' · GPU' : ' · CPU'));
+      if(rms(audio, s, e) < 0.004) continue; // ukimya mtupu
+      const piece = audio.slice(s, e);
+      const r = await call({type:'run', audio:piece, language, task, idx:i}, 'result');
+      const chunks = (r.out && r.out.chunks && r.out.chunks.length) ? r.out.chunks
+                   : [{timestamp:[0, (e-s)/SR], text:(r.out && r.out.text) || ''}];
+      for(const c of chunks){
+        const text = (c.text||'').trim();
+        if(!text) continue;
+        const a = off + ((c.timestamp && c.timestamp[0]) || 0);
+        const b = off + ((c.timestamp && c.timestamp[1] != null) ? c.timestamp[1] : (e-s)/SR);
+        segs.push({s:a, e:Math.max(a, b), t:text});
+      }
+      render(true);
+    }
+    setProg(100);
+    const secs = ((Date.now()-t0)/1000).toFixed(0);
+    setStatus(stopFlag ? `Imesimamishwa. Sehemu zilizoandikwa: ${segs.length}.` : `✅ Imekamilika! Dakika ${fmt(dur)} za sauti zimeandikwa kwa sekunde ${secs}.`);
+  }catch(err){
+    setStatus('❌ Hitilafu: ' + err.message + ' (Hakikisha una internet mara ya kwanza ili kupakua modeli.)');
+  }
+  busy = false; $('startBtn').disabled = false; $('stopBtn').disabled = true;
+}
+
+/* ---------- display ---------- */
+function render(scroll){
+  const box = $('segs');
+  if(!segs.length){ box.innerHTML = '<div class="empty">Maandishi yataonekana hapa yakiendelea kuandikwa…</div>'; return; }
+  box.innerHTML = '';
+  segs.forEach((g, i) => {
+    const d = document.createElement('div'); d.className = 'seg'; d.dataset.i = i;
+    const ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = fmt(g.s);
+    ts.onclick = () => { const v = $('player'); v.currentTime = g.s; v.play(); };
+    const tx = document.createElement('div'); tx.className = 'tx'; tx.contentEditable = true; tx.textContent = g.t;
+    tx.oninput = () => { g.t = tx.textContent; };
+    d.append(ts, tx); box.append(d);
+  });
+  if(scroll) box.scrollTop = box.scrollHeight;
+}
+$('showTs').onchange = e => $('segs').classList.toggle('hide-ts', !e.target.checked);
+$('player').ontimeupdate = () => {
+  const t = $('player').currentTime;
+  document.querySelectorAll('.seg').forEach(d => {
+    const g = segs[d.dataset.i]; d.classList.toggle('now', g && t >= g.s && t < g.e);
+  });
+};
+
+/* ---------- export ---------- */
+function paragraphs(){
+  const out = []; let cur = [], last = null;
+  for(const g of segs){
+    if(last !== null && (g.s - last > 1.5 || cur.join(' ').length > 700)){ out.push(cur.join(' ')); cur = []; }
+    cur.push(g.t.trim()); last = g.e;
+  }
+  if(cur.length) out.push(cur.join(' '));
+  return out;
+}
+function plain(){
+  if($('showTs').checked) return segs.map(g => `[${fmt(g.s)}] ${g.t.trim()}`).join('\n');
+  return paragraphs().join('\n\n');
+}
+function save(name, data, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], {type})); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function base(){ return ($('title').value || 'Maandishi').replace(/[^\w\- ]+/g,'').trim() || 'Maandishi'; }
+function need(){ if(!segs.length){ alert('Hakuna maandishi bado.'); return false; } return true; }
+
+$('copyBtn').onclick = async () => { if(!need()) return;
+  try{ await navigator.clipboard.writeText(plain()); setStatus('📋 Maandishi yamenakiliwa.'); }
+  catch(e){ alert('Imeshindwa kunakili.'); } };
+$('txtBtn').onclick = () => need() && save(base()+'.txt', '﻿' + ($('title').value ? $('title').value+'\n\n' : '') + plain(), 'text/plain;charset=utf-8');
+$('srtBtn').onclick = () => need() && save(base()+'.srt',
+  segs.map((g,i) => `${i+1}\n${fmt(g.s,1)} --> ${fmt(g.e,1)}\n${g.t.trim()}\n`).join('\n'), 'text/plain;charset=utf-8');
+$('docBtn').onclick = () => { if(!need()) return;
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const body = $('showTs').checked
+    ? segs.map(g => `<p><b style="color:#9a6b00">[${fmt(g.s)}]</b> ${esc(g.t.trim())}</p>`).join('')
+    : paragraphs().map(p => `<p>${esc(p)}</p>`).join('');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">
+  <style>body{font-family:"Times New Roman";font-size:12pt;line-height:1.5}h1{font-size:16pt;text-align:center}p{text-align:justify;margin:0 0 8pt}.f{font-size:9pt;color:#666;text-align:center;margin-top:20pt}</style></head>
+  <body><h1>${esc($('title').value || 'MAANDISHI')}</h1>${body}
+  <p class="f">Imeandikwa na MASSAI TRANSCRIBER — Edwin Brown Massai © 2026</p></body></html>`;
+  save(base()+'.doc', '﻿' + html, 'application/msword');
+};
+$('clearBtn').onclick = () => { if(segs.length && confirm('Futa maandishi yote?')){ segs = []; render(); } };
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
