@@ -166,6 +166,7 @@
   "short": "RESULTS",
   "file": "MASSAI_RESULTS_ANALYZER",
   "mf": "manifest.json",
-  "mfurl": "https://massai-matokeo.edwinmasai.workers.dev/manifest.json"
+  "mfurl": "https://massai-matokeo.edwinmasai.workers.dev/manifest.json",
+  "alt": "https://massai-matokeo.edwinmasai.workers.dev/manifest.webmanifest https://edwinmasai-collab.github.io/massai-results/manifest.json https://massai-matokeo.edwinmasai.workers.dev/"
  }
 ]

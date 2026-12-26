@@ -2,7 +2,7 @@
 const {TwaManifest, TwaGenerator, ConsoleLog} = require('@bubblewrap/core');
 const A = JSON.parse(process.env.APP);
 (async () => {
-  const m = await TwaManifest.fromWebManifest(A.mfurl || `https://edwinmasai-collab.github.io/${A.slug}/${A.mf}`);
+  const m = await TwaManifest.fromWebManifest(process.env.MFURL || A.mfurl || `https://edwinmasai-collab.github.io/${A.slug}/${A.mf}`);
   m.packageId = A.pkg;
   m.name = A.name;
   m.launcherName = A.short;

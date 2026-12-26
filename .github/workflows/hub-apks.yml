@@ -9,7 +9,7 @@ permissions:
 env:
   VCODE: '1'
   VNAME: '1.0.0'
-  ONLY: 'massai-pro,results-analyzer'   # acha wazi '' kujenga mifumo yote
+  ONLY: 'results-analyzer'   # acha wazi '' kujenga mifumo yote
 jobs:
   setup:
     runs-on: ubuntu-latest
@@ -36,15 +36,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
       - name: Subiri manifest iwe hewani (GitHub Pages)
+        id: mf
         run: |
-          U="${{ matrix.app.mfurl }}"; [ -z "$U" ] && U="https://edwinmasai-collab.github.io/${{ matrix.app.slug }}/${{ matrix.app.mf }}"
-          for i in $(seq 1 60); do
-            if curl -sf "$U" | grep -q '"scope"'; then echo "tayari: $U"; exit 0; fi
-            echo "inasubiri ($i) $U"; sleep 15
+          mkdir -p out
+          C="${{ matrix.app.mfurl }}"; [ -z "$C" ] && C="https://edwinmasai-collab.github.io/${{ matrix.app.slug }}/${{ matrix.app.mf }}"
+          C="$C ${{ matrix.app.alt }}"
+          for i in $(seq 1 40); do
+            for U in $C; do
+              B=$(curl -sL -m 20 -w '\nHTTP %{http_code} %{url_effective}' "$U" || true)
+              echo "== $U" >> out/probe-${{ matrix.app.slug }}.txt; echo "$B" | head -c 600 >> out/probe-${{ matrix.app.slug }}.txt; echo >> out/probe-${{ matrix.app.slug }}.txt
+              if echo "$B" | grep -q '"scope"'; then echo "tayari: $U"; echo "url=$U" >> $GITHUB_OUTPUT; exit 0; fi
+            done
+            [ $i -ge 3 ] && echo "$C" | grep -q workers.dev && break
+            echo "inasubiri ($i)"; sleep 15
           done; echo "manifest haijapatikana"; exit 1
       - name: Tengeneza mradi wa Android
         env:
           APP: ${{ toJson(matrix.app) }}
+          MFURL: ${{ steps.mf.outputs.url }}
         run: |
           mkdir build && cd build
           npm init -y >/dev/null && npm i @bubblewrap/core >/dev/null
@@ -55,6 +64,7 @@ jobs:
         run: |
           mkdir out && cp build/app/app/build/outputs/apk/release/app-release-unsigned.apk "out/${{ matrix.app.file }}-unsigned.apk"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: apk-${{ matrix.app.slug }}
           path: out/
