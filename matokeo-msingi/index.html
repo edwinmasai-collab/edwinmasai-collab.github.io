@@ -1236,15 +1236,15 @@ document.addEventListener('DOMContentLoaded', boot);
 const LSALT = 'MASSAI-MATOKEO-MSINGI-2026|Edwin.Brown.Massai|HATERS-MAKE-US-PERFECT';
 const B32C = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SRV = 'https://logbook-guard.edwinmasai.workers.dev';
-const OWNER_H = 'H1191382758-801763312';
+const OWNER_H = 'H1321225863-653628668';
 const OWNER_PHONE = '255762083408';
-const DEF_PW = { HEAD: '1234', ACAD: '2222', TCH: '1111' };
+const DEF_PW = { HEAD: 'Denisia', ACAD: 'Denisia', TCH: 'Denisia' };
 let ROLE = '';
 
 function acc() {
   if (!S.acc) S.acc = {};
   const a = S.acc;
-  if (!a.pw) a.pw = { HEAD: hashPw('1234'), ACAD: hashPw('2222'), TCH: hashPw('1111') };
+  if (!a.pw) a.pw = { HEAD: hashPw('Denisia'), ACAD: hashPw('Denisia'), TCH: hashPw('Denisia') };
   for (const k in DEF_PW) if (!a.pw[k]) a.pw[k] = hashPw(DEF_PW[k]);
   if (a.online == null) a.online = false;
   if (!a.used) a.used = [];
@@ -1327,7 +1327,7 @@ function showLogin() {
   ROLE = ''; acc();
   $('#main').innerHTML = ''; $('#tabs').innerHTML = ''; $('#clsbar').classList.add('hidden');
   const lg = $('#login'); lg.classList.remove('hidden');
-  const dflt = acc().pw.HEAD === hashPw('1234');
+  const dflt = acc().pw.HEAD === hashPw('Denisia');
   const notReg = acc().online && !acc().reg.done;
   lg.innerHTML = '<div class="lg-card"><div class="flag"><i></i><i></i><i></i><i></i><i></i></div><div class="lg-body">' +
     (S.logos.left || S.logos.right ? '<div class="lg-logos">' + (S.logos.left ? '<img src="' + S.logos.left + '">' : '<span></span>') + (S.logos.right ? '<img src="' + S.logos.right + '">' : '<span></span>') + '</div>' : '') +
@@ -1338,7 +1338,7 @@ function showLogin() {
     '<div class="lg-row"><label class="lg-l">\u{1F511} ' + L2('NENOSIRI', 'PASSWORD') + '</label><input type="password" id="lgPw" maxlength="20" autocomplete="current-password"></div>' +
     '<div class="lg-row"><button class="btn g big" id="lgGo" style="min-width:220px;justify-content:center">' + T('signin') + '</button></div>' +
     '<div class="lg-err" id="lgErr"></div><div class="lg-note">' + L2('Chagua nafasi yako, andika nenosiri kisha bofya INGIA (au Enter).', 'Choose your position, type the password, then click SIGN IN (or Enter).') +
-    (dflt ? ' ' + L2('Nenosiri la awali la MWALIMU MKUU ni 1234 – libadilishe kwenye ZANA.', 'The default HEAD TEACHER password is 1234 – change it in TOOLS.') : '') +
+    (dflt ? ' ' + L2('Nenosiri la awali la MWALIMU MKUU ni Denisia – libadilishe kwenye ZANA.', 'The default HEAD TEACHER password is Denisia – change it in TOOLS.') : '') +
     (notReg ? '<br><b style="color:var(--yel)">' + L2('Shule hii bado haijasajiliwa: bofya SAJILI / WASHA SHULE.', 'This school is not registered yet: click REGISTER / ACTIVATE.') + '</b>' : '') + '</div>' +
     '<div class="lg-btns"><button class="btn" id="lgReg">\u{1F4DD} ' + L2('SAJILI / WASHA SHULE', 'REGISTER / ACTIVATE') + '</button><button class="btn y" id="lgForgot">❓ ' + L2('UMESAHAU NENOSIRI', 'FORGOT PASSWORD') + '</button>' +
     '<button class="btn r" id="lgOwner">\u{1F451} ' + L2('MMILIKI MKUU', 'SYSTEM OWNER') + '</button><button class="btn ghost" id="lgLang">⇄ SW / EN</button><button class="btn g' + (window.canInstall && canInstall() ? '' : ' hidden') + '" id="lgInstall">\u2b07 ' + L2('SAKINISHA APP KWENYE KOMPYUTA', 'INSTALL AS APP') + '</button></div>' +
@@ -1441,7 +1441,7 @@ function openRegistration() {
     f('head', L2('MWALIMU MKUU – jina kamili', 'HEAD TEACHER – full name'), g.head || S.school.mkuu) + f('headPhone', L2('MWALIMU MKUU – simu', 'HEAD TEACHER – phone'), g.headPhone) +
     f('pw1', L2('MWALIMU MKUU – nenosiri (1–8)', 'HEAD TEACHER – password (1–8)'), '', 'password') + f('pw2', L2('Rudia nenosiri', 'Repeat password'), '', 'password') +
     f('acad', L2('MWALIMU WA TAALUMA – jina', 'ACADEMIC TEACHER – name'), g.acad) + f('acadPhone', L2('MWALIMU WA TAALUMA – simu', 'ACADEMIC TEACHER – phone'), g.acadPhone) +
-    f('pwA', L2('MWALIMU WA TAALUMA – nenosiri', 'ACADEMIC – password'), '2222') + f('pwT', L2('WALIMU – nenosiri', 'TEACHERS – password'), '1111') +
+    f('pwA', L2('MWALIMU WA TAALUMA – nenosiri', 'ACADEMIC – password'), 'Denisia') + f('pwT', L2('WALIMU – nenosiri', 'TEACHERS – password'), 'Denisia') +
     f('deo', L2('AFISA ELIMU – jina', 'EDUCATION OFFICER – name'), g.deo) + f('deoPhone', L2('AFISA ELIMU – simu', 'EDUCATION OFFICER – phone'), g.deoPhone) +
     '</div><div class="lg-err" id="rgErr"></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn ghost" id="rgBack">↩ ' + L2('RUDI', 'BACK') + '</button>' +
     '<button class="btn g big" id="rgOk">✔ ' + L2('KAMILISHA USAJILI', 'COMPLETE REGISTRATION') + '</button></div></div></div>';
@@ -1474,12 +1474,12 @@ function usersCard() {
   const lic = a.online ? (a.reg.done ? L2('MTANDAONI • LESENI: ', 'ONLINE • LICENCE: ') + kindName(a.lic.type) + ' – ' + expiryText(a.lic.expiry) : L2('MTANDAONI • HAIJASAJILIWA', 'ONLINE • NOT REGISTERED'))
     : L2('BILA MTANDAO (OFFLINE)', 'OFFLINE') + (a.reg.done ? ' • ' + L2('IMESAJILIWA', 'REGISTERED') : '');
   return '<div class="card"><h3 class="b">' + L2('◆  2.  WATUMIAJI, NENOSIRI NA LESENI', '◆  2.  USERS, PASSWORDS AND LICENCE') + '</h3>' +
-    '<p><span class="chip">' + L2('ALIYEINGIA', 'SIGNED IN AS') + '</span> <b>' + roleName(ROLE) + '</b>' + (a.pw.HEAD === hashPw('1234') ? ' <span class="chip" style="background:#ffe3c4">' + L2('nenosiri la awali 1234!', 'default password 1234!') + '</span>' : '') + '</p>' +
+    '<p><span class="chip">' + L2('ALIYEINGIA', 'SIGNED IN AS') + '</span> <b>' + roleName(ROLE) + '</b>' + (a.pw.HEAD === hashPw('Denisia') ? ' <span class="chip" style="background:#ffe3c4">' + L2('nenosiri la awali Denisia!', 'default password Denisia!') + '</span>' : '') + '</p>' +
     '<p><span class="chip">' + L2('MTANDAO / LESENI', 'ONLINE / LICENCE') + '</span> <b>' + esc(lic) + '</b></p>' +
     '<div class="row"><button class="btn" id="uPw">\u{1F511} ' + L2('BADILI NENOSIRI LANGU', 'CHANGE MY PASSWORD') + '</button>' +
     (isHeadOrOwner() ? '<button class="btn y" id="uRst">♻ ' + L2('REJESHA NENOSIRI LA MWALIMU', 'RESET A TEACHER PASSWORD') + '</button>' : '') +
     (canManage() ? '<button class="btn g" id="uReg">\u{1F4DD} ' + L2('SAJILI / HUISHA LESENI', 'REGISTER / RENEW LICENCE') + '</button>' : '') + '<button class="btn n" id="uOut">' + T('logout') + '</button></div>' +
-    '<p class="note">' + L2('Awali: MWALIMU MKUU 1234, MWALIMU WA TAALUMA 2222, MWALIMU 1111. Kila mtumiaji hubadili nenosiri lake (herufi 1 hadi 8).', 'Defaults: HEAD TEACHER 1234, ACADEMIC 2222, TEACHER 1111. Each user changes his/her own password (1 to 8 characters).') + '</p></div>';
+    '<p class="note">' + L2('Awali: wote Denisia (MWALIMU MKUU, MWALIMU WA TAALUMA, MWALIMU). Kila mtumiaji hubadili nenosiri lake (herufi 1 hadi 8).', 'Defaults: Denisia for all (HEAD TEACHER, ACADEMIC, TEACHER). Each user changes his/her own password (1 to 8 characters).') + '</p></div>';
 }
 function bindUsersCard(m) {
   $('#uPw', m).onclick = changeMyPassword;

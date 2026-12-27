@@ -1122,9 +1122,9 @@ const STORE = 'mfumo_michango_v2026';
 const LSALT = 'MASSAI-MICHANGO-2026|Edwin.Brown.Massai|HATERS-MAKE-US-PERFECT';
 const B32C = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SRV = 'https://logbook-guard.edwinmasai.workers.dev';
-const OWNER_H = 'H1191382758-801763312';
+const OWNER_H = 'H1321225863-653628668';
 const OWNER_PHONE = '255762083408';
-const DEF_PW = { HEAD: '1234', CHK: '2222' };
+const DEF_PW = { HEAD: 'Denisia', CHK: 'Denisia' };
 let ROLE = '';
 
 const $ = (q, el) => (el || document).querySelector(q);
@@ -1261,7 +1261,7 @@ function showLogin() {
   ROLE = ''; acc();
   $('#main').innerHTML = ''; $('#tabs').innerHTML = '';
   const lg = $('#login'); lg.classList.remove('hidden');
-  const a = acc(), dflt = a.pw.HEAD === hashPw('1234'), notReg = a.online && !a.reg.done;
+  const a = acc(), dflt = a.pw.HEAD === hashPw('Denisia'), notReg = a.online && !a.reg.done;
   lg.innerHTML = '<div class="lg-card"><div class="flag"><i></i><i></i><i></i><i></i><i></i></div><div class="lg-body">' +
     (S.logos.left || S.logos.right ? '<div class="lg-logos">' + (S.logos.left ? '<img src="' + S.logos.left + '">' : '<span></span>') + (S.logos.right ? '<img src="' + S.logos.right + '">' : '<span></span>') + '</div>' : '') +
     '<img class="lg-app" src="' + APP_LOGO + '" alt="">' + '<div class="lg-pmo">' + L2('JAMHURI YA MUUNGANO WA TANZANIA', 'THE UNITED REPUBLIC OF TANZANIA') + '</div><div class="lg-sm">' + L2('OFISI YA WAZIRI MKUU – TAMISEMI', "PRIME MINISTER'S OFFICE – RALG") + '</div>' +
@@ -1271,7 +1271,7 @@ function showLogin() {
     '<div class="lg-row"><label class="lg-l">🔑 ' + L2('NENOSIRI', 'PASSWORD') + '</label><input type="password" id="lgPw" maxlength="20" autocomplete="current-password"></div>' +
     '<div class="lg-row"><button class="btn g big" id="lgGo" style="min-width:220px;justify-content:center">➜  ' + L2('INGIA', 'SIGN IN') + '</button></div>' +
     '<div class="lg-err" id="lgErr"></div><div class="lg-note">' + L2('Chagua nafasi yako, andika nenosiri kisha bofya INGIA (au Enter). Mkuu wa Shule ndiye humpa Mwalimu wa Chakula nenosiri lake.', 'Choose your position, type the password and click SIGN IN (or Enter). The Head of School gives the Meal Teacher a password.') +
-    (dflt ? ' ' + L2('Nenosiri la awali: MKUU WA SHULE 1234, MWALIMU WA CHAKULA 2222 – yabadilishe kwenye ZANA.', 'Default passwords: HEAD 1234, MEAL TEACHER 2222 – change them in TOOLS.') : '') +
+    (dflt ? ' ' + L2('Nenosiri la awali: MKUU WA SHULE na MWALIMU WA CHAKULA ni Denisia – yabadilishe kwenye ZANA.', 'Default passwords: HEAD and MEAL TEACHER: Denisia – change them in TOOLS.') : '') +
     (notReg ? '<br><b style="color:var(--yel)">' + L2('Shule hii bado haijasajiliwa: bofya SAJILI / WASHA SHULE.', 'This school is not registered yet: click REGISTER / ACTIVATE.') + '</b>' : '') + '</div>' +
     '<div class="lg-btns"><button class="btn" id="lgReg">📝 ' + L2('SAJILI / WASHA SHULE', 'REGISTER / ACTIVATE') + '</button><button class="btn y" id="lgForgot">❓ ' + L2('UMESAHAU NENOSIRI', 'FORGOT PASSWORD') + '</button>' +
     '<button class="btn r" id="lgOwner">👑 ' + L2('MMILIKI MKUU', 'SYSTEM OWNER') + '</button><button class="btn ghost" id="lgLang">⇄ SW / EN</button><button class="btn g' + (window.canInstall && canInstall() ? '' : ' hidden') + '" id="lgInstall">⬇ ' + L2('SAKINISHA APP KWENYE KOMPYUTA', 'INSTALL AS APP') + '</button></div>' +
@@ -1299,7 +1299,7 @@ function enterAs(role) {
   S.ui.view = role === 'OWNER' ? 'owner' : 'mich';
   render();
   const n = MICH.loginNotice(); if (n) setTimeout(() => alertBox(n), 300);
-  else if (role === 'HEAD' && a.pw.HEAD === hashPw('1234')) toast(L2('Bado unatumia nenosiri la awali (1234). Libadili kwenye ZANA.', 'You still use the default password (1234). Change it in TOOLS.'), 'err');
+  else if (role === 'HEAD' && a.pw.HEAD === hashPw('Denisia')) toast(L2('Bado unatumia nenosiri la awali (Denisia). Libadili kwenye ZANA.', 'You still use the default password (Denisia). Change it in TOOLS.'), 'err');
   if (a.online) {
     serverPing('login').then(() => { if (a.blocked && role !== 'OWNER') { toast(licenceOK(), 'err'); showLogin(); } });
     const ex = a.lic.expiry; if (isHeadOrOwner() && ex && ex !== 'PERMANENT') { const d = Math.round((Date.parse(ex) - todayUTC()) / 86400000); if (d >= 0 && d <= 14) toast(L2('Leseni inaisha baada ya siku ', 'The licence ends in ') + d + ' (' + expiryText(ex) + ').', 'err'); }
@@ -1323,7 +1323,7 @@ async function changeMyPassword() {
 async function setTeacherPw() {
   if (!isHeadOrOwner()) return toast(L2('MKUU WA SHULE pekee anaweza kuweka nenosiri la Mwalimu wa Chakula.', 'Only the HEAD can set the Meal Teacher password.'), 'err');
   const m = S.mich && S.mich.teacher ? S.mich.teacher.name : '';
-  const p = await promptBox(roleName('CHK'), L2('Nenosiri JIPYA la ', 'NEW password for ') + (m || roleName('CHK')) + L2(' (herufi/namba 1 hadi 12; la awali ni 2222):', ' (1 to 12 characters; default 2222):'), '', 'text'); if (p == null || p === '') return;
+  const p = await promptBox(roleName('CHK'), L2('Nenosiri JIPYA la ', 'NEW password for ') + (m || roleName('CHK')) + L2(' (herufi/namba 1 hadi 12; la awali ni Denisia):', ' (1 to 12 characters; default Denisia):'), '', 'text'); if (p == null || p === '') return;
   if (p.length > 12) return toast(L2('Nenosiri liwe na herufi 1 hadi 12.', 'Password must be 1 to 12 characters.'), 'err');
   acc().pw.CHK = hashPw(p); save(true); alertBox(L2('Nenosiri la Mwalimu wa Chakula limewekwa: ', 'Meal Teacher password set: ') + p + L2('\nMpe ', '\nGive it to ') + (m || roleName('CHK')) + '.');
 }
@@ -1355,7 +1355,7 @@ function openRegistration() {
     f('head', L2('MKUU WA SHULE – jina kamili', 'HEAD – full name'), g.head) + f('headPhone', L2('MKUU WA SHULE – simu', 'HEAD – phone'), g.headPhone) +
     f('pw1', L2('MKUU WA SHULE – nenosiri', 'HEAD – password'), '', 'password') + f('pw2', L2('Rudia nenosiri', 'Repeat password'), '', 'password') +
     f('tch', L2('MWALIMU WA CHAKULA – jina', 'MEAL TEACHER – name'), (S.mich && S.mich.teacher && S.mich.teacher.name) || MICH.T_NAME) + f('tchPhone', L2('MWALIMU WA CHAKULA – simu', 'MEAL TEACHER – phone'), S.mich && S.mich.teacher ? S.mich.teacher.phone : '') +
-    f('pwT', L2('MWALIMU WA CHAKULA – nenosiri', 'MEAL TEACHER – password'), '2222') +
+    f('pwT', L2('MWALIMU WA CHAKULA – nenosiri', 'MEAL TEACHER – password'), 'Denisia') +
     '</div><div class="lg-err" id="rgErr"></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn ghost" id="rgBack">↩ ' + L2('RUDI', 'BACK') + '</button><button class="btn g big" id="rgOk">✔ ' + L2('KAMILISHA USAJILI', 'COMPLETE REGISTRATION') + '</button></div></div></div>';
   $('#rgBack').onclick = () => { if (ROLE) { lg.classList.add('hidden'); lg.innerHTML = ''; } else showLogin(); };
   $('#rgOk').onclick = async () => {
@@ -1411,10 +1411,10 @@ function vTools(m) {
   const a = acc();
   const lic = a.online ? (a.reg.done ? L2('MTANDAONI • LESENI: ', 'ONLINE • LICENCE: ') + kindName(a.lic.type) + ' – ' + expiryText(a.lic.expiry) : L2('MTANDAONI • HAIJASAJILIWA', 'ONLINE • NOT REGISTERED')) : L2('BILA MTANDAO (OFFLINE)', 'OFFLINE') + (a.reg.done ? ' • ' + L2('IMESAJILIWA', 'REGISTERED') : '');
   m.innerHTML = '<div class="card"><h3 class="b">' + L2('◆ WATUMIAJI, MANENOSIRI NA LESENI', '◆ USERS, PASSWORDS AND LICENCE') + '</h3>' +
-    '<p><span class="chip">' + L2('ALIYEINGIA', 'SIGNED IN AS') + '</span> <b>' + roleName(ROLE) + '</b>' + (a.pw.HEAD === hashPw('1234') ? ' <span class="chip" style="background:#ffe3c4">' + L2('Mkuu: nenosiri la awali 1234!', 'Head: default password 1234!') + '</span>' : '') + '</p>' +
+    '<p><span class="chip">' + L2('ALIYEINGIA', 'SIGNED IN AS') + '</span> <b>' + roleName(ROLE) + '</b>' + (a.pw.HEAD === hashPw('Denisia') ? ' <span class="chip" style="background:#ffe3c4">' + L2('Mkuu: nenosiri la awali Denisia!', 'Head: default password Denisia!') + '</span>' : '') + '</p>' +
     '<p><span class="chip">' + L2('MTANDAO / LESENI', 'ONLINE / LICENCE') + '</span> <b>' + esc(lic) + '</b></p>' +
     '<div class="row"><button class="btn" id="uPw">🔑 ' + L2('BADILI NENOSIRI LANGU', 'CHANGE MY PASSWORD') + '</button>' + (isHeadOrOwner() ? '<button class="btn y" id="uT">🔑 ' + L2('WEKA NENOSIRI LA MWALIMU WA CHAKULA', 'SET MEAL TEACHER PASSWORD') + '</button><button class="btn g" id="uReg">📝 ' + L2('SAJILI / HUISHA LESENI', 'REGISTER / RENEW LICENCE') + '</button>' : '') + '<button class="btn n" id="uOut">🔒 ' + L2('TOKA', 'SIGN OUT') + '</button></div>' +
-    '<p class="note">' + L2('Awali: MKUU WA SHULE 1234, MWALIMU WA CHAKULA 2222. Mkuu wa Shule ndiye humpa Mwalimu wa Chakula nenosiri. Mwalimu wa Chakula ndiye anayejaza taarifa; Mkuu wa Shule anaziona, anatoa maoni na kibali cha kuchapa.', 'Defaults: HEAD 1234, MEAL TEACHER 2222. The Head gives the Meal Teacher a password. The Meal Teacher fills the data; the Head views it, comments and gives printing permission.') + '</p></div>' +
+    '<p class="note">' + L2('Awali: MKUU WA SHULE na MWALIMU WA CHAKULA: Denisia. Mkuu wa Shule ndiye humpa Mwalimu wa Chakula nenosiri. Mwalimu wa Chakula ndiye anayejaza taarifa; Mkuu wa Shule anaziona, anatoa maoni na kibali cha kuchapa.', 'Defaults: HEAD and MEAL TEACHER: Denisia. The Head gives the Meal Teacher a password. The Meal Teacher fills the data; the Head views it, comments and gives printing permission.') + '</p></div>' +
     '<div class="card"><h3 class="g">' + L2('◆ NAKALA (BACKUP) NA KURUDISHA', '◆ BACKUP AND RESTORE') + '</h3><div class="row"><button class="btn g" id="bk">⬇ ' + L2('HIFADHI NAKALA (JSON)', 'DOWNLOAD BACKUP (JSON)') + '</button>' + (isHeadOrOwner() ? '<label class="btn y">⬆ ' + L2('RUDISHA NAKALA', 'RESTORE BACKUP') + '<input type="file" accept=".json,application/json" id="rs" hidden></label>' : '') +
     (ROLE === 'OWNER' ? '<button class="btn r" id="rst">⚠ ' + L2('FUTA MFUMO WOTE (mtengenezaji)', 'FACTORY RESET (developer)') + '</button>' : '') + '</div><p class="note">' + L2('Hifadhi: ', 'Storage: ') + ({ ls: 'localStorage', idb: 'IndexedDB', mem: L2('KUMBUKUMBU TU (haitadumu!)', 'MEMORY ONLY (will not persist!)') })[STORE_MODE] + '</p></div>';
   $('#uPw', m).onclick = changeMyPassword; if ($('#uT', m)) $('#uT', m).onclick = setTeacherPw; if ($('#uReg', m)) $('#uReg', m).onclick = () => openRegistration();

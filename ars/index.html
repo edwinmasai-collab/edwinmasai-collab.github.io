@@ -193,7 +193,7 @@ const HEADLINE = 'ADVANCE RESULT SYSTEM FOR UPPER SECONDARY LEVEL';
 const DESCR = 'Mfumo huu umetengenezwa mahususi kusaidia uchakataji wa matokeo ya wanafunzi wa kidato cha 5 na 6 kwa shule za sekondari ya juu Tanzania. Ni mfumo unaoweza kupokea mabadiliko yoyote ya haraka kwa mtumiaji. Ni matokeo ya kazi ya muda mrefu na makini. Kwa namna yoyote ile, hauruhusiwi kumiliki au kubadili chochote kwenye mfumo huu bila idhini ya mwenye nao.';
 const COPY = 'Edwin Brown Massai © 2026';
 const CONTACT = { email: 'edwinmasai@gmail.com', phone: '+255 686 502 256', wa: '+255 762 083 408 / 711 509 830', sms: '+255 711 509 830' };
-const OWNER_HASH = '1927097219-3254884274';
+const OWNER_HASH = '2913290084-2920630589';
 const STORE = 'ARS_HTML_DB_V1';
 /* kila faili lililotengenezwa kwa HIFADHI KAMA lina kitambulisho chake, hivyo data ya faili moja haichanganyiki na jingine */
 const EMB = embeddedDB();
@@ -279,7 +279,7 @@ function defaultDB() {
     subjects: { ts: 0, list: DEF_SUBJECTS.map(s => ({ code: s[0], name: s[1], type: s[2], group: s[3], use: s[4] ? 1 : 0 })) },
     combs: { ts: 0, list: DEF_COMBS.map(c => ({ code: c[0], group: c[1], s: [c[2], c[3], c[4]], active: c[5] })) },
     teachers: {}, students: { V: {}, VI: {} }, scores: {}, images: { ts: 0, nat: '', sch: '', stamp: '', sign: '' },
-    pw: hashStr('.'), logs: [], sync: { url: '', token: '', key: 'shule', last: 0, auto: 0 } };
+    pw: hashStr('Denisia'), logs: [], sync: { url: '', token: '', key: 'shule', last: 0, auto: 0 } };
 }
 let DB = defaultDB();
 const UI = { page: 'login', form: 'V', exam: 1, group: 0, subj: '', genMode: 3, genOrder: 1, repIdx: 0, user: '', calOff: 0, owner: false, msgs: null, pwShow: false, saveT: null };

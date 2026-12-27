@@ -1820,26 +1820,26 @@ function clearAll() {
     changePw() {
       if (GG.owner) return MG.okeyForm();
       const m = mdl(`<h3>🔑 BADILI NENOSIRI / CHANGE PASSWORD</h3><p class="mg-note">Nenosiri hili linatumika kwenye mifumo yote uliyoruhusiwa. / Used on all systems you are allowed.</p>
-        <label class="mg-f">Nenosiri la sasa / Current<input type=password id="cp0"></label><div class="mg-g2"><label class="mg-f">Jipya (4+) / New<input type=password id="cp1"></label><label class="mg-f">Rudia / Repeat<input type=password id="cp2"></label></div>
+        <label class="mg-f">Nenosiri la sasa / Current<input type=password id="cp0"></label><div class="mg-g2"><label class="mg-f">Jipya / New<input type=password id="cp1"></label><label class="mg-f">Rudia / Repeat<input type=password id="cp2"></label></div>
         <p class="mg-err" id="cpe"></p><div class="mg-row">${btn('HIFADHI / SAVE', 'MG.changePwGo()', 'g', '✔')}${btn('FUNGA', "this.closest('.mg-mdl').remove()", 'gr')}</div>`);
       q$('#cp0', m).focus();
     },
     async changePwGo() {
       const o = q$('#cp0').value, a = q$('#cp1').value, b = q$('#cp2').value, er = t => { q$('#cpe').textContent = t; };
-      if (!o) return er('Weka nenosiri la sasa.'); if (a.length < 4) return er('Nenosiri jipya liwe na herufi 4 au zaidi.'); if (a !== b) return er('Maneno mapya hayalingani.');
+      if (!o) return er('Weka nenosiri la sasa.'); if (a.length < 1) return er('Andika nenosiri jipya (alama 1 au zaidi).'); if (a !== b) return er('Maneno mapya hayalingani.');
       if (!GG.sid) return er('Unahitaji mtandao kubadili nenosiri.');
       try { await api('/lb/pin', { sid: GG.sid, old: o, pw: a }); GG.user.hn = await sha('C|' + normName(GG.user.name) + '|' + a); GG.user.hp = GG.user.phone ? await sha('C|' + GG.user.phone + '|' + a) : ''; gs(); q$('.mg-mdl:last-of-type').remove(); toast('Nenosiri limebadilishwa ✔'); }
       catch (e) { er(e.status ? e.message : 'Hakuna mtandao.'); }
     },
     okeyForm() {
       const m = mdl(`<h3>🔑 NENO LA SIRI LA MMILIKI / OWNER PASSWORD</h3><p class="mg-note">Linabadilika kwenye mifumo yote ya seva hii (Lesson Plan, Scheme, Logbook, Timetable, Maandalio, SSIS). Neno la awali ni <b>Denisia</b>.</p>
-        <label class="mg-f">La sasa / Current<input type=password id="ok0"></label><div class="mg-g2"><label class="mg-f">Jipya (6+) / New<input type=password id="ok1"></label><label class="mg-f">Rudia / Repeat<input type=password id="ok2"></label></div>
+        <label class="mg-f">La sasa / Current<input type=password id="ok0"></label><div class="mg-g2"><label class="mg-f">Jipya / New<input type=password id="ok1"></label><label class="mg-f">Rudia / Repeat<input type=password id="ok2"></label></div>
         <p class="mg-err" id="oke"></p><div class="mg-row">${btn('HIFADHI / SAVE', 'MG.okeyGo()', 'g', '✔')}${btn('FUNGA', "this.closest('.mg-mdl').remove()", 'gr')}</div>`);
       q$('#ok0', m).focus();
     },
     async okeyGo() {
       const o = q$('#ok0').value, a = q$('#ok1').value, b = q$('#ok2').value, er = t => { q$('#oke').textContent = t; };
-      if (a.length < 6) return er('Neno jipya liwe na herufi 6 au zaidi.'); if (a !== b) return er('Maneno mapya hayalingani.');
+      if (a.length < 1) return er('Andika neno jipya (alama 1 au zaidi).'); if (a !== b) return er('Maneno mapya hayalingani.');
       try { await api('/lb/admin/okey', { old: o, key: a }, true); GG.okey = a; gs(); lsSet('mg3_oh', await sha('O|' + a)); q$('.mg-mdl:last-of-type').remove(); toast('Neno la siri limebadilishwa ✔'); ownerLoad(true); }
       catch (e) { er(e.status === 403 ? 'Neno la sasa si sahihi.' : e.status ? e.message : 'Hakuna mtandao.'); }
     }

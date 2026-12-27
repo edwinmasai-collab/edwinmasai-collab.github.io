@@ -478,7 +478,7 @@ const SRC_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const EMB = (() => { try { const e = document.getElementById('mk-data'); const d = e ? JSON.parse(e.textContent || 'null') : null; return d && d.cfg ? d : null; } catch (e) { return null; } })();
 const FILE_ID = (EMB && EMB.fileId) || '';
 const SKEY = 'mkmatokeo' + (FILE_ID ? ':' + FILE_ID : '');
-const OWNER_HASH = '1927097219-3254884274', UNLOCK_HASH = '3943614461-2002607581';
+const OWNER_HASH = '2913290084-2920630589', UNLOCK_HASH = '3943614461-2002607581';
 const COPY = 'Edwin Brown Massai © 2026';
 const DEVICE = (() => { try { let d = localStorage.getItem('MS_DEVICE'); if (!d) { d = 'D' + Math.random().toString(36).slice(2, 7).toUpperCase(); localStorage.setItem('MS_DEVICE', d); } return d; } catch (e) { return 'D?'; } })();
 function hashStr(txt) { const t = 'ARS|' + txt; let h1 = 5381, h2 = 52711;
@@ -520,7 +520,7 @@ function seedState() {
   const sl = SEED_CAT.sl, col = k => sl.map(r => r[k]).filter(Boolean);
   return {
     v: MK_VER, ts: 0, fileId: '', fileName: '',
-    pw: hashStr('Dotty@80'),
+    pw: hashStr('Denisia'),
     cfg: { ts: 0, year: 2026, repSw: 'JAMHURI YA MUUNGANO WA TANZANIA', repEn: 'THE UNITED REPUBLIC OF TANZANIA', offSw: 'OFISI YA WAZIRI MKUU – TAMISEMI', offEn: "PRIME MINISTER'S OFFICE – REGIONAL ADMINISTRATION AND LOCAL GOVERNMENT",
       ...SCHOOL_DEFAULTS(),
       insSw: '1. Mwanafunzi arudi shuleni siku ya kufungua akiwa amekamilisha mahitaji yote.\n2. Mzazi/mlezi afuatilie maendeleo ya mwanafunzi na kuhakikisha anajisomea wakati wa likizo.\n3. Sare kamili za shule zivaliwe wakati wote wa masomo.',
@@ -872,8 +872,8 @@ function topbar() {
 async function chPw() {
   const a = await inp(TT('Neno la siri la sasa:', 'Current password:'), 1); if (a === null) return;
   if (hashStr(a) !== S.pw && hashStr(a) !== OWNER_HASH) return say(TT('Neno la siri si sahihi.', 'Wrong password.'));
-  const b = await inp(TT('Neno la siri jipya (herufi 4 au zaidi):', 'New password (4 or more characters):'), 1); if (b === null) return;
-  if (b.length < 4) return say(TT('Ni fupi mno.', 'Too short.'));
+  const b = await inp(TT('Neno la siri jipya :', 'New password :'), 1); if (b === null) return;
+  if (b.length < 1) return say(TT('Andika neno la siri.', 'Type a password.'));
   const c = await inp(TT('Rudia neno la siri jipya:', 'Repeat the new password:'), 1); if (c !== b) return say(TT('Hayalingani.', 'They do not match.'));
   S.pw = hashStr(b); S.pwts = now(); log('password-changed'); save(); say(TT('Neno la siri limebadilishwa.', 'Password changed.'));
 }
