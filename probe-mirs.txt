@@ -1,0 +1,28 @@
+== https://edwinmasai-collab.github.io/mirs/manifest.webmanifest
+{
+ "id": "/mirs/",
+ "name": "MASSAI INTERACTIVE RESULTS SYSTEM - KIDATO I-IV",
+ "short_name": "MIRS",
+ "description": "Mfumo wa matokeo ya Kidato cha Kwanza hadi cha Nne - Edwin Brown Massai (c) 2026",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#06152B",
+ "theme_color": "#0B2545",
+ "lang": "sw",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable

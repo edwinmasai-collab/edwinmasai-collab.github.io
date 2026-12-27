@@ -1,0 +1,30 @@
+== https://edwinmasai-collab.github.io/necta-archive/manifest.json
+{
+ "id": "/necta-archive/",
+ "name": "MASSAI NECTA ARCHIVE",
+ "short_name": "NECTA",
+ "description": "MASSAI NECTA ARCHIVE — Edwin Brown Massai © 2026",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b1530",
+ "theme_color": "#0b1530",
+ "lang": "sw",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "

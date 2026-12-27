@@ -1,0 +1,28 @@
+== https://edwinmasai-collab.github.io/brs/manifest.webmanifest
+{
+ "id": "/brs/",
+ "name": "MASSAI Bank Reconciliation System (MBRS)",
+ "short_name": "MBRS",
+ "description": "Ulinganisho wa benki (bank reconciliation) wa kila mwezi kwa shule yoyote — Edwin Brown Massai © 2026",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b1530",
+ "theme_color": "#0d47a1",
+ "lang": "sw",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   
