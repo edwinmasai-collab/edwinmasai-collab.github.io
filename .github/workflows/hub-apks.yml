@@ -9,7 +9,7 @@ permissions:
 env:
   VCODE: '1'
   VNAME: '1.0.0'
-  ONLY: ''   # acha wazi '' kujenga mifumo yote
+  ONLY: 'mas-pro'   # acha wazi '' kujenga mifumo yote
 jobs:
   setup:
     runs-on: ubuntu-latest

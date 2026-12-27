@@ -172,5 +172,15 @@
    "theme": "#0a2540",
    "icon": "https://edwinmasai-collab.github.io/results-analyzer/icon-512.png"
   }
+ },
+ {
+  "slug": "mas-pro",
+  "pkg": "tz.massai.maspro",
+  "name": "MASSAI ACADEMIC STUDIO PRO (MAS-PRO)",
+  "short": "MAS-PRO",
+  "file": "MAS_PRO_ACADEMIC_STUDIO",
+  "mf": "manifest.webmanifest",
+  "vcode": 2,
+  "vname": "2.0.0"
  }
 ]

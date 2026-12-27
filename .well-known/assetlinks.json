@@ -286,5 +286,17 @@
         "0B:4A:40:EE:A4:93:A4:18:F6:28:16:F9:E0:F5:D8:44:03:03:27:87:16:86:BD:4A:32:EC:44:4F:69:30:8C:0E"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tz.massai.maspro",
+      "sha256_cert_fingerprints": [
+        "9E:E4:CD:36:17:64:29:93:53:D2:7E:72:09:8D:74:6B:3A:FB:18:E8:0F:A7:CA:1B:BA:42:06:26:11:89:1E:AD"
+      ]
+    }
   }
 ]
