@@ -1,5 +1,5 @@
 /* MASSAI HUB service worker — inashughulikia ukurasa mkuu tu; kila mfumo una sw.js yake */
-const C = 'massai-hub-v5';
+const C = 'massai-hub-v6';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icons/hub-192.png', '/icons/hub-512.png', '/icons/hub-maskable-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-64.png', '/massai-pro.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('massai-hub-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
