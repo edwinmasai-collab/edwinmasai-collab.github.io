@@ -1615,8 +1615,9 @@ setInterval(cdTick, 1000);
 /* ---------- ukanda wa PREVIEW ---------- */
 function pvBar() {
   let b = document.getElementById('pvbar'); if (!b) { b = document.createElement('div'); b.id = 'pvbar'; b.className = 'pvbar'; document.body.prepend(b); }
-  b.innerHTML = `👁️ <span class="sp"><b>HAKIKI (PREVIEW)</b> — ${t('mfumo mpya wa uripoti. Data za hapa zinahifadhiwa kwenye kifaa hiki tu; hazigusi mfumo halisi.')}</span><button class="${SIM ? 'on' : ''}" onclick="simToggle()">${SIM ? '✅ ' + t('Majaribio: tarehe imefika') : '⏩ ' + t('Jaribu kana kwamba ni') + ' ' + fd(startD())}</button>`;
+  b.innerHTML = `👁️ <span class="sp"><b>HAKIKI (PREVIEW)</b> — ${t('mfumo mpya wa uripoti. Data za hapa zinahifadhiwa kwenye kifaa hiki tu; hazigusi mfumo halisi.')}</span><button onclick="pvExport()">⬇️ ${t('PAKUA DATA ZA HAKIKI')}</button><button class="${SIM ? 'on' : ''}" onclick="simToggle()">${SIM ? '✅ ' + t('Majaribio: tarehe imefika') : '⏩ ' + t('Jaribu kana kwamba ni') + ' ' + fd(startD())}</button>`;
 }
+function pvExport() { const blob = new Blob([JSON.stringify({ data: DB, given: pvGet(PVG), at: new Date().toISOString() })], { type: 'application/json' }); dl(blob, 'URIPOTI_HAKIKI_DATA_' + today() + '.json'); say('⬇️ ' + t('Faili la data za hakiki limepakuliwa — lipakie kwenye mfumo mama: Mipangilio → Leta taarifa za hakiki.')); }
 function simToggle() { SIM = !SIM; try { localStorage.setItem('urp_sim', SIM ? '1' : '0'); } catch (e) { } pvBar(); SES ? render() : loginPage(); say(SIM ? '⏩ ' + t('Mfumo unaonyeshwa kana kwamba upokeaji umeanza.') : '⏳ ' + t('Countdown imerudi.')); }
 
 /* ---------- LOGIN: kiungo maalum cha kila shule ---------- */
