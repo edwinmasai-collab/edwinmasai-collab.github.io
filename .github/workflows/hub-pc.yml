@@ -1,0 +1,35 @@
+# Inajenga MASSAI HUB.exe (programu halisi ya Windows yenye dirisha lake - WebView2)
+name: MASSAI HUB PC (EXE)
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['.github/pc/**', '.github/workflows/hub-pc.yml']
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jenga EXE
+        run: dotnet build .github/pc/MassaiHub.csproj -c Release -o out
+      - name: Funga ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "pkg/MASSAI HUB PC" | Out-Null
+          Copy-Item "out/MASSAI HUB.exe" "pkg/MASSAI HUB PC/MASSAI HUB.exe"
+          $t = "MASSAI HUB (PC - Windows 10/11)`r`n`r`n1. Bofya mara mbili 'MASSAI HUB.exe'. Inajisakinisha yenyewe (bila administrator) na kuweka alama (shortcut) kwenye Desktop na Start Menu.`r`n2. Kama Windows ikiuliza (SmartScreen): More info > Run anyway.`r`n3. Mara ya kwanza fungua ukiwa na mtandao, kisha bofya UPDATE HUB ili mifumo yote ifanye kazi hata bila mtandao.`r`n4. Kuiondoa: Settings > Apps > MASSAI HUB > Uninstall.`r`n`r`nVitufe: Rudi nyuma / Mbele / HUB / Pakia upya / Skrini nzima (F11).`r`n`r`nEdwin Brown Massai (c) 2026 - HATERS MAKE US PERFECT`r`nWhatsApp +255 762 083 408 | Call/SMS +255 711 509 830 | +255 502 256`r`n"
+          Set-Content -Path "pkg/MASSAI HUB PC/SOMA KWANZA.txt" -Value $t -Encoding UTF8
+          Compress-Archive -Path "pkg/MASSAI HUB PC" -DestinationPath "MASSAI_HUB_PC.zip" -Force
+          Get-Item "out/MASSAI HUB.exe" | Select-Object Length
+      - uses: actions/upload-artifact@v4
+        with: {name: MASSAI_HUB_PC, path: MASSAI_HUB_PC.zip}
+      - name: Weka ZIP kwenye tawi hub-pc-build
+        shell: bash
+        run: |
+          mkdir /tmp/b && cp MASSAI_HUB_PC.zip /tmp/b/
+          cd /tmp/b && git init -q && git checkout -q -b hub-pc-build
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm "MASSAI HUB PC ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" hub-pc-build
