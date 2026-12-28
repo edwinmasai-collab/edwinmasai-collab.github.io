@@ -45,6 +45,7 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 .prog h3{margin:0 0 8px;color:var(--gold)}.prog .pb{height:10px;background:#0b1530;border-radius:99px;overflow:hidden;margin:10px 0}.prog .pb i{display:block;height:100%;background:linear-gradient(90deg,#1eb53a,#fcd116);width:0;transition:.3s}
 .prog ul{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--mut)}.prog li{padding:3px 0}.prog li b{color:#7ee29a}.prog li.x b{color:#ff8a8a}
 
+.pcd{top:64px;text-decoration:none;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
 .inst{display:none;position:fixed;right:16px;bottom:16px;z-index:50;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px 12px 14px;background:linear-gradient(135deg,#1eb53a,#0e7a2c);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 14px 30px -12px #000c;font-family:inherit}
 .inst b{font-size:1.4rem}.inst small{display:block;font-weight:600;opacity:.85;font-size:.72rem;text-align:left}.inst.on{display:flex}
 .ios{position:fixed;inset:auto 12px 12px 12px;z-index:60;background:#fff;color:#111;border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -10px #000;display:none;font-size:.95rem}.ios.on{display:block}.ios button{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
@@ -52,7 +53,7 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 12px 40px;border-top:1px solid #ffffff12;margin-top:30px}
 footer b{color:var(--txt)}
 </style></head><body>
-<header><button class="upd" id="upd" onclick="hubUpdate()" title="Sasisha hub na mifumo yote; pakua kwa matumizi ya offline"><b>🔄</b><span>UPDATE HUB<small id="updS">Sasisha + offline</small></span><i id="updDot"></i></button><span class="net" id="net"></span><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
+<header><a class="upd pcd" href="downloads/MASSAI_HUB_PC.zip" download title="Pakua MASSAI HUB kwa kompyuta (Windows 10/11)"><b>💻</b><span>HUB KWA PC</span></a><button class="upd" id="upd" onclick="hubUpdate()" title="Sasisha hub na mifumo yote; pakua kwa matumizi ya offline"><b>🔄</b><span>UPDATE HUB<small id="updS">Sasisha + offline</small></span><i id="updDot"></i></button><span class="net" id="net"></span><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
 <div class="bar"><input id="q" placeholder="🔎 Tafuta mfumo… (mf. matokeo, maktaba, ratiba)" autocomplete="off"><div class="tabs" id="tabs"></div></div>
 <main id="main"></main><div class="empty" id="empty">Hakuna mfumo unaolingana na utafutaji.</div>
 <button class="inst" id="inst" onclick="installApp()"><b>📲</b><span>SAKINISHA APP<small>Install MASSAI HUB</small></span></button>
