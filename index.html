@@ -46,6 +46,9 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 .prog ul{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--mut)}.prog li{padding:3px 0}.prog li b{color:#7ee29a}.prog li.x b{color:#ff8a8a}
 
 .pcd{top:64px;text-decoration:none;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.exit{right:auto;left:12px;background:linear-gradient(135deg,#b91c1c,#7f1d1d)}.exit:hover{filter:brightness(1.15)}.net{top:64px!important}
+@media(max-width:560px){header{padding-top:66px}.exit span{display:block}.exit small{display:none}.exit{padding:9px 15px 9px 11px}.pcd{top:12px;right:62px}}
+.bye{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;place-items:center;text-align:center;padding:24px}.bye.on{display:grid}.bye b{font-size:1.5rem;color:var(--gold)}.bye p{color:#d6defa;max-width:420px;margin:12px auto 22px;line-height:1.55}.bye button{border:0;border-radius:12px;background:var(--gold);color:#1b1300;font:800 1rem inherit;font-family:inherit;padding:13px 26px;cursor:pointer}
 .inst{display:none;position:fixed;right:16px;bottom:16px;z-index:50;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 18px 12px 14px;background:linear-gradient(135deg,#1eb53a,#0e7a2c);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 14px 30px -12px #000c;font-family:inherit}
 .inst b{font-size:1.4rem}.inst small{display:block;font-weight:600;opacity:.85;font-size:.72rem;text-align:left}.inst.on{display:flex}
 .ios{position:fixed;inset:auto 12px 12px 12px;z-index:60;background:#fff;color:#111;border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -10px #000;display:none;font-size:.95rem}.ios.on{display:block}.ios button{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
@@ -53,10 +56,11 @@ h2 small{color:var(--mut);font-weight:500;font-size:.8rem}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:30px 12px 40px;border-top:1px solid #ffffff12;margin-top:30px}
 footer b{color:var(--txt)}
 </style></head><body>
-<header><a class="upd pcd" href="downloads/MASSAI_HUB_PC.zip" download title="Pakua MASSAI HUB kwa kompyuta (Windows 10/11)"><b>💻</b><span>HUB KWA PC</span></a><button class="upd" id="upd" onclick="hubUpdate()" title="Sasisha hub na mifumo yote; pakua kwa matumizi ya offline"><b>🔄</b><span>UPDATE HUB<small id="updS">Sasisha + offline</small></span><i id="updDot"></i></button><span class="net" id="net"></span><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
+<header><button class="upd exit" onclick="hubExit()" title="Toka na ufunge MASSAI HUB" aria-label="Exit: toka MASSAI HUB"><b>🚪</b><span>EXIT<small>Funga hub</small></span></button><a class="upd pcd" href="downloads/MASSAI_HUB_PC.zip" download title="Pakua MASSAI HUB kwa kompyuta (Windows 10/11)"><b>💻</b><span>HUB KWA PC</span></a><button class="upd" id="upd" onclick="hubUpdate()" title="Sasisha hub na mifumo yote; pakua kwa matumizi ya offline"><b>🔄</b><span>UPDATE HUB<small id="updS">Sasisha + offline</small></span><i id="updDot"></i></button><span class="net" id="net"></span><div class="box"><h1>MASSAI <b>HUB</b></h1><p>Mifumo yote ya shule, taaluma, matokeo na usimamizi — mahali pamoja</p></div></header>
 <div class="bar"><input id="q" placeholder="🔎 Tafuta mfumo… (mf. matokeo, maktaba, ratiba)" autocomplete="off"><div class="tabs" id="tabs"></div></div>
 <main id="main"></main><div class="empty" id="empty">Hakuna mfumo unaolingana na utafutaji.</div>
 <button class="inst" id="inst" onclick="installApp()"><b>📲</b><span>SAKINISHA APP<small>Install MASSAI HUB</small></span></button>
+<div class="bye" id="bye" role="dialog" aria-modal="true"><div><b>Umetoka MASSAI HUB</b><p id="byeT"></p><button onclick="document.getElementById('bye').classList.remove('on')">Rudi MASSAI HUB</button></div></div>
 <div class="ios" id="ios"><button onclick="this.parentNode.classList.remove('on')">✕</button><b>Kusakinisha kwenye iPhone/iPad:</b><br>1. Bonyeza kitufe cha <b>Share</b> (⬆) chini ya Safari.<br>2. Chagua <b>"Add to Home Screen"</b>.<br>3. Bonyeza <b>Add</b>. MASSAI HUB itakaa kama app.</div>
 <footer><b>Edwin Brown Massai © 2026</b> — Mmiliki, Mbunifu na Mtengenezaji · HATERS MAKE US PERFECT<br>WhatsApp +255 762 083 408 · Simu +255 711 509 830 · +255 502 256 · edwinmasai@gmail.com</footer>
 <script>
@@ -124,6 +128,8 @@ async function hubUpdate(){
 }
 verCheck();offScan();
 
+/* EXIT: programu ya PC, app na MASSAI BROWSER hufungwa kabisa; kivinjari kikikataa, ukurasa wa kwaheri hutokea */
+function hubExit(){try{window.close()}catch(e){}setTimeout(()=>{if(window.closed)return;document.getElementById('byeT').textContent=standalone?'Bonyeza kitufe cha Home cha simu yako, au funga app hii kwenye orodha ya apps zilizo wazi.':/Android|iPhone|iPad/.test(navigator.userAgent)?'Kivinjari hakiruhusu ukurasa kujifunga wenyewe. Fungua orodha ya tabs za simu yako, kisha funga tab hii.':'Kivinjari hakiruhusu ukurasa kujifunga wenyewe. Funga tab hii kwa Ctrl + W au alama ya ✕.';const b=document.getElementById('bye');b.classList.add('on');b.querySelector('button').focus()},350)}
 let DP=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;if(!standalone)document.getElementById('inst').classList.add('on');});
 window.addEventListener('appinstalled',()=>{document.getElementById('inst').classList.remove('on');DP=null;});
