@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MASSAI PHOTO STUDIO</title>
+<meta name="description" content="Studio ya picha: editor, passport, background, kuboresha picha, video na maktaba. Online na offline.">
+<meta name="theme-color" content="#151413">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="lock" hidden><form id="lockf"><img src="icons/icon-192.png" alt="" width="92" height="92"><h1>MASSAI<br>PHOTO STUDIO</h1><label class="fld">Nywila<input type="password" id="pw" autocomplete="current-password"></label><label class="chk"><input type="checkbox" id="pwkeep"> Nikumbuke kwenye kifaa hiki</label><button class="btn hot big">Ingia</button><p id="pwerr" role="alert"></p></form></div>
+<div id="app">
+<nav id="rail" aria-label="Sehemu kuu"></nav>
+<header id="top"><form id="cmd" role="search"><svg class="i"><use href="#i-wand"/></svg><input id="cmdi" placeholder="Toa agizo: ondoa background, passport 35x45mm, mwonekano wa 1980…" aria-label="Toa agizo" autocomplete="off"><button type="button" id="mic" class="ib" title="Ongea" aria-label="Ongea agizo"><svg class="i"><use href="#i-mic"/></svg></button></form><button id="lang" class="btn" data-nt title="Lugha / Language" aria-label="Change language to English"><span>SW</span><b>EN</b></button></header>
+<main id="main">
+<section id="v-home" class="view"></section>
+<section id="v-lib" class="view" hidden></section>
+<section id="v-edit" class="view flush" hidden></section>
+<section id="v-pass" class="view flush" hidden></section>
+<section id="v-bg" class="view flush" hidden></section>
+<section id="v-vfx" class="view flush" hidden></section>
+<section id="v-fix" class="view flush" hidden></section>
+<section id="v-video" class="view flush" hidden></section>
+<section id="v-ai" class="view" hidden></section>
+<section id="v-set" class="view" hidden></section>
+</main>
+</div>
+<div id="busy" hidden><div><div class="reel"></div><p id="busyMsg" role="status"></p><div id="busyBar" class="bar"><i></i></div></div></div>
+<div id="toasts"></div><div id="dropz" hidden><b>Achia picha hapa</b></div><div id="print"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="icons"></defs></svg>
+<script src="js/icons.js"></script>
+<script src="js/core.js"></script>
+<script src="js/imaging.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/library.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/text3d.js"></script>
+<script src="js/passport.js"></script>
+<script src="js/background.js"></script>
+<script src="js/enhance.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/vfx.js"></script>
+<script src="js/video.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/aistudio.js"></script>
+<script src="js/command.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
