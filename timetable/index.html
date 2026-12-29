@@ -1694,11 +1694,28 @@ function clearAll() {
 
   /* ---------------- hali (state) ---------------- */
   const M = Object.assign({ perm: 'view', exp: '', kind: 'P', apps: {}, unread: 0 }, lsGet('mg3', {}));
-  const msave = () => lsSet('mg3', { perm: M.perm, exp: M.exp, kind: M.kind, apps: M.apps, unread: M.unread });
+  const msave = () => lsSet('mg3', { perm: M.perm, exp: M.exp, kind: M.kind, apps: M.apps, unread: M.unread, fixed: M.fixed || 0 });
   const GG = STUDIO ? G : (() => { const o = Object.assign({ url: '', user: null, sid: '', owner: false, okey: '', grants: {}, q: {} }, lsGet('mg3g', {})); try { const s = new URLSearchParams(location.search).get('server'); if (s) o.url = s; } catch (e) { } return o; })();
   const gs = () => { if (STUDIO) gsave(); else lsSet('mg3g', { url: GG.url, user: GG.user, sid: GG.sid, owner: GG.owner, okey: GG.okey, grants: GG.grants, q: GG.q }); };
   /* TUNAANZA UPYA: ruhusa na kumbukumbu za toleo la zamani kwenye kifaa hiki zinafutwa mara moja */
   if (!lsGet('mg3_reset', 0)) { Object.assign(GG, { user: null, sid: '', owner: false, okey: '', grants: {}, q: {} }); gs(); Object.assign(M, { perm: 'view', exp: '', kind: 'P', apps: {}, unread: 0 }); msave(); lsSet('mg3_reset', 1); try { sessionStorage.removeItem(C.skey); } catch (e) { } }
+  /* ---------------- KIUNGO CHA MOJA KWA MOJA (link mode) ---------------- */
+  const ck = n => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+  const setCk = (n, v, age) => { document.cookie = n + '=' + encodeURIComponent(v) + ';path=/;max-age=' + (age == null ? 315360000 : age) + ';SameSite=Lax'; };
+  function devId() { let d = ck('mdev') || lsGet('mdl_dev', ''); if (!d) { const a = crypto.getRandomValues(new Uint8Array(9)); d = 'D' + [...a].map(x => x.toString(36).padStart(2, '0')).join('').toUpperCase().slice(0, 16); } setCk('mdev', d); lsSet('mdl_dev', d); return d; }
+  let DL = lsGet('mg3dl', null);
+  const SPU = new URLSearchParams(location.search);
+  (() => { const id = (SPU.get('mteja') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
+    if (id) { if (!DL || DL.uid !== id) { DL = { uid: id }; lsSet('mg3dl', DL); Object.assign(GG, { user: null, sid: '', owner: false, okey: '' }); try { sessionStorage.removeItem(C.skey); sessionStorage.removeItem('mg_ma'); } catch (e) { } } setCk('mdl', '1'); }
+    if (id || SPU.has('mmiliki')) { try { const u = new URL(location.href); u.searchParams.delete('mteja'); u.searchParams.delete('mmiliki'); history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '') + u.hash); } catch (e) { } } })();
+  const LINKD = () => !!(DL && DL.uid);
+  if (SPU.has('mmiliki')) setTimeout(async () => {          // mmiliki: rudisha kifaa kwenye hali ya kawaida
+    const p = prompt('MMILIKI: andika neno la siri la mmiliki ili kuondoa hali ya kiungo kwenye kifaa hiki:'); if (!p) return;
+    try { const r = await fetch(surl() + '/dl/owner', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: p }) }); if (!r.ok) return alert('Neno la siri si sahihi.'); } catch (e) { return alert('Hakuna mtandao.'); }
+    DL = null; lsSet('mg3dl', null); setCk('mdl', '', 0); Object.assign(GG, { user: null, sid: '' }); gs(); alert('Kifaa kimerudi kwenye hali ya kawaida ✔'); location.replace(location.pathname);
+  }, 600);
+  const NOOWN = () => LINKD() || ck('mdl') === '1';
+  if (LINKD() && GG.owner) { GG.owner = false; GG.okey = ''; }
   const surl = () => (STUDIO && typeof gurl === 'function') ? gurl() : (GG.url || DEF_URL).replace(/\/+$/, '');
   async function api(path, body, owner) {
     const opt = { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' } };
@@ -1724,38 +1741,47 @@ function clearAll() {
   function panel(preview) {
     const id = preview ? 'data-x' : 'id', u = GG.user || {}, on = js => preview ? '' : `onclick="${js}"`;
     const eye = f => preview ? '' : `<button class="eye" type=button onclick="const e=document.getElementById('${f}');e.type=e.type=='password'?'text':'password'">◉</button>`;
+    if (LINKD() && !preview) return `<div class="mg-login mg-link"><div class="mg-lk-ic">🔗</div><h2>KIUNGO MAALUMU</h2><p class="sub">${E(C.name || '')} • Private link</p>
+     <div class="mg-own" style="text-align:left">${DL.name ? `Karibu / Welcome<br><b style="font-size:18px">${E(DL.name)}</b>` : 'Ingiza nenosiri ulilotumiwa pamoja na kiungo hiki.<small>Type the password you were sent with this link.</small>'}</div>
+     <label>Nenosiri / Password</label><div class="pw"><input id="mgPw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')MG.clientLogin()">${eye('mgPw')}</div>
+     <button class="btn-in" onclick="MG.clientLogin()">INGIA / LOG IN</button><p class="mg-err" id="mgErr"></p>
+     <p class="hint">🔒 Nenosiri hili ni lako peke yako, limefungwa kwenye kifaa hiki na haliwezi kubadilishwa. / This password is yours only and locked to this device.</p>
+     <p class="hint"><b>Edwin Brown Massai © 2026</b></p></div>`;
     return `<div class="mg-login"><h2>SIGN IN / INGIA</h2><p class="sub">${E(C.name || '')}</p>
-    <div class="mg-tabs"><button class="on" data-t="c" ${on("MG.tab('c')")}>👤 MTEJA<small>Client</small></button><button data-t="o" ${on("MG.tab('o')")}>👑 MMILIKI<small>Owner</small></button></div>
+    <div class="mg-tabs"><button class="on" data-t="c" ${on("MG.tab('c')")}>👤 MTEJA<small>Client</small></button>${NOOWN() && !preview ? '' : `<button data-t="o" ${on("MG.tab('o')")}>👑 MMILIKI<small>Owner</small></button>`}</div>
     <div class="mg-tp" data-p="c"><label>Jina kamili au namba ya simu / Full name or phone</label><div class="pw"><input ${id}="mgU" autocomplete="username" value="${E(u.name || '')}" placeholder="mf. JUMA ALI HASSAN au 07XXXXXXXX"></div>
      <label>Nenosiri / Password</label><div class="pw"><input ${id}="mgPw" type="password" autocomplete="current-password" ${preview ? '' : 'onkeydown="if(event.key==\'Enter\')MG.clientLogin()"'}>${eye('mgPw')}</div>
      <button class="btn-in" ${on("MG.clientLogin()")}>INGIA / LOG IN</button>
      <div class="mg-links"><a href="#" ${on("MG.applyForm();return false")}>🔑 OMBA NENOSIRI<small>Request a password</small></a><a href="#" ${on("MG.msgForm();return false")}>✉ TUMA UJUMBE<small>Message the owner</small></a></div>
      <p class="hint">Wateja husajiliwa na mmiliki. Ingia kwa jina lako kamili au namba ya simu uliyotumia kupewa nenosiri. / Clients are registered by the owner.</p></div>
-    <div class="mg-tp hid" data-p="o"><div class="mg-own">👑 ${OWNER}<small>Mmiliki wa mfumo / System owner</small></div>
+    ${NOOWN() && !preview ? '' : `<div class="mg-tp hid" data-p="o"><div class="mg-own">👑 ${OWNER}<small>Mmiliki wa mfumo / System owner</small></div>
      <label>Neno la siri la mmiliki / Owner password</label><div class="pw"><input ${id}="mgOP" type="password" autocomplete="current-password" ${preview ? '' : 'onkeydown="if(event.key==\'Enter\')MG.ownerLogin()"'}>${eye('mgOP')}</div>
-     <button class="btn-in" ${on("MG.ownerLogin()")}>INGIA KAMA MMILIKI / OWNER LOG-IN</button></div>
+     <button class="btn-in" ${on("MG.ownerLogin()")}>INGIA KAMA MMILIKI / OWNER LOG-IN</button></div>`}
     <p class="mg-err" ${id}="mgErr"></p>
     <p class="hint">${STUDIO ? `<a href="#" ${on("gServer();return false")}>Server</a> • ` : ''}<b>Edwin Brown Massai © 2026</b></p></div>`.replace(/<(\/?)button\b/g, preview ? '<$1div' : '<$1button');
   }
   const errL = t => { const e = q$('#mgErr'); if (e) e.textContent = t || ''; else if (t) toast(t); };
   const busy = (on, label) => { const b = q$('.mg-tp:not(.hid) .btn-in'); if (b) { b.disabled = on; if (label) b.textContent = label; } };
   const MG = window.MG = {
-    tab(t) { q$$('.mg-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); q$$('.mg-tp').forEach(p => p.classList.toggle('hid', p.dataset.p !== t)); errL(''); const f = q$(t === 'o' ? '#mgOP' : '#mgU'); if (f) f.focus(); },
+    tab(t) { if (t === 'o' && NOOWN()) t = 'c'; q$$('.mg-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); q$$('.mg-tp').forEach(p => p.classList.toggle('hid', p.dataset.p !== t)); errL(''); const f = q$(t === 'o' ? '#mgOP' : '#mgU'); if (f) f.focus(); },
     async clientLogin() {
-      const who = (q$('#mgU') || {}).value.trim(), pw = (q$('#mgPw') || {}).value || '';
+      const who = LINKD() ? DL.uid : ((q$('#mgU') || {}).value || '').trim(), pw = (q$('#mgPw') || {}).value || '';
+      if (LINKD() && !pw) return errL('Andika nenosiri. / Type the password.');
       if (!who || !pw) return errL('Weka jina kamili (au namba ya simu) na nenosiri. / Enter your name (or phone) and password.');
       busy(true, '…'); errL('');
       try {
-        const r = await api('/lb/login', { user: who, pw });
+        const r = await api('/lb/login', LINKD() ? { uid: DL.uid, pw, devid: devId() } : { user: who, pw, devid: devId() });
+        if (LINKD()) { DL.name = r.name; DL.h = await sha('L|' + DL.uid + '|' + pw); lsSet('mg3dl', DL); }
         GG.user = { uid: r.phone ? '0' + String(r.phone).slice(3) : r.uid, id: r.uid, name: r.name, phone: r.phone || '', hn: await sha('C|' + normName(r.name) + '|' + pw), hp: r.phone ? await sha('C|' + r.phone + '|' + pw) : '' };
         GG.sid = r.sid; GG.owner = false; GG.okey = ''; GG.grants = {}; GG.q = {}; gs();
-        Object.assign(M, { perm: r.perm || 'view', exp: r.exp || '', kind: r.kind || 'P', apps: r.apps || {}, unread: r.unread || 0 }); msave();
+        Object.assign(M, { perm: r.perm || 'view', exp: r.exp || '', kind: r.kind || 'P', apps: r.apps || {}, unread: r.unread || 0, fixed: r.fixed ? 1 : 0 }); msave();
         enterClient(true);
         toast('Karibu ' + r.name + ' ✔ ' + (M.perm === 'print' ? '(kuona na kuprint)' : '(kuona tu)'));
       } catch (e) {
         busy(false, 'INGIA / LOG IN');
         if (!e.status) {
           const k = isPhone(who) ? phoneKey(who) : normName(who), h = await sha('C|' + k + '|' + pw);
+          if (LINKD() && GG.user && DL.h && DL.h === await sha('L|' + DL.uid + '|' + pw)) { GG.sid = ''; gs(); enterClient(false); toast('Bila mtandao. / Offline mode.'); return; }
           if (GG.user && (GG.user.hn === h || GG.user.hp === h)) { GG.sid = ''; gs(); enterClient(false); toast('Bila mtandao: kuprint kunahitaji neno la siri la mmiliki. / Offline mode.'); return; }
           return errL('Hakuna mtandao. Unganisha intaneti kisha ujaribu tena. / No connection.');
         }
@@ -1763,6 +1789,7 @@ function clearAll() {
       }
     },
     async ownerLogin() {
+      if (NOOWN()) return errL('Haipatikani kwenye kifaa hiki. / Not available on this device.');
       const pw = (q$('#mgOP') || {}).value || ''; if (!pw) return errL('Weka neno la siri la mmiliki. / Enter the owner password.');
       busy(true, '…'); errL(''); GG.okey = pw; let online = true;
       try { await api('/lb/admin/state?log=1', null, true); lsSet('mg3_oh', await sha('O|' + pw)); }
@@ -1819,6 +1846,7 @@ function clearAll() {
     },
     changePw() {
       if (GG.owner) return MG.okeyForm();
+      if (M.fixed || LINKD()) return toast('Nenosiri ulilopewa kwa kiungo haliwezi kubadilishwa. / This password cannot be changed.');
       const m = mdl(`<h3>🔑 BADILI NENOSIRI / CHANGE PASSWORD</h3><p class="mg-note">Nenosiri hili linatumika kwenye mifumo yote uliyoruhusiwa. / Used on all systems you are allowed.</p>
         <label class="mg-f">Nenosiri la sasa / Current<input type=password id="cp0"></label><div class="mg-g2"><label class="mg-f">Jipya / New<input type=password id="cp1"></label><label class="mg-f">Rudia / Repeat<input type=password id="cp2"></label></div>
         <p class="mg-err" id="cpe"></p><div class="mg-row">${btn('HIFADHI / SAVE', 'MG.changePwGo()', 'g', '✔')}${btn('FUNGA', "this.closest('.mg-mdl').remove()", 'gr')}</div>`);
@@ -1855,6 +1883,7 @@ function clearAll() {
     } else { maEnter('c'); }
   }
   function enterOwner(online) {
+    if (NOOWN()) { GG.owner = false; GG.okey = ''; gs(); return; }
     if (STUDIO) { IN = true; try { sessionStorage.setItem(C.skey, 1); } catch (e) { } if (online) V = 'owner'; render(); }
     else { maEnter('o'); if (online) { V = 'owner'; render(); } }
   }
@@ -1911,13 +1940,13 @@ function clearAll() {
     if (OTAB === 'sum') body = `<div class="mg-kp">${[[on.length, 'Walioko mtandaoni / Online', '#1E8F4E'], [act, 'Wateja hai / Active clients', '#16367A'], [apP.length, 'Maombi ya nenosiri / Password requests', '#C62F3B'], [inU.length, 'Ujumbe mpya / New messages', '#B8860B'], [rqP.length, 'Maombi ya kuprint / Print requests', '#6C3AA8'], [j.log.filter(l => l.e === 'login' && Date.now() - l.t < 864e5).length, 'Walioingia leo / Log-ins (24h)', '#0E5E6F']].map(([n, l, c]) => `<div style="--c:${c}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
       ${j.defaultPw ? `<div class="mg-card warn">⚠ Bado unatumia neno la siri la awali (<b>Denisia</b>). Libadilishe kwenye ⚙ MIPANGILIO. / You are still using the default owner password.</div>` : ''}
       <div class="mg-card"><h4>WALIOKO MTANDAONI / ONLINE NOW</h4>${on.length ? on.map(x => `<span class="mg-bdg p">● ${E(x.n)} ${appT(x.app)} <small>${E(x.dv || '')} • ${fdt(x.t)}</small></span>`).join(' ') : '<p class="mg-note">Hakuna aliye mtandaoni sasa.</p>'}</div>
-      <div class="mg-row">${btn('SAJILI MTEJA MPYA / ADD CLIENT', 'MG.cForm()', 'g', '＋')}${apP.length ? btn('ANGALIA MAOMBI (' + apP.length + ')', "MG.ot('ap')", 'r', '🔑') : ''}${inU.length ? btn('SOMA UJUMBE (' + inU.length + ')', "MG.ot('in')", 'y', '📩') : ''}${btn('ONYESHA UPYA', 'ownerLoad()', 'b', '↻')}</div>`;
+      <div class="mg-row">${btn('SAJILI MTEJA MPYA / ADD CLIENT', 'MG.cForm()', 'g', '＋')}${btn('TUMA LINK NA NENOSIRI MOJA KWA MOJA', "MG.cForm('','',1)", 'p', '📲')}${apP.length ? btn('ANGALIA MAOMBI (' + apP.length + ')', "MG.ot('ap')", 'r', '🔑') : ''}${inU.length ? btn('SOMA UJUMBE (' + inU.length + ')', "MG.ot('in')", 'y', '📩') : ''}${btn('ONYESHA UPYA', 'ownerLoad()', 'b', '↻')}</div>`;
     if (OTAB === 'cl') {
       const L = j.users.filter(u => !OFQ || (u.n + ' ' + u.p).toLowerCase().includes(OFQ.toLowerCase())).sort((a, b) => (b.c || 0) - (a.c || 0));
-      body = `<div class="mg-row">${btn('SAJILI MTEJA MPYA / ADD CLIENT', 'MG.cForm()', 'g', '＋')}<input class="mg-in" placeholder="Tafuta jina au simu / Search" value="${E(OFQ)}" onchange="MG.fq(this.value)"></div>
+      body = `<div class="mg-row">${btn('SAJILI MTEJA MPYA / ADD CLIENT', 'MG.cForm()', 'g', '＋')}${btn('TUMA LINK MOJA KWA MOJA', "MG.cForm('','',1)", 'p', '📲')}<input class="mg-in" placeholder="Tafuta jina au simu / Search" value="${E(OFQ)}" onchange="MG.fq(this.value)"></div>
       <div class="mg-tw"><table class="mg-t"><thead><tr><th>Jina / Name</th><th>Simu / Phone</th><th>Aina / Type</th><th>Mifumo na ruhusa</th><th>Hali</th><th>Mara ya mwisho</th><th>Nyaraka</th><th></th></tr></thead><tbody>
-      ${L.map(u => { const ex = u.k === 'T' && u.e && u.e < j.today; const q = j.quota[u.uid] || {}; const qn = Object.values(q).reduce((s, v) => s + (+v || 0), 0); return `<tr class="${u.st !== 'active' || ex ? 'off' : ''}"><td><b>${E(u.n)}</b><br><small class="mg-note">${E(u.uid)}${u.by === 'request' ? ' • kwa ombi' : ''}</small></td><td>${E(showPhone(u.p))}</td><td>${u.k === 'T' ? `<span class="mg-bdg t">⏳ MUDA</span><br><small>hadi ${fd(u.e)}${ex ? ' <b style="color:#C62F3B">(umeisha)</b>' : ''}</small>` : '<span class="mg-bdg">♾ KUDUMU</span>'}</td><td>${appsCell(u.a)}</td><td><span class="mg-bdg ${u.st === 'active' ? 'p' : 'r'}">${u.st === 'active' ? 'HAI' : 'AMEZUIWA'}</span></td><td>${u.l ? fdt(u.l) : '—'}</td><td>${qn || '—'}</td>
-        <td><div class="mg-row sm">${btn('BADILI', `MG.cForm('${u.uid}')`, 'b', '✎')}${btn('NENOSIRI', `MG.cPw('${u.uid}')`, 'y', '🔑')}${btn('UJUMBE', `MG.cMsg('${u.uid}')`, 'g', '✉')}${btn('NYARAKA', `MG.cDocs('${u.uid}')`, 't', '📄')}${u.st === 'active' ? btn('ZUIA', `MG.cSt('${u.uid}','blocked')`, 'r', '⊘') : btn('RUHUSU', `MG.cSt('${u.uid}','active')`, 'g', '✔')}${btn('ONDOA', `MG.cDel('${u.uid}')`, 'k', '✕')}</div></td></tr>`; }).join('') || '<tr><td colspan=8 class="mg-note">Hakuna wateja bado. Bonyeza SAJILI MTEJA MPYA au kubali maombi ya nenosiri.</td></tr>'}</tbody></table></div>`;
+      ${L.map(u => { const ex = u.k === 'T' && u.e && u.e < j.today; const q = j.quota[u.uid] || {}; const qn = Object.values(q).reduce((s, v) => s + (+v || 0), 0); return `<tr class="${u.st !== 'active' || ex ? 'off' : ''}"><td><b>${E(u.n)}</b><br><small class="mg-note">${E(u.uid)}${u.by === 'request' ? ' • kwa ombi' : ''}</small>${u.f ? `<br><span class="mg-bdg p">🔗 KIUNGO</span> ${u.dv ? `<span class="mg-bdg">📱 ${E(u.dvn || 'kifaa kimefungwa')}</span>` : '<span class="mg-bdg t">hajaingia bado</span>'}${u.bad ? ` <span class="mg-bdg r">⛔ majaribio ${u.bad}</span>` : ''}` : ''}</td><td>${E(showPhone(u.p))}</td><td>${u.k === 'T' ? `<span class="mg-bdg t">⏳ MUDA</span><br><small>hadi ${fd(u.e)}${ex ? ' <b style="color:#C62F3B">(umeisha)</b>' : ''}</small>` : '<span class="mg-bdg">♾ KUDUMU</span>'}</td><td>${appsCell(u.a)}</td><td><span class="mg-bdg ${u.st === 'active' ? 'p' : 'r'}">${u.st === 'active' ? 'HAI' : 'AMEZUIWA'}</span></td><td>${u.l ? fdt(u.l) : '—'}</td><td>${qn || '—'}</td>
+        <td><div class="mg-row sm">${btn('BADILI', `MG.cForm('${u.uid}')`, 'b', '✎')}${btn('NENOSIRI', `MG.cPw('${u.uid}')`, 'y', '🔑')}${u.f && u.dv ? btn('FUNGUA KIFAA', `MG.cUnbind('${u.uid}')`, 'b', '🔓') : ''}${btn('UJUMBE', `MG.cMsg('${u.uid}')`, 'g', '✉')}${btn('NYARAKA', `MG.cDocs('${u.uid}')`, 't', '📄')}${u.st === 'active' ? btn('ZUIA', `MG.cSt('${u.uid}','blocked')`, 'r', '⊘') : btn('RUHUSU', `MG.cSt('${u.uid}','active')`, 'g', '✔')}${btn('ONDOA', `MG.cDel('${u.uid}')`, 'k', '✕')}</div></td></tr>`; }).join('') || '<tr><td colspan=8 class="mg-note">Hakuna wateja bado. Bonyeza SAJILI MTEJA MPYA au kubali maombi ya nenosiri.</td></tr>'}</tbody></table></div>`;
     }
     if (OTAB === 'ap') body = `<div class="mg-row">${btn('FUTA MAOMBI YALIYOAMULIWA', "MG.clr('applies')", 'gr', '🗑')}</div><div class="mg-tw"><table class="mg-t"><thead><tr><th>Muda</th><th>Jina</th><th>Simu</th><th>Mifumo</th><th>Aina</th><th>Ujumbe</th><th>Hali</th><th></th></tr></thead><tbody>
       ${j.applies.sort((a, b) => b.t - a.t).map(a => `<tr><td>${fdt(a.t)}</td><td><b>${E(a.n)}</b></td><td>${E(showPhone(a.p))}</td><td>${String(a.apps || '').split(',').map(appT).join(' ')}</td><td>${a.k === 'T' ? 'Muda' : 'Kudumu'}</td><td>${E(a.msg || '')}</td><td><span class="mg-bdg ${a.st === 'approved' ? 'p' : a.st === 'denied' ? 'r' : 't'}">${a.st === 'approved' ? 'IMEKUBALIWA' : a.st === 'denied' ? 'IMEKATALIWA' : 'INASUBIRI'}</span></td>
@@ -1943,23 +1972,24 @@ function clearAll() {
   const rr = () => { const sc = window.scrollY; render(); window.scrollTo(0, sc); };
   Object.assign(MG, {
     ot(t) { OTAB = t; rr(); }, fq(v) { OFQ = v; rr(); }, fa(v) { OFA = v; rr(); }, cp: copyTxt,
-    cForm(uid, ap) {
+    cForm(uid, ap, fixed) {
       const u = uid ? OSD.users.find(x => x.uid === uid) : null, a = ap ? OSD.applies.find(x => x.id === ap) : null;
       const apps = {}; if (u) String(u.a || '').split(',').filter(Boolean).forEach(x => { const [k, v] = x.split(':'); apps[k] = v === 'p' ? 'print' : 'view'; });
       if (a) String(a.apps || '').split(',').forEach(k => { apps[k] = 'view'; }); if (!u && !a) apps[C.tag] = 'view';
       const kind = u ? u.k : a ? a.k : 'P', ph = u ? u.p : a ? a.p : '';
       const d30 = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
-      const m = mdl(`<h3>${u ? '✎ BADILI MTEJA / EDIT CLIENT' : a ? '✔ KUBALI OMBI — SAJILI MTEJA' : '＋ SAJILI MTEJA MPYA / ADD CLIENT'}</h3>
+      const m = mdl(`<h3>${fixed ? '📲 TUMA LINK NA NENOSIRI MOJA KWA MOJA' : u ? '✎ BADILI MTEJA / EDIT CLIENT' : a ? '✔ KUBALI OMBI — SAJILI MTEJA' : '＋ SAJILI MTEJA MPYA / ADD CLIENT'}</h3>${fixed ? '<p class="mg-note">Bila ombi: jaza jina na namba ya simu (uliyonayo), chagua mifumo, kisha tuma kwa WhatsApp/SMS. Nenosiri litatengenezwa na mfumo; mpokeaji <b>hataweza kulibadilisha</b> na litafanya kazi kwenye <b>kifaa cha kwanza</b> atakachoingia nacho tu. Akimpa mtu mwingine halitafanya kazi, na hataona kamwe menyu ya mmiliki.</p>' : ''}
         <div class="mg-g2"><label class="mg-f">Jina kamili (ataingia nalo) / Full name<input id="cfN" value="${E(u ? u.n : a ? a.n : '')}"></label><label class="mg-f">Namba ya simu (ataingia nayo; WhatsApp) / Phone<input id="cfP" inputmode="tel" value="${E(ph ? '0' + String(ph).slice(3) : '')}"></label></div>
         <div class="mg-f">Aina ya mteja / Client type<div class="mg-chks"><label class="mg-chk"><input type=radio name=cfK value=P ${kind !== 'T' ? 'checked' : ''} onchange="document.getElementById('cfE').disabled=true"> ♾ Wa kudumu / Permanent</label><label class="mg-chk"><input type=radio name=cfK value=T ${kind === 'T' ? 'checked' : ''} onchange="document.getElementById('cfE').disabled=false"> ⏳ Wa muda / Temporary — hadi:</label><input type=date id="cfE" class="mg-in" value="${E(u && u.e ? u.e : d30)}" ${kind === 'T' ? '' : 'disabled'}></div></div>
         <div class="mg-f">Mifumo na ruhusa / Systems and rights<table class="mg-t mg-perm"><tbody>${Object.entries(APPL).map(([k, [n]]) => `<tr><td><b>${n}</b></td><td><select data-app="${k}" class="mg-in"><option value="">✕ Haruhusiwi</option><option value="view" ${apps[k] === 'view' ? 'selected' : ''}>👁 Kuona tu (view)</option><option value="print" ${apps[k] === 'print' ? 'selected' : ''}>🖨 Kuona na kuprint (view + print)</option></select></td></tr>`).join('')}</tbody></table></div>
-        <div class="mg-g2"><label class="mg-f">Nenosiri ${u ? '(acha wazi kubaki na la zamani)' : '(acha wazi → litatengenezwa)'} / Password<input id="cfW" placeholder="${u ? '••••••' : 'auto'}"></label><label class="mg-f">Maelezo / Note<input id="cfO" placeholder="mf. Mwalimu, Shule ya ..."></label></div>
-        <p class="mg-err" id="cfX"></p><div class="mg-row">${btn(u ? 'HIFADHI / SAVE' : 'SAJILI NA TENGENEZA NENOSIRI', `MG.cSave('${uid || ''}','${ap || ''}')`, 'g', '✔')}${btn('FUNGA', "this.closest('.mg-mdl').remove()", 'gr')}</div>`, true);
+        <div class="mg-g2">${fixed ? '<input type=hidden id="cfW" value="">' : `<label class="mg-f">Nenosiri ${u ? '(acha wazi kubaki na la zamani)' : '(acha wazi → litatengenezwa)'} / Password<input id="cfW" placeholder="${u ? '••••••' : 'auto'}"></label>`}<label class="mg-f">Maelezo / Note<input id="cfO" placeholder="mf. Mwalimu, Shule ya ..."></label></div>
+        <p class="mg-err" id="cfX"></p><div class="mg-row">${btn(fixed ? 'TENGENEZA LINK NA NENOSIRI' : u ? 'HIFADHI / SAVE' : 'SAJILI NA TENGENEZA NENOSIRI', `MG.cSave('${uid || ''}','${ap || ''}',${fixed ? 1 : 0})`, fixed ? 'p' : 'g', fixed ? '📲' : '✔')}${btn('FUNGA', "this.closest('.mg-mdl').remove()", 'gr')}</div>`, true);
       q$('#cfN', m).focus();
     },
-    async cSave(uid, ap) {
+    async cSave(uid, ap, fixed) {
       const apps = {}; q$$('.mg-perm select').forEach(s => { if (s.value) apps[s.dataset.app] = s.value; });
-      const b = { uid, name: q$('#cfN').value, phone: q$('#cfP').value, kind: (q$('input[name=cfK]:checked') || {}).value, exp: q$('#cfE').value, apps, pw: q$('#cfW').value, note: q$('#cfO').value };
+      const b = { uid, name: q$('#cfN').value, phone: q$('#cfP').value, kind: (q$('input[name=cfK]:checked') || {}).value, exp: q$('#cfE').value, apps, pw: q$('#cfW').value, note: q$('#cfO').value, fixed: fixed ? 1 : 0 };
+      if (fixed && phoneKey(b.phone).length < 11) { q$('#cfX').textContent = 'Weka namba ya simu sahihi (ndiyo itakayotumiwa link).'; return; }
       const er = t => { q$('#cfX').textContent = t; };
       if (normName(b.name).split(' ').length < 2) return er('Weka jina kamili (majina mawili au zaidi).'); if (!Object.keys(apps).length) return er('Ruhusu angalau mfumo mmoja.');
       try {
@@ -1969,13 +1999,14 @@ function clearAll() {
       } catch (e) { er(e.status ? e.message : 'Hakuna mtandao.'); }
     },
     sendCreds(u, pw, isNew) {
-      const apps = String(u.a || '').split(',').filter(Boolean).map(x => x.split(':')), sys = apps.map(([k, v]) => `• ${APPN(k)} (${v === 'p' ? 'kuona na kuprint' : 'kuona tu'}): ${appUrl(k)}`).join('\n');
-      const txt = `Habari ${u.n}.\n${isNew ? 'Umeruhusiwa kutumia mifumo ya MASSAI STUDIO' : 'Nenosiri lako jipya la mifumo ya MASSAI STUDIO'} (Mmiliki: ${OWNER}).\n\nIngia kwa JINA: ${u.n}${u.p ? '\nau SIMU: 0' + String(u.p).slice(3) : ''}\nNENOSIRI: ${pw}\nMuda: ${u.k === 'T' ? 'hadi ' + fd(u.e) : 'wa kudumu'}\n\n${sys}\n\nUkiingia, unaweza kubadili nenosiri. Usimpe mtu mwingine nenosiri lako.\nMawasiliano: WhatsApp +255 762 083 408`;
+      const apps = String(u.a || '').split(',').filter(Boolean).map(x => x.split(':')), sys = apps.map(([k, v]) => `• ${APPN(k)} (${v === 'p' ? 'kuona na kuprint' : 'kuona tu'}): ${appUrl(k)}${u.f ? '?mteja=' + u.uid : ''}`).join('\n');
+      const txt = u.f ? `Habari ${u.n}.\nUmetumiwa kiungo maalumu cha kuingia kwenye mifumo ya MASSAI STUDIO (Mmiliki: ${OWNER}).\n\n${sys}\n\n🔑 NENOSIRI: ${pw}\n⏳ Muda: ${u.k === 'T' ? 'hadi ' + fd(u.e) : 'wa kudumu'}\n\nZINGATIA: Fungua kiungo kwenye simu/kompyuta utakayotumia. Nenosiri hili ni lako peke yako — HALIBADILISHWI na linafanya kazi kwenye kifaa cha kwanza utakachoingia nacho tu. Ukimpa mtu mwingine halitafanya kazi.\nMawasiliano: WhatsApp +255 762 083 408` : `Habari ${u.n}.\n${isNew ? 'Umeruhusiwa kutumia mifumo ya MASSAI STUDIO' : 'Nenosiri lako jipya la mifumo ya MASSAI STUDIO'} (Mmiliki: ${OWNER}).\n\nIngia kwa JINA: ${u.n}${u.p ? '\nau SIMU: 0' + String(u.p).slice(3) : ''}\nNENOSIRI: ${pw}\nMuda: ${u.k === 'T' ? 'hadi ' + fd(u.e) : 'wa kudumu'}\n\n${sys}\n\nUkiingia, unaweza kubadili nenosiri. Usimpe mtu mwingine nenosiri lako.\nMawasiliano: WhatsApp +255 762 083 408`;
       const m = mdl(`<h3>📤 MTUMIE MTEJA NENOSIRI / SEND THE PASSWORD</h3><p>Mteja: <b>${E(u.n)}</b> ${u.p ? '• ' + E(showPhone(u.p)) : ''} • Nenosiri: <code class="mg-pw">${E(pw)}</code></p>
         <label class="mg-f">Ujumbe (unaweza kuubadili) / Message<textarea id="scT" rows=11>${E(txt)}</textarea></label>
         <div class="mg-row">${u.p ? `<button class="mg-b g" onclick="window.open('https://wa.me/${u.p}?text='+encodeURIComponent(document.getElementById('scT').value),'_blank')"><i>🟢</i>TUMA KWA WHATSAPP</button><button class="mg-b b" onclick="location.href='sms:+${u.p}?body='+encodeURIComponent(document.getElementById('scT').value)"><i>✉</i>TUMA KWA SMS</button>` : '<span class="mg-note">Hakuna namba ya simu — nakili ujumbe.</span>'}${btn('NAKILI / COPY', "MG.cp(document.getElementById('scT').value)", 'y', '⧉')}${btn('FUNGA', "this.closest('.mg-mdl').remove()", 'gr')}</div>`, true);
       return m;
     },
+    async cUnbind(uid) { const u = OSD.users.find(x => x.uid === uid); if (!confirm('Fungua kifaa cha ' + u.n + '? Ataweza kuingia tena kwenye kifaa kipya (cha kwanza atakachotumia). / Unbind the device?')) return; try { await api('/lb/admin/user', { uid, unbind: 1 }, true); toast('Kifaa kimefunguliwa ✔'); ownerLoad(); } catch (e) { toast(e.message); } },
     async cPw(uid) { const u = OSD.users.find(x => x.uid === uid); if (!confirm('Tengeneza nenosiri jipya la ' + u.n + '? / Create a new password?')) return; try { const r = await api('/lb/admin/user', { uid, resetPw: 'auto' }, true); MG.sendCreds(u, r.pw, false); } catch (e) { toast(e.message); } },
     async cSt(uid, st) { try { await api('/lb/admin/user', { uid, status: st }, true); ownerLoad(); } catch (e) { toast(e.message); } },
     async cDel(uid) { const u = OSD.users.find(x => x.uid === uid); if (!confirm('Ondoa mteja ' + u.n + ' kabisa? / Remove this client?')) return; try { await api('/lb/admin/user', { uid, remove: 1 }, true); ownerLoad(); } catch (e) { toast(e.message); } },
@@ -2146,7 +2177,7 @@ function clearAll() {
 .mg-chks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;align-items:center}.mg-chk{font-weight:600;font-size:13px;display:inline-flex;gap:6px;align-items:center}.mg-chk input{width:auto;margin:0}
 .mg-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.mg-row.sm{margin:0;gap:4px}
 .mg-b{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 15px;font-weight:800;font-size:12.5px;cursor:pointer;background:#2E4573;color:#fff;text-decoration:none;letter-spacing:.2px;font-family:inherit;box-shadow:0 6px 14px -9px rgba(0,0,0,.6)}
-.mg-row.sm .mg-b,.mg-b.sm{padding:6px 10px;font-size:11px}.mg-b i{font-style:normal}.mg-b.g{background:#1E8F4E}.mg-b.r{background:#C62F3B}.mg-b.y{background:#B8860B}.mg-b.b{background:#1F5FA8}.mg-b.t{background:#0E7C7B}.mg-b.k{background:#2b2b30}.mg-b.gr{background:#7a7f88}.mg-b:hover{filter:brightness(1.08)}
+.mg-row.sm .mg-b,.mg-b.sm{padding:6px 10px;font-size:11px}.mg-b i{font-style:normal}.mg-b.g{background:#1E8F4E}.mg-b.r{background:#C62F3B}.mg-b.y{background:#B8860B}.mg-b.b{background:#1F5FA8}.mg-b.t{background:#0E7C7B}.mg-b.k{background:#2b2b30}.mg-b.gr{background:#7a7f88}.mg-b.p{background:linear-gradient(90deg,#c2185b,#1e6fd9)}.mg-link{text-align:center}.mg-link .mg-lk-ic{width:62px;height:62px;margin:0 auto 8px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#ff4fa3,#1e90ff);box-shadow:0 0 26px rgba(255,79,163,.45)}.mg-link .pw input{font-size:18px}.mg-b:hover{filter:brightness(1.08)}
 .mg-note{color:#6b6b72;font-size:12.5px}.mg-pw{background:#fff4c2;padding:3px 8px;border-radius:6px;font-size:16px;font-weight:800;letter-spacing:1px}
 .mgc{display:block}.mg-card{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 10px 30px -22px rgba(0,0,0,.45);border-top:3px solid var(--gold,#D4A017)}.mg-card h3,.mg-card h4{margin:0 0 8px;color:var(--maroon,#16367A)}.mg-card.warn{border-top-color:#C62F3B;background:#fff8f6}
 .mg-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mg-hd p{margin:2px 0 0}
@@ -2180,7 +2211,8 @@ body.mpo-edit .sheetwrap table,body.mpo-edit .lpp table{outline:2px dashed rgba(
       else if (G.user && w) w.innerHTML = `👤 ${E(G.user.name)} ${permBadge()} ${expBadge()}${G.sid ? '' : ' <span class="mg-bdg r">BILA MTANDAO</span>'}${qLeftN() && M.perm !== 'print' ? ' <span class="mg-bdg t">📄 ' + qLeftN() + '</span>' : ''}`;
       const t = q$('.top .tools');
       if (t) {
-        if ((G.owner || G.user) && !t.querySelector('.pill-pin')) { t.insertAdjacentHTML('afterbegin', '<button class="pill c-purple pill-pin" onclick="MG.changePw()"><span></span><i>🔑</i></button>'); }
+        if ((G.owner || (G.user && !M.fixed && !LINKD())) && !t.querySelector('.pill-pin')) { t.insertAdjacentHTML('afterbegin', '<button class="pill c-purple pill-pin" onclick="MG.changePw()"><span></span><i>🔑</i></button>'); }
+        if (!G.owner && (M.fixed || LINKD())) q$$('.pill-pin', t).forEach(x => x.remove());
         const pp = t.querySelector('.pill-pin span'); if (pp) pp.textContent = G.owner ? 'BADILI NENO LA SIRI' : 'BADILI NENOSIRI';
         if (!G.owner && G.user && !t.querySelector('.pill-mg')) { t.insertAdjacentHTML('afterbegin', `<button class="pill c-teal pill-mg" onclick="MG.inbox()"><span>UJUMBE${M.unread ? ' (' + M.unread + ')' : ''}</span><i>📩</i></button>`); }
         const pm = t.querySelector('.pill-mg span'); if (pm) pm.textContent = 'UJUMBE' + (M.unread ? ' (' + M.unread + ')' : '');
@@ -2223,7 +2255,7 @@ body.mpo-edit .sheetwrap table,body.mpo-edit .lpp table{outline:2px dashed rgba(
     const who = q$('#who');
     if (who && ME) {
       if (GG.owner) { const b = who.querySelector('b'); if (b) b.textContent = OWNER; }
-      else if (GG.user && !who.querySelector('.mg-bdg')) { who.querySelector('b') && who.querySelector('b').insertAdjacentHTML('afterend', `<div style="margin:4px 0">${permBadge()}${expBadge()}</div>`); who.insertAdjacentHTML('beforeend', `<button class="btn sm" style="margin-top:6px" onclick="MG.inbox()">📩 ${L('Ujumbe', 'Messages')}${M.unread ? ' (' + M.unread + ')' : ''}</button> <button class="btn sm gh" style="margin-top:6px;color:#fff;border-color:rgba(255,255,255,.4)" onclick="MG.changePw()">🔑 ${L('Nenosiri', 'Password')}</button>`); }
+      else if (GG.user && !who.querySelector('.mg-bdg')) { who.querySelector('b') && who.querySelector('b').insertAdjacentHTML('afterend', `<div style="margin:4px 0">${permBadge()}${expBadge()}</div>`); who.insertAdjacentHTML('beforeend', `<button class="btn sm" style="margin-top:6px" onclick="MG.inbox()">📩 ${L('Ujumbe', 'Messages')}${M.unread ? ' (' + M.unread + ')' : ''}</button> ${M.fixed || LINKD() ? '' : `<button class="btn sm gh" style="margin-top:6px;color:#fff;border-color:rgba(255,255,255,.4)" onclick="MG.changePw()">🔑 ${L('Nenosiri', 'Password')}</button>`}`); }
     }
     if (V === 'set') q$$('main .card').forEach(cd => { if (/uAdd\(|uReset\(|nu"|forgot|showRecovery/.test(cd.innerHTML) && !cd.dataset.mg) { cd.dataset.mg = 1; cd.innerHTML = `<h3>👥 ${L('Watumiaji', 'Users')}</h3><p class="note">${L('Wateja (walimu) wanasajiliwa na mmiliki kwenye OWNER CONSOLE: jina kamili, simu, wa kudumu au wa muda, kuona tu au kuona na kuprint.', 'Clients are registered by the owner in the OWNER CONSOLE.')}</p>${GG.owner ? `<button class="btn" onclick="go('owner')">👑 OWNER CONSOLE</button> <button class="btn gh" onclick="MG.okeyForm()">🔑 ${L('Badili neno la siri la mmiliki', 'Change owner password')}</button>` : ''}`; } });
   }

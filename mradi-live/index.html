@@ -3308,4 +3308,95 @@ render(); loginDlg(); pull(true);
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
 setInterval(updLive, 30000);
 
-</script></body></html>
+</script><!--MRADI-TAZAMA--><script>
+/* ===== MRADI LIVE: KIUNGO CHA KUTAZAMA TU (watazamaji walioalikwa) · Edwin Brown Massai © 2026 ===== */
+(() => {
+  const ck = n => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+  const setCk = (n, v, age) => { document.cookie = n + '=' + encodeURIComponent(v) + ';path=/;max-age=' + (age == null ? 315360000 : age) + ';SameSite=Lax'; };
+  const QS = new URLSearchParams(location.search), q = (QS.get('tazama') || '').replace(/[^a-f0-9]/gi, '').slice(0, 24);
+  const LSg = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, LSs = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } };
+  if (q) { LSs('mradi_view', q); setCk('mdl', '1'); }
+  if (q || QS.has('mmiliki')) { try { const u = new URL(location.href); u.searchParams.delete('tazama'); u.searchParams.delete('mmiliki'); history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '') + u.hash); } catch (e) { } }
+  const VC = LSg('mradi_view');
+  const st = document.createElement('style');
+  st.textContent = `html.mvo [onclick="loginDlg()"],html.mvo [onclick="logout()"],html.mvo [onclick="apiDlg()"],html.mvo [onclick="accDlg()"],html.mvo .lgc{display:none!important}
+  .vw-box{margin-top:16px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(236,72,153,.10),rgba(59,130,246,.10));border:1px solid rgba(236,72,153,.35)}
+  .vw-box h4{margin:0 0 6px;font-size:15px}.vw-box .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.vw-box .g2{grid-template-columns:1fr}}
+  .vw-box input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #94a3b8;font:inherit}
+  .vw-l{margin-top:10px;max-height:260px;overflow:auto}.vw-r{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.55);margin-top:6px;font-size:13px;color:#0f172a}
+  .vw-r b{display:block}.vw-r small{color:#475569}.vw-r .a{display:flex;gap:6px;flex-wrap:wrap}
+  .vw-msg{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #94a3b8;font:inherit;min-height:120px}
+  #vwLockScr{position:fixed;inset:0;z-index:40;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(800px 500px at 20% 0%,rgba(236,72,153,.35),transparent 60%),linear-gradient(160deg,#060b1d,#101a3c);color:#e2e8f0}#vwLockScr h2{margin:8px 0;font-size:22px}#vwLockScr p{color:#cbd5e1;max-width:440px;margin:0 auto 14px}
+  .vw-ban{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;background:linear-gradient(90deg,#db2777,#2563eb);color:#fff;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)}`;
+  document.head.appendChild(st);
+
+  /* mradi ukifungwa (waalikwa tu): wasioalikwa wanaona skrini ya kufungwa */
+  function lockScr(on) {
+    let el = document.getElementById('vwLockScr');
+    if (on && !el) { el = document.createElement('div'); el.id = 'vwLockScr'; el.innerHTML = `<div><div style="font-size:54px">🔒</div><h2>Mradi huu unaonekana kwa walioalikwa tu</h2><p>Kama umealikwa, fungua kiungo ulichotumiwa. Mkuu wa Shule / Msimamizi: ingia.</p>${VC ? '' : '<button class="bt gold" onclick="loginDlg()">🔐 INGIA</button>'}</div>`; document.body.appendChild(el); }
+    if (!on && el) el.remove();
+  }
+  { const _a = api; api = async function (path, opt) { try { const r = await _a(path, opt); if (String(path).startsWith('/data')) lockScr(false); return r; } catch (e) { if (String(path).startsWith('/data') && /walioalikwa tu|kimesitishwa/.test(e.message || '') && !ROLE) lockScr(true); throw e; } }; }
+  if (!VC) setTimeout(() => pull(true), 60);
+  /* ---------- hali ya mtazamaji (kuona tu) ---------- */
+  if (VC) {
+    document.documentElement.classList.add('mvo');
+    try { TOKEN = ''; ROLE = ''; localStorage.removeItem('mradi_tok'); } catch (e) { }
+    loginDlg = function () { }; logout = function () { }; accDlg = function () { };
+    const _api = api;
+    api = function (path, opt) { if (String(path).startsWith('/data') && (!opt || !opt.method || opt.method === 'GET')) path += (path.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(VC); return _api(path, opt); };
+    const _render = render;
+    render = function () { _render(); const w = document.querySelector('.who'); if (w) w.innerHTML = '<b>👁 Mtazamaji aliyealikwa</b>anaona tu — hawezi kubadilisha'; if (!document.querySelector('.vw-ban')) { const b = document.createElement('div'); b.className = 'vw-ban'; b.textContent = '👁 UMEALIKWA KUTAZAMA TU'; document.body.appendChild(b); } };
+    document.querySelectorAll('.mdl').forEach(e => e.remove()); VER = 0; render(); pull(true);
+  }
+  /* mmiliki / mkuu: kurudisha kifaa kwenye hali ya kawaida */
+  if (QS.has('mmiliki')) setTimeout(async () => {
+    const p = prompt('MKUU WA SHULE / MMILIKI: andika nywila ya Mkuu wa Shule ili kuondoa hali ya "kutazama tu" kwenye kifaa hiki:'); if (!p) return;
+    try { const r = await fetch(API + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: 'mkuu', pass: p }) }); if (!r.ok) return alert('Nywila si sahihi.'); } catch (e) { return alert('Hakuna mtandao.'); }
+    LSs('mradi_view', null); setCk('mdl', '', 0); alert('Kifaa kimerudi kwenye hali ya kawaida ✔'); location.replace(location.pathname);
+  }, 600);
+
+  /* ---------- mfumo mama: tuma kiungo cha kutazama tu ---------- */
+  const tel = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const fdt = t => t ? new Date(t).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'bado hajafungua';
+  const vlink = c => (SHARE() || (location.origin + location.pathname)).split('?')[0] + '?tazama=' + c;
+  const vmsg = (n, c) => `Habari ${n}.\nUmealikwa KUTAZAMA maendeleo ya ${D.project.name} — ${D.project.school} (LIVE: picha, manunuzi, hatua za kazi na fedha).\n\n🔗 Fungua: ${vlink(c)}\n\nHuna haja ya nywila. Utaona tu, bila kubadilisha chochote.\n— ${ROLES[ROLE] || 'Mkuu wa Shule'}`;
+  async function vwBox(m) {
+    const box = document.createElement('div'); box.className = 'vw-box';
+    box.innerHTML = `<h4>👁 TUMA KIUNGO CHA KUTAZAMA TU</h4><p class="note" style="margin:0 0 8px">Mtumie unayemtaka aone mradi LIVE bila kuhariri chochote. Hataona kamwe kitufe cha kuingia (Mkuu/Msimamizi).</p>
+      <div class="g2"><input id="vwN" placeholder="Jina la mtazamaji"><input id="vwP" inputmode="tel" placeholder="Namba ya simu (07xx…)"></div>
+      <div class="tools" style="margin-top:8px">${bt('TENGENEZA KIUNGO', '', 'green sm', '＋')}</div><div id="vwOut"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700;font-size:13px"><input type="checkbox" id="vwLock"> 🔒 Waalikwa tu: wengine wasione mradi hata wakiwa na link ya kawaida</label>
+      <div class="vw-l" id="vwL"><p class="note">Inapakia…</p></div>`;
+    (m.querySelector('.mbx, .box, .card') || m.firstElementChild || m).appendChild(box);
+    const out = box.querySelector('#vwOut'), L = box.querySelector('#vwL'), lock = box.querySelector('#vwLock');
+    const draw = vw => {
+      lock.checked = !!vw.lock;
+      const ent = Object.entries(vw.list || {}).sort((a, b) => b[1].t - a[1].t);
+      L.innerHTML = ent.length ? ent.map(([c, x]) => `<div class="vw-r"><div><b>${esc(x.n)} ${x.on === 0 ? '<span class="chip">⏸ amesitishwa</span>' : ''}</b><small>${esc(x.p ? '+' + x.p : '')} · aliingia: ${fdt(x.last)}</small></div><div class="a">${x.p ? `<a class="bt green sm" target="_blank" href="https://wa.me/${x.p}?text=${encodeURIComponent(vmsg(x.n, c))}">🟢 WA</a><a class="bt teal sm" href="sms:+${x.p}?body=${encodeURIComponent(vmsg(x.n, c))}">💬 SMS</a>` : ''}<button class="bt ghost sm" data-on="${c}" data-v="${x.on === 0 ? 1 : 0}">${x.on === 0 ? '▶ RUHUSU' : '⏸ SITISHA'}</button><button class="bt red sm" data-del="${c}">🗑</button></div></div>`).join('') : '<p class="note">Bado hujamwalika mtazamaji yeyote.</p>';
+      L.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!confirm('Ondoa mtazamaji huyu? Kiungo chake hakitafanya kazi tena.')) return; draw((await api('/viewers', { method: 'POST', body: JSON.stringify({ del: b.dataset.del }) })).viewers); });
+      L.querySelectorAll('[data-on]').forEach(b => b.onclick = async () => draw((await api('/viewers', { method: 'POST', body: JSON.stringify({ on: { code: b.dataset.on, v: +b.dataset.v } }) })).viewers));
+    };
+    lock.onchange = async () => { try { draw((await api('/viewers', { method: 'POST', body: JSON.stringify({ lock: lock.checked ? 1 : 0 }) })).viewers); say(lock.checked ? '🔒 Sasa ni waalikwa tu wanaoona mradi.' : '🔓 Mradi uko wazi kwa wenye link.'); } catch (e) { say('⚠ ' + e.message); lock.checked = !lock.checked; } };
+    box.querySelector('.tools .bt').onclick = async () => {
+      const n = box.querySelector('#vwN').value.trim(), p = tel(box.querySelector('#vwP').value);
+      if (!n) return say('Andika jina la mtazamaji.'); if (p.length < 11) return say('Andika namba sahihi ya simu.');
+      try {
+        const r = await api('/viewers', { method: 'POST', body: JSON.stringify({ add: { n, p } }) }), msg = vmsg(n, r.code); draw(r.viewers);
+        out.innerHTML = `<textarea class="vw-msg">${esc(msg)}</textarea><div class="tools"><a class="bt green sm" target="_blank" href="https://wa.me/${p}?text=${encodeURIComponent(msg)}">🟢 TUMA KWA WHATSAPP</a><a class="bt teal sm" href="sms:+${p}?body=${encodeURIComponent(msg)}">💬 TUMA KWA SMS</a></div>`;
+        box.querySelector('#vwN').value = ''; box.querySelector('#vwP').value = '';
+      } catch (e) { say('⚠ ' + (e.message || 'Hakuna mtandao.')); }
+    };
+    try { draw((await api('/viewers')).viewers); } catch (e) { L.innerHTML = '<p class="note">⚠ Unahitaji mtandao kuona watazamaji.</p>'; }
+  }
+  const _sd = shareDlg;
+  shareDlg = function () {
+    if (VC) { return say('Umealikwa kutazama tu.'); }
+    if (!ROLE) return _sd();
+    if (!SHARE()) { const m = modal('<h3>🔗 Kiungo cha mradi</h3>'); vwBox(m); return; }
+    _sd(); const all = document.querySelectorAll('.mdl'), m = all[all.length - 1]; if (m) vwBox(m);
+  };
+})();
+
+</script><!--/MRADI-TAZAMA-->
+</body></html>

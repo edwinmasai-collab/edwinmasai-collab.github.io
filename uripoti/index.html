@@ -1634,15 +1634,31 @@ let GIVEN = {};
 ROLE_N.afisa = 'Afisa Elimu';
 
 /* ---------- kiungo (link) cha shule / afisa ---------- */
+/* KIUNGO: kifaa kilichofunguliwa kwa kiungo cha shule/afisa kinabaki kwenye kiungo hicho; hakioni kamwe ukurasa wa Admin/Owner
+   (isipokuwa mmiliki: ?mmiliki=1 + nywila ya mmiliki). ?jaribio=1 = kujaribu kiungo bila kufunga kifaa. */
+const ckGet = n => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+const ckSet = (n, v, age) => { document.cookie = n + '=' + encodeURIComponent(v) + ';path=/;max-age=' + (age == null ? 315360000 : age) + ';SameSite=Lax'; };
+function devId() { let d = ckGet('mdev'); try { d = d || localStorage.getItem('mdl_dev') || ''; } catch (e) { } if (!d) { const a = crypto.getRandomValues(new Uint8Array(9)); d = 'D' + [...a].map(x => x.toString(36).padStart(2, '0')).join('').toUpperCase().slice(0, 16); } ckSet('mdev', d); try { localStorage.setItem('mdl_dev', d); } catch (e) { } return d; }
+const devName = () => { const u = navigator.userAgent; return (/Android/i.test(u) ? 'Android' : /iPhone|iPad/i.test(u) ? 'iPhone' : /Windows/i.test(u) ? 'Windows PC' : /Mac/i.test(u) ? 'Mac' : 'Kifaa') + ' • ' + ((u.match(/(Chrome|Firefox|Edg|Safari)\/[\d.]+/) || [''])[0].split('.')[0]); };
 const LINKX = (() => {
-  const a = (QS.get('afisa') || '').trim().toUpperCase(), s = decodeURIComponent(QS.get('shule') || QS.get('s') || '').trim().toUpperCase();
+  const a = (QS.get('afisa') || '').trim().toUpperCase(), s = decodeURIComponent(QS.get('shule') || QS.get('s') || '').trim().toUpperCase(), test = QS.has('jaribio');
   try {
-    if (a) { localStorage.setItem('urp_link', 'AFISA:' + a); return 'AFISA:' + a; }
-    if (s) { if (s === 'HALMASHAURI' || s === 'ADMIN' || s === MW) { localStorage.removeItem('urp_link'); return ''; } localStorage.setItem('urp_link', s); return s; }
-    if (QS.has('main')) { localStorage.removeItem('urp_link'); return ''; }
-    return localStorage.getItem('urp_link') || '';
+    const kept = localStorage.getItem('urp_link') || '';
+    if (QS.has('mmiliki')) return kept;
+    if (a) { if (test) return 'AFISA:' + a; if (kept && kept !== 'AFISA:' + a) return kept; localStorage.setItem('urp_link', 'AFISA:' + a); ckSet('mdl', '1'); return 'AFISA:' + a; }
+    if (s) {
+      if (s === 'HALMASHAURI' || s === 'ADMIN' || s === MW) { if (kept) return kept; return ''; }
+      if (test) return s; if (kept && kept !== s) return kept; localStorage.setItem('urp_link', s); ckSet('mdl', '1'); return s;
+    }
+    return kept;
   } catch (e) { return a ? 'AFISA:' + a : s; }
 })();
+const NOADM = () => !!LINKX || ckGet('mdl') === '1';
+if (QS.has('mmiliki')) setTimeout(async () => {
+  const p = prompt('MMILIKI: andika nywila ya mmiliki ili kuondoa kiungo kwenye kifaa hiki:'); if (!p) return;
+  try { await api('/login', { method: 'POST', body: JSON.stringify({ sch: OWN, role: 'owner', pw: p }) }, 1); } catch (e) { return alert(e.status ? 'Nywila si sahihi.' : 'Hakuna mtandao.'); }
+  try { localStorage.removeItem('urp_link'); localStorage.removeItem('urp_ses'); } catch (e) { } ckSet('mdl', '', 0); alert('Kifaa kimerudi kwenye hali ya kawaida ✔'); location.replace(location.pathname + '?main=1');
+}, 700);
 const LMODE = LINKX.startsWith('AFISA:') ? 'afisa' : LINKX ? 'school' : 'mw';
 if (SES && LINKX && SES.sch !== LINKX) { SES = null; try { localStorage.removeItem('urp_ses'); } catch (e) { } }
 
@@ -1694,8 +1710,10 @@ navs = function () {
   else if (r === 'afisa') L = ['out', 'dd', 'acc'];
   else if (r === 'msajili') L = ['att', 'md', 'gen', 'ps', 'rep', 'acc'];
   else L = ['md', 'att', 'gen', 'ps', 'rep', 'inbox'].concat(hasL ? [] : ['se'], ['dd', 'drep', 'set', 'acc']);
+  if (SES.fixed) L = L.filter(k => k !== 'acc');
   return L.map(k => [k, ...NV[k]]);
 };
+{ const _acc = VIEWS.acc; VIEWS.acc = () => SES && SES.fixed ? `<div class="ph"><h2>🔑 ${t('Akaunti')}</h2></div><div class="card" style="max-width:560px"><p>🔒 ${t('Nywila yako ulipewa na Admin pamoja na kiungo: haiwezi kubadilishwa, na inafanya kazi kwenye kifaa hiki tu.')}</p></div>` : _acc(); }
 const _badge = badge; badge = k => { if (k === 'att' && SES.role === 'mkuu' && FLOW().st === 'sent') return 1; if (k === 'out') return Object.keys((DB.out || {})[YR()] || {}).length; return _badge(k); };
 
 /* ---------- mwonekano (theme) ---------- */
@@ -1808,9 +1826,9 @@ loginPage = function () {
   const afo = (DB.cfg.afisa || []).find(a => a.id === af);
   document.title = t('TAARIFA YA URIPOTI WA KIDATO CHA KWANZA') + (sch ? ' — ' + sch : '');
   const title = `<h1>${t('TAARIFA YA URIPOTI WA')} <b>${t('KIDATO CHA KWANZA')}</b>${sch ? `<span class="lsn">${t('SHULE YA SEKONDARI')} ${esc(sch)}</span>` : af ? `<span class="lsn">${esc(afo ? afo.t : t('AFISA ELIMU'))}</span>` : ''}</h1>`;
-  const form = LMODE === 'mw' ? `<div class="f"><label>${t('KWA AJILI YA ADMIN NA OWNER')}</label><select id="lsch"><option value="${MW}" selected>${MW} ★</option><option value="${HQ}">🏛️ ${t('HALMASHAURI — ADMIN')}</option><option value="${OWN}">👑 ${t('MMILIKI WA MFUMO (OWNER)')}</option></select></div>`
-    : LMODE === 'school' ? `<div class="lkc"><small>🔗 ${t('KIUNGO MAALUM CHA')}</small><b>🏫 ${t('SHULE YA SEKONDARI')} ${esc(sch)}</b><span>👔 ${t('Mkuu wa Shule')}: <b id="lhead" style="font-size:13px">${esc(hd.n || h0[0] || '—')}${(hd.p || h0[1]) ? ' · 📞 ' + esc(hd.p || h0[1]) : ''}</b></span><a href="${location.pathname}?main=1">${t('Si shule yako? Fungua ukurasa mkuu')}</a></div>`
-      : `<div class="lkc"><small>🔗 ${t('KIUNGO MAALUM CHA')}</small><b>🎓 ${esc(afo ? afo.t : af)}</b><span>${esc(afo && afo.n ? afo.n : DB.cfg.halm)}</span><a href="${location.pathname}?main=1">${t('Fungua ukurasa mkuu')}</a></div>`;
+  const form = LMODE === 'mw' ? (NOADM() ? `<div class="f"><label>${t('SHULE')}</label><select id="lsch"><option value="${MW}" selected>${MW} ★</option></select></div>` : `<div class="f"><label>${t('KWA AJILI YA ADMIN NA OWNER')}</label><select id="lsch"><option value="${MW}" selected>${MW} ★</option><option value="${HQ}">🏛️ ${t('HALMASHAURI — ADMIN')}</option><option value="${OWN}">👑 ${t('MMILIKI WA MFUMO (OWNER)')}</option></select></div>`)
+    : LMODE === 'school' ? `<div class="lkc"><small>🔗 ${t('KIUNGO MAALUM CHA')}</small><b>🏫 ${t('SHULE YA SEKONDARI')} ${esc(sch)}</b><span>👔 ${t('Mkuu wa Shule')}: <b id="lhead" style="font-size:13px">${esc(hd.n || h0[0] || '—')}${(hd.p || h0[1]) ? ' · 📞 ' + esc(hd.p || h0[1]) : ''}</b></span></div>`
+      : `<div class="lkc"><small>🔗 ${t('KIUNGO MAALUM CHA')}</small><b>🎓 ${esc(afo ? afo.t : af)}</b><span>${esc(afo && afo.n ? afo.n : DB.cfg.halm)}</span></div>`;
   $('#app').innerHTML = `<div class="lg lg2 ${LMODE}" style="background-image:url(${BGS[bg] || BGS.kijani})"><div class="bgs">${Object.keys(BGS).map(k => `<button class="${k === bg ? 'on' : ''}" title="${k}" style="background-image:url(${BGS[k]})" onclick="try{localStorage.setItem('urp_bg','${k}')}catch(e){};loginPage()"></button>`).join('')}</div>
    <div class="cdw">${cdHTML()}</div>
    <div class="lw"><div class="lh">
@@ -1839,9 +1857,9 @@ loginPage = function () {
     const s = curSch(), yr = $('#lyr').value, pw = $('#lpw').value, r = s === HQ ? 'admin' : s === OWN ? 'owner' : LMODE === 'afisa' ? 'afisa' : role, b = $('#lgo');
     b.disabled = true; b.textContent = '⏳ ' + t('Inaingia…');
     let tk = null, off = false, must = 0;
-    try { const j = await api('/login', { method: 'POST', body: JSON.stringify({ sch: s, role: r, pw }) }, 1); tk = j.token; must = j.must ? 1 : 0; if (!must) credSave(s, r, pw, tk); }
+    let fx = 0; try { const j = await api('/login', { method: 'POST', body: JSON.stringify({ sch: s, role: r, pw, devid: devId(), dvn: devName() }) }, 1); tk = j.token; must = j.must ? 1 : 0; fx = j.fixed ? 1 : 0; if (!must) credSave(s, r, pw, tk); }
     catch (e) { if (e.status) { b.disabled = false; b.innerHTML = '🔐 ' + t('INGIA'); say('⚠ ' + e.message); $('#lpw').select(); return; } tk = credCheck(s, r, pw); off = true; if (!tk) { b.disabled = false; b.innerHTML = '🔐 ' + t('INGIA'); return say('📴 ' + t('Hakuna mtandao. Kuingia mara ya kwanza kwenye kifaa hiki kunahitaji mtandao.')); } }
-    SES = { sch: s, role: r, yr: +yr, at: Date.now(), tk }; if (must) SES.must = 1; saveSes();
+    SES = { sch: s, role: r, yr: +yr, at: Date.now(), tk }; if (must) SES.must = 1; if (fx) SES.fixed = 1; else if (off) { try { const o = JSON.parse(localStorage.getItem('urp_fx') || '{}'); if (o[s + '|' + r]) SES.fixed = 1; } catch (e) { } } if (fx) { try { const o = JSON.parse(localStorage.getItem('urp_fx') || '{}'); o[s + '|' + r] = 1; localStorage.setItem('urp_fx', JSON.stringify(o)); } catch (e) { } } saveSes();
     if (must) return render();
     V = navs()[0][0]; render(); pull(1); say((off ? '📴 ' + t('Umeingia bila mtandao') + ' · ' : '✔ ') + t('Karibu') + ', ' + t(ROLE_N[r]) + (s !== HQ && s !== OWN && r !== 'afisa' ? ' — ' + s : ''));
   };
@@ -1944,17 +1962,17 @@ const BASE = () => location.origin + location.pathname;
 const linkOf = n => BASE() + '?shule=' + encodeURIComponent(n);
 const linkAf = id => BASE() + '?afisa=' + encodeURIComponent(id);
 const pwInfo = (sch, role) => { const k = akey(sch, role); return GIVEN[k] ? { pw: GIVEN[k], st: 'given' } : CHANGED.includes(k) ? { pw: '', st: 'self' } : { pw: defPass(sch, role), st: 'def' }; };
-const inviteMsg = n => { const h = n === MW ? DB.cfg.mkuu : (DB.heads[n] || {}), p = pwInfo(n, 'mkuu'); return `${t('Habari')} ${h.n ? 'Mwl. ' + h.n : ''}, ${t('Mkuu wa Shule ya Sekondari')} ${n}.\n\n${t('Karibu kwenye mfumo wa TAARIFA YA URIPOTI WA KIDATO CHA KWANZA')} ${YR()} — ${DB.cfg.halm}.\n\n🔗 ${t('Kiungo chako')}: ${linkOf(n)}\n🔐 ${t('Nywila ya Mkuu wa Shule')}: ${p.pw || t('(tumia nywila uliyoibadilisha)')}\n🗂️ ${t('Msajili wa Wanafunzi anaingia kwa kiungo hicho hicho, akichagua MSAJILI, kwa nywila 0000 mara ya kwanza (kisha ataweka yake).')}\n\n${t('Hatua')}: (1) ${t('pakia majina ya wanafunzi waliopangiwa shule yako')}, (2) ${t('Msajili ajaze mahudhurio/uripoti kila siku na akutumie')}, (3) ${t('kuanzia tarehe')} ${fd(startD())} ${t('tuma taarifa kwa Admin kila siku ya kazi kabla ya saa')} ${DB.cfg.deadline}.\n\n${t('Ahsante.')} — ${DB.cfg.admin.n || 'Admin'}, ${DB.cfg.halmShort}`; };
-const afMsg = a => { const p = pwInfo('AFISA:' + a.id, 'afisa'); return `${t('Habari')} ${a.n || ''}, ${a.t}.\n\n${t('Taarifa za uripoti wa kidato cha kwanza za')} ${DB.cfg.halm} ${t('zitakufikia moja kwa moja kwenye kiungo hiki kila Admin anapotuma')}:\n🔗 ${linkAf(a.id)}\n🔐 ${t('Nywila')}: ${p.pw || t('(tumia nywila uliyoibadilisha)')}\n\n— ${DB.cfg.admin.n || 'Admin'}, ${DB.cfg.halmShort}`; };
+const inviteMsg = n => { const h = n === MW ? DB.cfg.mkuu : (DB.heads[n] || {}), p = pwInfo(n, 'mkuu'); return `${t('Habari')} ${h.n ? 'Mwl. ' + h.n : ''}, ${t('Mkuu wa Shule ya Sekondari')} ${n}.\n\n${t('Karibu kwenye mfumo wa TAARIFA YA URIPOTI WA KIDATO CHA KWANZA')} ${YR()} — ${DB.cfg.halm}.\n\n🔗 ${t('Kiungo chako')}: ${linkOf(n)}\n🔐 ${t('Nywila ya Mkuu wa Shule')}: ${p.pw || t('(tumia nywila uliyoibadilisha)')}${p.st === 'given' ? '\n🔒 ' + t('Nywila hii ni yako peke yako: haibadilishwi na inafanya kazi kwenye kifaa cha kwanza utakachoingia nacho tu (ukimpa mtu mwingine haitafanya kazi).') : ''}\n🗂️ ${t('Msajili wa Wanafunzi anaingia kwa kiungo hicho hicho, akichagua MSAJILI, kwa nywila 0000 mara ya kwanza (kisha ataweka yake).')}\n\n${t('Hatua')}: (1) ${t('pakia majina ya wanafunzi waliopangiwa shule yako')}, (2) ${t('Msajili ajaze mahudhurio/uripoti kila siku na akutumie')}, (3) ${t('kuanzia tarehe')} ${fd(startD())} ${t('tuma taarifa kwa Admin kila siku ya kazi kabla ya saa')} ${DB.cfg.deadline}.\n\n${t('Ahsante.')} — ${DB.cfg.admin.n || 'Admin'}, ${DB.cfg.halmShort}`; };
+const afMsg = a => { const p = pwInfo('AFISA:' + a.id, 'afisa'); return `${t('Habari')} ${a.n || ''}, ${a.t}.\n\n${t('Taarifa za uripoti wa kidato cha kwanza za')} ${DB.cfg.halm} ${t('zitakufikia moja kwa moja kwenye kiungo hiki kila Admin anapotuma')}:\n🔗 ${linkAf(a.id)}\n🔐 ${t('Nywila')}: ${p.pw || t('(tumia nywila uliyoibadilisha)')}${p.st === 'given' ? '\n🔒 ' + t('Nywila hii ni yako peke yako: haibadilishwi na inafanya kazi kwenye kifaa cha kwanza utakachoingia nacho tu.') : ''}\n\n— ${DB.cfg.admin.n || 'Admin'}, ${DB.cfg.halmShort}`; };
 const tel = p => String(p || '').replace(/[^\d]/g, '').replace(/^0/, '255');
-const pwCell = (sch, role) => { const p = pwInfo(sch, role); return p.st === 'self' ? tag('🔒 ' + t('amebadilisha'), 'gr') : `<code>${esc(p.pw)}</code> ${p.st === 'given' ? tag(t('maalum'), 'ok') : tag(t('awali'), 'wa')}`; };
+const pwCell = (sch, role) => { const p = pwInfo(sch, role), b = BOUND[akey(sch, role)]; return p.st === 'self' ? tag('🔒 ' + t('amebadilisha'), 'gr') : `<code>${esc(p.pw)}</code> ${p.st === 'given' ? tag(t('maalum'), 'ok') : tag(t('awali'), 'wa')}${b ? `<br>${b.dv ? tag('📱 ' + (b.dvn || t('kifaa kimefungwa')), 'ok') + ' ' + bt('', `pwUnbind('${esc(sch)}','${role}')`, 'ghost sm', '🔓') : tag('🔗 ' + t('hajaingia bado'), 'gr')}${b.bad ? ' ' + tag('⛔ ' + t('majaribio') + ' ' + b.bad, 'wa') : ''}` : ''}`; };
 VIEWS.links = () => {
   const y = YR(), S = schoolsY(y);
   const row = (n, i) => { const h = n === MW ? DB.cfg.mkuu : (DB.heads[n] || {}), ph = tel(h.p), m = inviteMsg(n);
     return `<tr><td>${i + 1}</td><td style="text-align:left"><b>${esc(n)}</b><br><small>${esc(kataOf(n))}</small></td><td style="text-align:left">${esc(h.n || '—')}<br><small>${esc(h.p || '')}</small></td>
      <td><code class="lk" title="${esc(linkOf(n))}">?shule=${esc(n)}</code></td><td>${pwCell(n, 'mkuu')}<div class="rw">${n === MW && SES.role !== 'owner' ? '' : bt('', `pwGive('${esc(n)}','mkuu')`, 'gold sm', '🎲') + (pwInfo(n, 'mkuu').st !== 'def' ? bt('', `pwReset('${esc(n)}','mkuu')`, 'ghost sm', '↺') : '')}</div></td>
      <td>${pwCell(n, 'msajili')}<div class="rw">${pwInfo(n, 'msajili').st !== 'def' ? bt(t('0000'), `pwReset('${esc(n)}','msajili')`, 'ghost sm', '↺') : ''}</div></td>
-     <td style="white-space:nowrap">${bt('', `cpText(inviteMsg('${esc(n)}'))`, 'ghost sm', '📋')}${ph ? `<a class="bt wa sm" target="_blank" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}">🟢 WA</a><a class="bt teal sm" href="sms:+${ph}?body=${encodeURIComponent(m)}">💬 SMS</a>` : tag(t('hakuna namba'), 'gr')}${bt('', `window.open('${esc(linkOf(n))}','_blank')`, 'ghost sm', '↗️')}</td></tr>`; };
+     <td style="white-space:nowrap">${bt('', `cpText(inviteMsg('${esc(n)}'))`, 'ghost sm', '📋')}${ph ? `<a class="bt wa sm" target="_blank" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}">🟢 WA</a><a class="bt teal sm" href="sms:+${ph}?body=${encodeURIComponent(m)}">💬 SMS</a>` : tag(t('hakuna namba'), 'gr')}${bt('', `window.open('${esc(linkOf(n))}&jaribio=1','_blank')`, 'ghost sm', '↗️')}</td></tr>`; };
   const A = afisaList();
   return `<div class="ph"><h2>🔗 ${t('Viungo (links) na nywila')}<small>${t('Kila mkuu anatumiwa kiungo chake na nywila; akiingia anakutana moja kwa moja na mfumo wa shule yake. Msajili anaingia kwa kiungo hicho hicho kwa 0000 mara ya kwanza.')}</small></h2><div class="tools">${bt(t('NYWILA MAALUM KWA WAKUU WOTE'), 'pwGiveAll()', 'gold sm', '🎲')}${bt(t('NAKILI VIUNGO VYOTE'), 'cpAll()', 'ghost sm', '📋')}${bt(t('ONYESHA UPYA'), 'pull(1)', 'ghost sm', '🔄')}</div></div>
    ${ONLINE === false ? `<div class="ban wa">📴 ${t('Huna mtandao — nywila zinaonyeshwa kama zilivyokuwa mara ya mwisho.')}</div>` : ''}
@@ -1964,6 +1982,7 @@ VIEWS.links = () => {
    ${A.map(a => { const ph = tel(a.p), m = afMsg(a); return `<tr><td style="text-align:left"><b>${esc(a.t)}</b></td><td><input value="${esc(a.n || '')}" onchange="afSet('${a.id}','n',this.value)" style="min-width:150px"></td><td><input value="${esc(a.p || '')}" placeholder="07xx xxx xxx" onchange="afSet('${a.id}','p',this.value)" style="min-width:110px"></td><td><code class="lk">?afisa=${esc(a.id)}</code></td><td>${pwCell('AFISA:' + a.id, 'afisa')}<div class="rw">${bt('', `pwGive('AFISA:${a.id}','afisa')`, 'gold sm', '🎲')}</div></td><td style="white-space:nowrap">${bt('', `cpText(afMsg(afisaList().find(x=>x.id==='${a.id}')))`, 'ghost sm', '📋')}${ph ? `<a class="bt wa sm" target="_blank" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}">🟢 WA</a><a class="bt teal sm" href="sms:+${ph}?body=${encodeURIComponent(m)}">💬 SMS</a>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>
    <div class="card"><h3>🏛️ ${t('Kiungo cha ukurasa mkuu (Mwamagembe, Admin na Owner)')}</h3><code class="lk">${esc(BASE())}?main=1</code></div>`;
 };
+{ const _lk = VIEWS.links; VIEWS.links = () => { if (!UI.chgAt || Date.now() - UI.chgAt > 20000) { UI.chgAt = Date.now(); api('/changed').then(c => { CHANGED = c.changed || []; GIVEN = c.given || {}; BOUND = c.bound || {}; if (V === 'links') render(); }).catch(() => { }); } return _lk(); }; }
 /* maafisa: Takwimu na Vifaa, Halmashauri + Afisa Elimu Kata wa kila kata yenye shule */
 function afisaList() {
   const L = (DB.cfg.afisa || []).slice(), katas = [...new Set(schoolsY().map(s => kataOf(s.n)).filter(Boolean))].sort();
@@ -1972,7 +1991,9 @@ function afisaList() {
 }
 function afSet(id, f, v) { const L = afisaList().map(a => Object.assign({}, a)); const a = L.find(x => x.id === id); if (!a) return; a[f] = v.trim(); act({ t: 'cfg', k: 'afisa', v: L }, 1); }
 const genPw = n => String(n).replace(/^AFISA:/, '').replace(/[^A-Z]/g, '').slice(0, 4) + '-' + (1000 + Math.floor(Math.random() * 9000));
-async function pwApi(body) { const r = await api('/pass', { method: 'POST', body: JSON.stringify(body) }); try { const c = await api('/changed'); CHANGED = c.changed || []; GIVEN = c.given || {}; } catch (e) { } return r; }
+let BOUND = {};
+async function pwApi(body) { const r = await api('/pass', { method: 'POST', body: JSON.stringify(body) }); try { const c = await api('/changed'); CHANGED = c.changed || []; GIVEN = c.given || {}; BOUND = c.bound || {}; } catch (e) { } return r; }
+async function pwUnbind(sch, role) { if (!confirm(t('Fungua kifaa cha') + ' ' + sch.replace('AFISA:', '') + '? ' + t('Ataweza kuingia tena kwenye kifaa kipya (cha kwanza atakachotumia).'))) return; try { await pwApi({ unbind: { sch, role } }); render(); say('🔓 ' + sch.replace('AFISA:', '')); } catch (e) { say('⚠ ' + (e.status ? e.message : t('Unahitaji mtandao.'))); } }
 async function pwGive(sch, role, quiet) {
   if (role === 'afisa' && !(DB.cfg.afisa || []).some(a => 'AFISA:' + a.id === sch)) await new Promise(r => { act({ t: 'cfg', k: 'afisa', v: afisaList() }, 1); setTimeout(r, 900); });
   const pw = quiet ? genPw(sch) : prompt(t('Nywila maalum ya') + ' ' + sch.replace('AFISA:', ''), genPw(sch)); if (!pw) return;
