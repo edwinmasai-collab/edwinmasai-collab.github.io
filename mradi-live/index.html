@@ -3333,8 +3333,8 @@ setInterval(updLive, 30000);
   /* mradi ukifungwa (waalikwa tu): wasioalikwa wanaona skrini ya kufungwa */
   function lockScr(on) {
     let el = document.getElementById('vwLockScr');
-    if (on && !el) { el = document.createElement('div'); el.id = 'vwLockScr'; el.innerHTML = `<div><div style="font-size:54px">🔒</div><h2>Mradi huu unaonekana kwa walioalikwa tu</h2><p>Kama umealikwa, fungua kiungo ulichotumiwa. Mkuu wa Shule / Msimamizi: ingia.</p>${VC ? '' : '<button class="bt gold" onclick="loginDlg()">🔐 INGIA</button>'}</div>`; document.body.appendChild(el); }
-    if (!on && el) el.remove();
+    if (on && !el) { el = document.createElement('div'); el.id = 'vwLockScr'; el.innerHTML = VC ? `<div><div style="font-size:54px">⏳</div><h2>Kiungo chako kinaandaliwa…</h2><p>Kama umealikwa sasa hivi, subiri dakika moja: ukurasa utajifungua wenyewe. Ikiendelea hivi, mwombe Mkuu wa Shule akutumie kiungo upya.</p></div>` : `<div><div style="font-size:54px">🔒</div><h2>Mradi huu unaonekana kwa walioalikwa tu</h2><p>Kama umealikwa, fungua kiungo ulichotumiwa. Mkuu wa Shule / Msimamizi: ingia.</p><button class="bt gold" onclick="loginDlg()">🔐 INGIA</button></div>`; document.body.appendChild(el); if (VC) { clearInterval(lockScr.t); lockScr.t = setInterval(() => { if (document.getElementById('vwLockScr')) pull(true); else clearInterval(lockScr.t); }, 12000); } }
+    if (!on && el) { el.remove(); clearInterval(lockScr.t); }
   }
   { const _a = api; api = async function (path, opt) { try { const r = await _a(path, opt); if (String(path).startsWith('/data')) lockScr(false); return r; } catch (e) { if (String(path).startsWith('/data') && /walioalikwa tu|kimesitishwa/.test(e.message || '') && !ROLE) lockScr(true); throw e; } }; }
   if (!VC) setTimeout(() => pull(true), 60);
