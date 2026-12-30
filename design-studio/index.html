@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MASSAI DESIGN STUDIO</title><meta name="theme-color" content="#0b1230"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#070b1f;--bg2:#0d1433;--card:rgba(16,24,58,.82);--ln:rgba(255,255,255,.12);--tx:#e9f0ff;--mu:#9fb0d6;--pk:#ff4fa3;--bl:#1e90ff;--gr:#22d36b;--ye:#ffd400;--rd:#ff3b5c;--in:rgba(255,255,255,.06);--sh:0 18px 50px rgba(0,0,0,.35)}
+html.light{--bg:#eef2fb;--bg2:#ffffff;--card:rgba(255,255,255,.92);--ln:rgba(10,20,60,.12);--tx:#0d1530;--mu:#56618a;--in:#f4f6fc;--sh:0 10px 30px rgba(20,30,80,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.18),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(34,211,107,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html.light body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.10),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.10),transparent 60%),var(--bg)}
+a{color:var(--bl)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--pk),var(--bl));box-shadow:0 0 26px rgba(255,79,163,.4);flex:none}
+.top h1{margin:0;font-size:19px;letter-spacing:.04em;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .top h1{background:linear-gradient(90deg,#c2185b,#1e40af);-webkit-background-clip:text;background-clip:text}
+.top small{display:block;color:var(--mu);font-size:12px}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(90deg,#ff3b8d,#1e90ff);border-color:transparent;color:#fff}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:var(--sh);position:relative;margin-bottom:14px}
+.card.ac:before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--ye),var(--rd),var(--pk),var(--gr),var(--bl))}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:#2a3a78;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:inherit;line-height:1.2}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.p{background:linear-gradient(90deg,#ff3b8d,#1e90ff)}.btn.g{background:#16a34a}.btn.y{background:#c78a00}.btn.r{background:#d92643}.btn.k{background:#3a4566}.btn.t{background:#0d9488}.btn.o{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.s{padding:7px 10px;font-size:12px;border-radius:10px}.btn.b{width:100%;justify-content:center;padding:13px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:9px;letter-spacing:.02em}
+label.f input,label.f select,label.f textarea,input.i,select.i,textarea.i{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font-size:14.5px;font-family:inherit;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--pk)!important;box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+.nt{color:var(--mu);font-size:13px;line-height:1.55}.er{color:#ff8a9c;font-weight:800;font-size:13px;min-height:16px}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--ln)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background:rgba(30,144,255,.14);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}table.t td{padding:7px 8px;border-top:1px solid var(--ln);vertical-align:middle}
+.bg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(127,127,127,.18)}
+.bg.g{background:rgba(34,211,107,.2);color:#22c55e}.bg.r{background:rgba(255,59,92,.2);color:#ff6b84}.bg.y{background:rgba(255,212,0,.18);color:#d4a900}.bg.b{background:rgba(30,144,255,.2);color:#4ea8ff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kp>div{padding:12px;border-radius:16px;background:var(--in);border:1px solid var(--ln)}.kp b{display:block;font-size:24px}.kp span{font-size:12px;color:var(--mu)}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}
+#kToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#0b1530;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:9999;transition:.3s;border:1px solid var(--pk);max-width:92vw;pointer-events:none}#kToast.on{opacity:1;transform:translate(-50%,0)}
+.kM{position:fixed;inset:0;z-index:9000;background:rgba(3,6,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.kM>.bx{width:min(640px,100%);background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+.kM>.bx.w{width:min(1000px,100%)}
+.kM h3{margin:0 0 12px}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{width:min(420px,100%);text-align:center;padding:26px 22px}
+.lock .lg{width:70px;height:70px;font-size:36px;margin:0 auto 10px;border-radius:22px}
+.lock h1{margin:4px 0;font-size:22px;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:18px;line-height:1.7}
+.foot b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--in);border:1px solid var(--ln);font-size:12.5px;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important;color:#000}.noprint,.top,.tabs,#kToast{display:none!important}.card{box-shadow:none;border:0;background:#fff;padding:0}}
+
+@font-face{font-family:'Lora';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/libre-baskerville-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/libre-baskerville-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Slab';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/roboto-slab-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Slab';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/roboto-slab-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/open-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/open-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/oswald-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cinzel-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/great-vibes-latin-400-normal.woff2) format('woff2')}.ds{display:grid;grid-template-columns:230px 1fr 300px;gap:12px;align-items:start}
+@media(max-width:1000px){.ds{grid-template-columns:1fr}}
+.pane{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.pane h3{margin:0 0 8px;font-size:13px;letter-spacing:.05em;color:var(--mu)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tools .btn{justify-content:center;padding:9px 6px;font-size:12px}
+.stage{background:repeating-conic-gradient(rgba(127,127,127,.15) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:18px;border:1px solid var(--ln);padding:14px;display:flex;justify-content:center;align-items:flex-start;min-height:60vh;overflow:auto;position:relative}
+#cv{box-shadow:0 10px 40px rgba(0,0,0,.45);touch-action:none;background:#fff;max-width:100%;cursor:default}
+.prop label.f{margin-bottom:7px}.prop .rw{margin-bottom:6px}
+.sw{display:flex;gap:4px;flex-wrap:wrap}.sw i{width:22px;height:22px;border-radius:6px;cursor:pointer;border:1px solid rgba(255,255,255,.35)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tg button{border:2px solid var(--ln);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:var(--in);color:var(--tx);font-size:11px;font-weight:800}
+.tg button canvas{display:block;width:100%;height:auto}.tg button span{display:block;padding:4px}
+.pj{display:flex;gap:8px;align-items:center;padding:6px;border-bottom:1px solid var(--ln)}.pj img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px}
+.zoom{position:sticky;top:0;display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+
+</style></head><body>
+<script>window.APPCFG={"id": "design", "name": "MASSAI DESIGN STUDIO", "icon": "🎨", "tagline": "Posters, flyers, matangazo, mialiko na status za WhatsApp — kwa templates"};</script>
+<script>
+/* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
+const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
+const K = (() => {
+  const C = window.APPCFG, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = { get(k, d) { try { const v = localStorage.getItem(C.id + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(C.id + '_' + k, JSON.stringify(v)); } catch (e) { } } };
+  /* IndexedDB: hifadhi kubwa (picha, video, miradi) */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('massai-' + C.id, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('kv', m), s = t.objectStore('kv'), q = f(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const db = { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  const toast = t => { let el = $('#kToast'); if (!el) { el = document.createElement('div'); el.id = 'kToast'; document.body.appendChild(el); } el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 3800); };
+  function modal(html, wide) { const m = document.createElement('div'); m.className = 'kM'; m.innerHTML = `<div class="bx ${wide ? 'w' : ''}">${html}</div>`; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) m.remove(); }); m.close = () => m.remove(); $$('[data-close]', m).forEach(b => b.onclick = () => m.remove()); return m; }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'h' + h; } }
+  const pwKey = () => C.id + '_pwh', DEF = 'Denisia';
+  async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
+  const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
+  function lockScreen(go) {
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg">${C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+      <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
+      <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
+      ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
+      <p class="nt" style="font-size:12px;margin-top:12px">Nenosiri la mwanzo: <b>Denisia</b> — utaweza kulibadilisha ndani ya mfumo.</p></div>${footer()}</div>`;
+    const go2 = async () => { if (await pwOk($('#kPw').value)) { sessionStorage.setItem(C.id + '_in', '1'); go('admin'); } else $('#kEr').textContent = 'Nenosiri si sahihi. / Wrong password.'; };
+    $('#kGo').onclick = go2; $('#kPw').onkeydown = e => { if (e.key === 'Enter') go2(); }; $('#kPw').focus();
+    if (C.guest) $('#kGuest').onclick = () => go('guest');
+  }
+  function changePw() {
+    const m = modal(`<h3>🔑 Badili nenosiri / Change password</h3><label class="f">Nenosiri la sasa<input id="cp0" type="password"></label><label class="f">Nenosiri jipya (alama 1 au zaidi)<input id="cp1" type="password"></label><label class="f">Rudia nenosiri jipya<input id="cp2" type="password"></label><p class="er" id="cpE"></p><div class="rw"><button class="btn p" id="cpG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+    $('#cpG', m).onclick = async () => { const e = t => $('#cpE', m).textContent = t; if (!(await pwOk($('#cp0', m).value))) return e('Nenosiri la sasa si sahihi.'); const n = $('#cp1', m).value; if (n.length < 1) return e('Andika nenosiri jipya.'); if (n !== $('#cp2', m).value) return e('Manenosiri hayalingani.'); localStorage.setItem(pwKey(), await sha('MASSAI|' + n)); m.close(); toast('Nenosiri limebadilishwa ✔'); };
+  }
+  function theme(t) { if (t) LS.set('theme', t); document.documentElement.classList.toggle('light', LS.get('theme', 'dark') === 'light'); }
+  const lockNow = () => { sessionStorage.removeItem(C.id + '_in'); location.reload(); };
+  function download(name, data, type) { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const readFile = (f, as) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; as === 'text' ? r.readAsText(f) : as === 'buf' ? r.readAsArrayBuffer(f) : r.readAsDataURL(f); });
+  const pick = (accept, multi) => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  async function backup() { const ks = await db.keys(), o = { app: C.id, at: new Date().toISOString(), kv: {} }; for (const k of ks) o.kv[k] = await db.get(k); download(C.id + '-hifadhi-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o)); }
+  async function restore() { const [f] = await pick('.json'); if (!f) return; try { const o = JSON.parse(await readFile(f, 'text')); if (o.app !== C.id) throw new Error('Faili hili si la ' + C.name); if (!confirm('Rudisha data kutoka kwenye faili hili? Data za sasa zitaandikwa juu.')) return; for (const [k, v] of Object.entries(o.kv || {})) await db.set(k, v); toast('Data zimerudishwa ✔'); setTimeout(() => location.reload(), 700); } catch (e) { alert('⚠ ' + e.message); } }
+  const phone = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
+  const fd = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+  const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function start(main) {
+    theme();
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    const go = mode => { document.body.innerHTML = ''; main(mode || 'admin'); };
+    if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
+  }
+  function header(tabs, cur, onTab, extra) {
+    return `<div class="top noprint"><div class="lg">${C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+      <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
+      <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
+      ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  function menu() { const m = modal(`<h3>☰ ${esc(C.name)}</h3><div style="display:grid;gap:8px"><button class="btn k b" id="mPw">🔑 Badili nenosiri</button><button class="btn k b" id="mBk">💾 Hifadhi nakala (backup)</button><button class="btn k b" id="mRs">📂 Rudisha nakala (restore)</button><a class="btn k b" href="../">⌂ MASSAI HUB</a><button class="btn r b" id="mLk">🔒 Funga / Toka</button></div>${footer()}`); $('#mPw', m).onclick = () => { m.close(); changePw(); }; $('#mBk', m).onclick = backup; $('#mRs', m).onclick = restore; $('#mLk', m).onclick = lockNow; }
+  return { C, $, $$, esc, LS, db, toast, modal, sha, footer, changePw, theme, lockNow, download, readFile, pick, backup, restore, phone, today, fd, uid, start, header, menu, wa: (p, t) => 'https://wa.me/' + phone(p) + '?text=' + encodeURIComponent(t), sms: (p, t) => 'sms:+' + phone(p) + '?body=' + encodeURIComponent(t) };
+})();
+
+</script>
+<script>
+/* ======================= MASSAI DESIGN STUDIO ======================= */
+const FONTS = ['Montserrat', 'Poppins', 'Open Sans', 'Oswald', 'Playfair Display', 'Cinzel', 'Great Vibes', 'Lora', 'EB Garamond', 'Libre Baskerville', 'Roboto Slab', 'Arial', 'Georgia', 'Times New Roman', 'Impact'];
+const SIZES = [['A4 wima (print)', 1240, 1754], ['A4 mlalo', 1754, 1240], ['A5 wima', 874, 1240], ['Mraba 1080 (post)', 1080, 1080], ['WhatsApp status / Story', 1080, 1920], ['Bango (banner) 3:1', 1800, 600], ['Kadi ya mwaliko', 1050, 1500], ['YouTube thumbnail', 1280, 720]];
+const PAL = ['#0b3d6e', '#1e40af', '#2563eb', '#0ea5e9', '#14b8a6', '#16a34a', '#84cc16', '#facc15', '#f59e0b', '#ea580c', '#dc2626', '#be123c', '#ec4899', '#a855f7', '#6d28d9', '#111827', '#475569', '#9ca3af', '#ffffff', '#fdf6e3', '#d4a017', '#8a6a1f'];
+let P = null, SELO = null, HIST = [], FUT = [], ZOOM = 0, LIB = { logo: '', school: 'SHULE YA SEKONDARI MWAMAGEMBE', phone: '+255 762 083 408' }, IMG = {};
+const cv = () => K.$('#cv'), ctx = () => cv().getContext('2d');
+const clone = o => JSON.parse(JSON.stringify(o));
+const newProj = (w, h, name) => ({ id: K.uid('D'), name: name || 'Muundo mpya', w, h, bg: { type: 'solid', c1: '#ffffff', c2: '#e0f2fe', ang: 135 }, objs: [], at: Date.now() });
+function push() { HIST.push(JSON.stringify(P)); if (HIST.length > 60) HIST.shift(); FUT = []; autosave(); }
+function undo() { if (!HIST.length) return; FUT.push(JSON.stringify(P)); P = JSON.parse(HIST.pop()); SELO = null; draw(); props(); }
+function redo() { if (!FUT.length) return; HIST.push(JSON.stringify(P)); P = JSON.parse(FUT.pop()); SELO = null; draw(); props(); }
+let svT; function autosave() { clearTimeout(svT); svT = setTimeout(saveProj, 800); }
+async function saveProj() { if (!P) return; P.at = Date.now(); await K.db.set('p:' + P.id, P); const th = thumb(220); const L = (await K.db.get('list')) || []; const i = L.findIndex(x => x.id === P.id); const e = { id: P.id, name: P.name, at: P.at, th }; if (i >= 0) L[i] = e; else L.unshift(e); await K.db.set('list', L); }
+/* ---------- picha ---------- */
+function imgOf(src) { if (!src) return null; if (IMG[src]) return IMG[src].complete ? IMG[src] : null; const i = new Image(); i.onload = () => draw(); i.src = src; IMG[src] = i; return null; }
+/* ---------- maandishi ---------- */
+function fontStr(o, s) { return `${o.italic ? 'italic ' : ''}${o.bold ? '700' : '400'} ${s || o.size}px '${o.font}', ${/Montserrat|Poppins|Open Sans|Oswald|Arial|Impact/.test(o.font) ? 'Arial, sans-serif' : 'Georgia, serif'}`; }
+function wrap(c, o) { c.font = fontStr(o); const out = []; String(o.text || '').split('\n').forEach(par => { if (!par) { out.push(''); return; } let line = ''; par.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(o.upper ? t.toUpperCase() : t).width > o.w - 2 * (o.pad || 0) && line) { out.push(line); line = w; } else line = t; }); out.push(line); }); return out.map(l => o.upper ? l.toUpperCase() : l); }
+function textH(c, o) { return wrap(c, o).length * o.size * (o.lh || 1.2) + 2 * (o.pad || 0); }
+const bbox = (c, o) => o.t === 'text' ? { x: o.x, y: o.y, w: o.w, h: textH(c, o) } : { x: o.x, y: o.y, w: o.w, h: o.h };
+function fillOf(c, f, x, y, w, h) { if (typeof f === 'string' && f.startsWith('grad:')) { const [, a, b] = f.split(':'); const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, a); g.addColorStop(1, b); return g; } return f; }
+function rr(c, x, y, w, h, r) { r = Math.max(0, Math.min(r || 0, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function poly(c, x, y, w, h, kind) { c.beginPath(); if (kind === 'tri') { c.moveTo(x + w / 2, y); c.lineTo(x + w, y + h); c.lineTo(x, y + h); } else { const cx = x + w / 2, cy = y + h / 2, R = Math.min(w, h) / 2, r = R * .45; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; c.lineTo(cx + Math.cos(a) * rad * w / Math.min(w, h), cy + Math.sin(a) * rad * h / Math.min(w, h)); } } c.closePath(); }
+function drawObj(c, o) {
+  const b = bbox(c, o); c.save(); c.globalAlpha = o.op == null ? 1 : o.op;
+  if (o.rot) { c.translate(b.x + b.w / 2, b.y + b.h / 2); c.rotate(o.rot * Math.PI / 180); c.translate(-(b.x + b.w / 2), -(b.y + b.h / 2)); }
+  if (o.sh) { c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = Math.max(4, (o.size || 40) * .25); c.shadowOffsetY = Math.max(2, (o.size || 40) * .06); }
+  if (o.t === 'text') {
+    if (o.bg) { c.fillStyle = fillOf(c, o.bg, b.x, b.y, b.w, b.h); rr(c, b.x, b.y, b.w, b.h, o.r || 0); c.fill(); c.shadowColor = 'transparent'; }
+    const L = wrap(c, o), lh = o.size * (o.lh || 1.2); c.font = fontStr(o); c.textBaseline = 'top'; c.textAlign = o.align || 'left';
+    const tx = o.align === 'center' ? b.x + b.w / 2 : o.align === 'right' ? b.x + b.w - (o.pad || 0) : b.x + (o.pad || 0);
+    if ('letterSpacing' in c) c.letterSpacing = (o.ls || 0) + 'px';
+    L.forEach((l, i) => { const ty = b.y + (o.pad || 0) + i * lh + (lh - o.size) / 2; if (o.sw) { c.lineWidth = o.sw; c.strokeStyle = o.stroke || '#000'; c.lineJoin = 'round'; c.strokeText(l, tx, ty); } c.fillStyle = fillOf(c, o.color, b.x, b.y, b.w, b.h); c.fillText(l, tx, ty); });
+    if ('letterSpacing' in c) c.letterSpacing = '0px';
+  } else if (o.t === 'img') { const im = imgOf(o.src); c.save(); if (o.circle) { c.beginPath(); c.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w / 2, b.h / 2, 0, 0, 7); c.clip(); } else if (o.r) { rr(c, b.x, b.y, b.w, b.h, o.r); c.clip(); } if (im) { const ir = im.width / im.height, br = b.w / b.h; let sx = 0, sy = 0, sw = im.width, sh = im.height; if (o.fit !== 'contain') { if (ir > br) { sw = im.height * br; sx = (im.width - sw) / 2; } else { sh = im.width / br; sy = (im.height - sh) / 2; } c.drawImage(im, sx, sy, sw, sh, b.x, b.y, b.w, b.h); } else { const s = Math.min(b.w / im.width, b.h / im.height), dw = im.width * s, dh = im.height * s; c.drawImage(im, b.x + (b.w - dw) / 2, b.y + (b.h - dh) / 2, dw, dh); } } else { c.fillStyle = '#e5e7eb'; c.fillRect(b.x, b.y, b.w, b.h); c.fillStyle = '#9ca3af'; c.font = `${Math.min(b.w, b.h) / 3}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🖼', b.x + b.w / 2, b.y + b.h / 2); } c.restore(); if (o.sw) { c.lineWidth = o.sw; c.strokeStyle = o.stroke; if (o.circle) { c.beginPath(); c.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w / 2, b.h / 2, 0, 0, 7); } else rr(c, b.x, b.y, b.w, b.h, o.r || 0); c.stroke(); } }
+  else { if (o.t === 'rect') rr(c, b.x, b.y, b.w, b.h, o.r || 0); else if (o.t === 'ell') { c.beginPath(); c.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w / 2, b.h / 2, 0, 0, 7); } else poly(c, b.x, b.y, b.w, b.h, o.t);
+    if (o.fill && o.fill !== 'none') { c.fillStyle = fillOf(c, o.fill, b.x, b.y, b.w, b.h); c.fill(); } c.shadowColor = 'transparent'; if (o.sw) { c.lineWidth = o.sw; c.strokeStyle = o.stroke || '#000'; c.stroke(); } }
+  c.restore();
+}
+function paint(c, p, sel) {
+  const W = p.w, H = p.h; c.save(); c.clearRect(0, 0, W, H);
+  if (p.bg.type === 'grad') { const a = (p.bg.ang || 135) * Math.PI / 180, dx = Math.cos(a) * W / 2, dy = Math.sin(a) * H / 2, g = c.createLinearGradient(W / 2 - dx, H / 2 - dy, W / 2 + dx, H / 2 + dy); g.addColorStop(0, p.bg.c1); g.addColorStop(1, p.bg.c2); c.fillStyle = g; } else c.fillStyle = p.bg.c1; c.fillRect(0, 0, W, H);
+  if (p.bg.type === 'img' && p.bg.img) { const im = imgOf(p.bg.img); if (im) { const s = Math.max(W / im.width, H / im.height); c.drawImage(im, (W - im.width * s) / 2, (H - im.height * s) / 2, im.width * s, im.height * s); } if (p.bg.dim) { c.fillStyle = `rgba(0,0,0,${p.bg.dim})`; c.fillRect(0, 0, W, H); } }
+  if (p.bg.pat) { c.save(); c.globalAlpha = .08; c.strokeStyle = p.bg.pc || '#000'; c.lineWidth = 2; for (let i = -H; i < W; i += 40) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + H, H); c.stroke(); } c.restore(); }
+  p.objs.forEach(o => drawObj(c, o));
+  if (sel) { const b = bbox(c, sel), z = W / 900; c.save(); if (sel.rot) { c.translate(b.x + b.w / 2, b.y + b.h / 2); c.rotate(sel.rot * Math.PI / 180); c.translate(-(b.x + b.w / 2), -(b.y + b.h / 2)); } c.strokeStyle = '#ff2d95'; c.lineWidth = 2.5 * z; c.setLineDash([10 * z, 6 * z]); c.strokeRect(b.x, b.y, b.w, b.h); c.setLineDash([]); c.fillStyle = '#fff'; c.strokeStyle = '#ff2d95'; handles(b).forEach(([hx, hy]) => { c.beginPath(); c.arc(hx, hy, 11 * z, 0, 7); c.fill(); c.stroke(); }); c.restore(); }
+  c.restore();
+}
+const handles = b => [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h], [b.x + b.w, b.y + b.h / 2], [b.x + b.w / 2, b.y + b.h]];
+function draw() { if (!P || !cv()) return; paint(ctx(), P, SELO); }
+function thumb(w) { const c = document.createElement('canvas'), s = w / Math.max(P.w, P.h); c.width = P.w * s; c.height = P.h * s; const x = c.getContext('2d'); x.scale(s, s); paint(x, P, null); return c.toDataURL('image/jpeg', .7); }
+/* ---------- kuvuta (drag) ---------- */
+let DR = null;
+function local(e) { const r = cv().getBoundingClientRect(), s = P.w / r.width; return { x: (e.clientX - r.left) * s, y: (e.clientY - r.top) * s }; }
+function unrot(o, b, pt) { if (!o.rot) return pt; const a = -o.rot * Math.PI / 180, cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = pt.x - cx, dy = pt.y - cy; return { x: cx + dx * Math.cos(a) - dy * Math.sin(a), y: cy + dx * Math.sin(a) + dy * Math.cos(a) }; }
+function hit(pt) { const c = ctx(); for (let i = P.objs.length - 1; i >= 0; i--) { const o = P.objs[i]; if (o.lock) continue; const b = bbox(c, o), q = unrot(o, b, pt); if (q.x >= b.x && q.x <= b.x + b.w && q.y >= b.y && q.y <= b.y + b.h) return o; } return null; }
+function down(e) {
+  const pt = local(e), c = ctx(), z = P.w / 900;
+  if (SELO) { const b = bbox(c, SELO), q = unrot(SELO, b, pt), hs = handles(b), k = hs.findIndex(([hx, hy]) => Math.hypot(hx - q.x, hy - q.y) < 22 * z); if (k >= 0) { DR = { m: 'r', k, o: SELO, b0: b, p0: q, s0: SELO.size }; push(); cv().setPointerCapture(e.pointerId); return; } }
+  const o = hit(pt); SELO = o; if (o) { DR = { m: 'm', o, p0: pt, x0: o.x, y0: o.y, moved: false }; HIST.push(JSON.stringify(P)); cv().setPointerCapture(e.pointerId); } draw(); props();
+}
+function move(e) {
+  if (!DR) { const pt = local(e); cv().style.cursor = hit(pt) ? 'move' : 'default'; return; }
+  const pt = local(e), o = DR.o;
+  if (DR.m === 'm') { let nx = DR.x0 + pt.x - DR.p0.x, ny = DR.y0 + pt.y - DR.p0.y; const b = bbox(ctx(), o), snap = P.w / 90; if (Math.abs(nx + b.w / 2 - P.w / 2) < snap) nx = P.w / 2 - b.w / 2; if (Math.abs(ny + b.h / 2 - P.h / 2) < snap) ny = P.h / 2 - b.h / 2; o.x = Math.round(nx); o.y = Math.round(ny); DR.moved = true; }
+  else { const b = DR.b0, q = unrot(o, b, pt), k = DR.k; let x1 = b.x, y1 = b.y, x2 = b.x + b.w, y2 = b.y + b.h; if (k === 0 || k === 2) x1 = Math.min(q.x, x2 - 20); if (k === 1 || k === 3 || k === 4) x2 = Math.max(q.x, x1 + 20); if (k === 0 || k === 1) y1 = Math.min(q.y, y2 - 20); if (k === 2 || k === 3 || k === 5) y2 = Math.max(q.y, y1 + 20);
+    if (o.t === 'text') { o.x = x1; o.w = x2 - x1; if (k < 4 && k !== 4) { const r = (y2 - y1) / b.h; if (k !== 4 && k !== 5) o.size = Math.max(8, Math.round(DR.s0 * r)); } o.y = y1; }
+    else { if (o.t === 'img' && e.shiftKey === false && k < 4) { const r = b.w / b.h, nw = x2 - x1; const nh = nw / r; if (k === 0 || k === 1) y1 = y2 - nh; else y2 = y1 + nh; } o.x = x1; o.y = y1; o.w = x2 - x1; o.h = y2 - y1; } }
+  draw();
+}
+function up() { if (DR) { if (DR.m === 'm' && !DR.moved) HIST.pop(); else { FUT = []; autosave(); } DR = null; props(); } }
+/* ---------- kuongeza ---------- */
+function add(o) { push(); P.objs.push(o); SELO = o; draw(); props(); }
+const T = (text, size, extra) => Object.assign({ t: 'text', x: P.w * .1, y: P.h * .1, w: P.w * .8, text, font: 'Montserrat', size, color: '#111827', bold: 0, italic: 0, align: 'center', lh: 1.2, pad: 0 }, extra || {});
+function addKind(k) {
+  const s = Math.min(P.w, P.h);
+  if (k === 'h') add(T('KICHWA CHA HABARI', Math.round(s * .08), { bold: 1, font: 'Oswald' }));
+  if (k === 'p') add(T('Andika maelezo yako hapa. Bonyeza maandishi kisha hariri upande wa kulia.', Math.round(s * .035), { font: 'Poppins' }));
+  if (k === 'rect') add({ t: 'rect', x: P.w * .3, y: P.h * .3, w: s * .4, h: s * .25, fill: '#2563eb', r: 0, op: 1 });
+  if (k === 'ell') add({ t: 'ell', x: P.w * .35, y: P.h * .35, w: s * .3, h: s * .3, fill: '#ec4899', op: 1 });
+  if (k === 'tri') add({ t: 'tri', x: P.w * .35, y: P.h * .35, w: s * .3, h: s * .26, fill: '#f59e0b', op: 1 });
+  if (k === 'star') add({ t: 'star', x: P.w * .35, y: P.h * .35, w: s * .3, h: s * .3, fill: '#facc15', op: 1 });
+  if (k === 'line') add({ t: 'rect', x: P.w * .1, y: P.h * .5, w: P.w * .8, h: Math.max(4, s * .008), fill: '#111827', r: 0, op: 1 });
+  if (k === 'logo') { if (!LIB.logo) return K.toast('Weka nembo ya shule kwanza (☰ → Nembo).'); add({ t: 'img', x: P.w / 2 - s * .1, y: P.h * .04, w: s * .2, h: s * .2, src: LIB.logo, fit: 'contain', op: 1 }); }
+}
+async function addImg() { const [f] = await K.pick('image/*'); if (!f) return; const src = await shrinkImg(f, 1800); const im = new Image(); im.src = src; await new Promise(r => im.onload = r); const s = Math.min(P.w, P.h) * .5, w = im.width >= im.height ? s : s * im.width / im.height, h = im.width >= im.height ? s * im.height / im.width : s; add({ t: 'img', x: (P.w - w) / 2, y: (P.h - h) / 2, w, h, src, op: 1, r: 0 }); }
+async function shrinkImg(f, max) { const u = await K.readFile(f), im = new Image(); await new Promise(r => { im.onload = r; im.src = u; }); const s = Math.min(1, max / Math.max(im.width, im.height)); if (s === 1 && f.size < 900000) return u; const c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL(f.type === 'image/png' ? 'image/png' : 'image/jpeg', .88); }
+/* ---------- paneli ya sifa ---------- */
+function sw(id, v) { return `<div class="sw">${PAL.map(c => `<i style="background:${c}" data-sw="${id}" data-c="${c}"></i>`).join('')}<input type="color" data-k="${id}" value="${/^#/.test(v) ? v : '#000000'}" style="width:26px;height:24px;padding:0;border:0;background:none"></div>`; }
+function props() {
+  const el = K.$('#props'); if (!el) return; const o = SELO;
+  if (!o) {
+    el.innerHTML = `<h3>📐 UKURASA</h3><label class="f">Jina la muundo<input class="i" id="pn" value="${K.esc(P.name)}"></label><label class="f">Ukubwa<select class="i" id="psz">${SIZES.map(([l, w, h]) => `<option value="${w}x${h}" ${P.w === w && P.h === h ? 'selected' : ''}>${l} — ${w}×${h}</option>`).join('')}<option value="c">Ukubwa wako…</option></select></label>
+      <h3>🎨 MANDHARI (background)</h3><div class="rw"><label class="chip"><input type="radio" name="bgt" value="solid" ${P.bg.type === 'solid' ? 'checked' : ''}> Rangi</label><label class="chip"><input type="radio" name="bgt" value="grad" ${P.bg.type === 'grad' ? 'checked' : ''}> Gradient</label><label class="chip"><input type="radio" name="bgt" value="img" ${P.bg.type === 'img' ? 'checked' : ''}> Picha</label></div>
+      <label class="f">Rangi 1</label>${sw('bg.c1', P.bg.c1)}${P.bg.type === 'grad' ? `<label class="f" style="margin-top:6px">Rangi 2</label>${sw('bg.c2', P.bg.c2)}<label class="f">Mwelekeo ${P.bg.ang}°<input type="range" min="0" max="360" data-k="bg.ang" value="${P.bg.ang}"></label>` : ''}
+      ${P.bg.type === 'img' ? `<div class="rw" style="margin-top:6px"><button class="btn k s" id="bgi">🖼 CHAGUA PICHA</button></div><label class="f">Giza juu ya picha<input type="range" min="0" max="0.8" step="0.05" data-k="bg.dim" value="${P.bg.dim || 0}"></label>` : ''}
+      <label class="chip" style="margin-top:8px"><input type="checkbox" id="pat" ${P.bg.pat ? 'checked' : ''}> Mistari ya mapambo</label>
+      <p class="nt" style="margin-top:10px">Bonyeza kitu chochote kwenye muundo ili kukihariri. Buruta kusogeza; buruta vitufe vya pembeni kubadili ukubwa.</p>`;
+    K.$('#pn').oninput = e => { P.name = e.target.value; autosave(); };
+    K.$('#psz').onchange = e => { let v = e.target.value; if (v === 'c') { v = prompt('Upana x Urefu (px), mf. 1500x1000', P.w + 'x' + P.h); if (!v) return props(); } const [w, h] = v.split('x').map(Number); if (!(w > 50 && h > 50)) return; push(); const sx = w / P.w, sy = h / P.h, s = Math.min(sx, sy); P.objs.forEach(o => { o.x *= sx; o.y *= sy; o.w *= s; if (o.h) o.h *= s; if (o.size) o.size = Math.round(o.size * s); }); P.w = w; P.h = h; setup(); };
+    K.$$('input[name=bgt]').forEach(r => r.onchange = () => { push(); P.bg.type = r.value; draw(); props(); });
+    if (K.$('#bgi')) K.$('#bgi').onclick = async () => { const [f] = await K.pick('image/*'); if (!f) return; push(); P.bg.img = await shrinkImg(f, 2200); draw(); };
+    K.$('#pat').onchange = e => { push(); P.bg.pat = e.target.checked ? 1 : 0; draw(); };
+  } else {
+    const isT = o.t === 'text', isI = o.t === 'img';
+    el.innerHTML = `<h3>${isT ? '🔤 MAANDISHI' : isI ? '🖼 PICHA' : '⬛ UMBO'}</h3>
+      ${isT ? `<textarea class="i" id="tt" rows="4">${K.esc(o.text)}</textarea><label class="f">Fonti<select class="i" data-k="font">${FONTS.map(f => `<option ${o.font === f ? 'selected' : ''} style="font-family:'${f}'">${f}</option>`).join('')}</select></label>
+        <div class="g2"><label class="f">Ukubwa ${o.size}<input type="range" min="8" max="${Math.round(Math.min(P.w, P.h) * .3)}" data-k="size" value="${o.size}"></label><label class="f">Nafasi ya mistari<input type="range" min="0.8" max="2.2" step="0.05" data-k="lh" value="${o.lh || 1.2}"></label></div>
+        <div class="rw"><button class="btn ${o.bold ? 'p' : 'o'} s" data-tg="bold"><b>B</b></button><button class="btn ${o.italic ? 'p' : 'o'} s" data-tg="italic"><i>I</i></button><button class="btn ${o.upper ? 'p' : 'o'} s" data-tg="upper">AA</button>${['left', 'center', 'right'].map(a => `<button class="btn ${o.align === a ? 'p' : 'o'} s" data-al="${a}">${a === 'left' ? '⯇' : a === 'center' ? '≡' : '⯈'}</button>`).join('')}<button class="btn ${o.sh ? 'p' : 'o'} s" data-tg="sh">◐ kivuli</button></div>
+        <label class="f">Rangi ya maandishi</label>${sw('color', o.color)}<label class="f" style="margin-top:6px">Mstari wa pembeni (outline) ${o.sw || 0}<input type="range" min="0" max="20" data-k="sw" value="${o.sw || 0}"></label>${o.sw ? sw('stroke', o.stroke || '#000000') : ''}
+        <label class="f" style="margin-top:6px">Kisanduku nyuma ya maandishi</label><div class="rw"><button class="btn o s" id="nobg">hakuna</button></div>${sw('bg', o.bg || '#ffffff')}${o.bg ? `<label class="f">Nafasi ndani ${o.pad || 0}<input type="range" min="0" max="80" data-k="pad" value="${o.pad || 0}"></label><label class="f">Pembe za mviringo<input type="range" min="0" max="200" data-k="r" value="${o.r || 0}"></label>` : ''}`
+      : isI ? `<div class="rw"><button class="btn k s" id="rimg">🔁 BADILI PICHA</button><label class="chip"><input type="checkbox" data-cb="circle" ${o.circle ? 'checked' : ''}> Duara</label><label class="chip"><input type="checkbox" id="fit" ${o.fit === 'contain' ? 'checked' : ''}> Picha nzima</label></div><label class="f">Pembe za mviringo<input type="range" min="0" max="400" data-k="r" value="${o.r || 0}"></label><label class="f">Fremu ${o.sw || 0}<input type="range" min="0" max="40" data-k="sw" value="${o.sw || 0}"></label>${o.sw ? sw('stroke', o.stroke || '#ffffff') : ''}`
+      : `<label class="f">Rangi ya ndani</label>${sw('fill', o.fill)}<div class="rw" style="margin-top:6px"><button class="btn o s" id="gr">🌈 gradient</button><button class="btn o s" id="nof">bila rangi</button></div>${o.t === 'rect' ? `<label class="f">Pembe za mviringo<input type="range" min="0" max="500" data-k="r" value="${o.r || 0}"></label>` : ''}<label class="f">Mstari wa pembeni ${o.sw || 0}<input type="range" min="0" max="40" data-k="sw" value="${o.sw || 0}"></label>${o.sw ? sw('stroke', o.stroke || '#000000') : ''}<button class="btn ${o.sh ? 'p' : 'o'} s" data-tg="sh">◐ kivuli</button>`}
+      <div class="g2" style="margin-top:8px"><label class="f">Uwazi (opacity)<input type="range" min="0.05" max="1" step="0.05" data-k="op" value="${o.op == null ? 1 : o.op}"></label><label class="f">Zungusha ${o.rot || 0}°<input type="range" min="-180" max="180" data-k="rot" value="${o.rot || 0}"></label></div>
+      <h3 style="margin-top:6px">TABAKA NA VITENDO</h3><div class="tools"><button class="btn k" data-ly="top">⤒ Juu kabisa</button><button class="btn k" data-ly="up">↑ Juu</button><button class="btn k" data-ly="down">↓ Chini</button><button class="btn k" data-ly="bot">⤓ Chini kabisa</button><button class="btn k" id="cx">⇔ Katikati</button><button class="btn k" id="dup">⧉ Nakili</button><button class="btn ${o.lock ? 'p' : 'k'}" id="lk">${o.lock ? '🔒 Imefungwa' : '🔓 Funga'}</button><button class="btn r" id="dl">✕ Futa</button></div>`;
+    if (isT) K.$('#tt').oninput = e => { if (!K.$('#tt')._h) { push(); K.$('#tt')._h = 1; } o.text = e.target.value; draw(); autosave(); };
+    K.$$('[data-tg]', el).forEach(b => b.onclick = () => { push(); o[b.dataset.tg] = o[b.dataset.tg] ? 0 : 1; draw(); props(); });
+    K.$$('[data-al]', el).forEach(b => b.onclick = () => { push(); o.align = b.dataset.al; draw(); props(); });
+    K.$$('[data-cb]', el).forEach(b => b.onchange = () => { push(); o[b.dataset.cb] = b.checked ? 1 : 0; draw(); });
+    if (K.$('#fit')) K.$('#fit').onchange = e => { push(); o.fit = e.target.checked ? 'contain' : ''; draw(); };
+    if (K.$('#nobg')) K.$('#nobg').onclick = () => { push(); o.bg = ''; draw(); props(); };
+    if (K.$('#rimg')) K.$('#rimg').onclick = async () => { const [f] = await K.pick('image/*'); if (!f) return; push(); o.src = await shrinkImg(f, 1800); draw(); };
+    if (K.$('#gr')) K.$('#gr').onclick = () => { push(); o.fill = 'grad:' + (String(o.fill).startsWith('#') ? o.fill : '#2563eb') + ':#ec4899'; draw(); };
+    if (K.$('#nof')) K.$('#nof').onclick = () => { push(); o.fill = 'none'; if (!o.sw) { o.sw = 6; o.stroke = '#111827'; } draw(); props(); };
+    K.$$('[data-ly]', el).forEach(b => b.onclick = () => { push(); const i = P.objs.indexOf(o), L = P.objs; L.splice(i, 1); const k = b.dataset.ly; L.splice(k === 'top' ? L.length : k === 'bot' ? 0 : k === 'up' ? Math.min(L.length, i + 1) : Math.max(0, i - 1), 0, o); draw(); });
+    K.$('#cx').onclick = () => { push(); const b = bbox(ctx(), o); o.x = (P.w - b.w) / 2; draw(); };
+    K.$('#dup').onclick = () => { const c = clone(o); c.x += 30; c.y += 30; add(c); };
+    K.$('#lk').onclick = () => { o.lock = o.lock ? 0 : 1; if (o.lock) SELO = null; autosave(); draw(); props(); };
+    K.$('#dl').onclick = delSel;
+  }
+  K.$$('[data-k]', el).forEach(i => { i.addEventListener('pointerdown', () => push(), { once: true }); i.oninput = () => { const ks = i.dataset.k.split('.'), tg = ks.length > 1 ? P[ks[0]] : o, k = ks[ks.length - 1]; tg[k] = i.type === 'range' ? +i.value : i.value; if (i.type === 'color' || i.tagName === 'SELECT') { push(); } draw(); autosave(); const lb = i.closest('label'); if (lb && i.type === 'range' && /\d/.test(lb.firstChild.textContent)) lb.firstChild.textContent = lb.firstChild.textContent.replace(/-?[\d.]+°?$/, i.value + (k === 'rot' || k === 'ang' ? '°' : '')); if (i.tagName === 'SELECT' && k === 'font') document.fonts.load(fontStr(o)).then(draw); }; });
+  K.$$('[data-sw]', el).forEach(i => i.onclick = () => { push(); const ks = i.dataset.sw.split('.'), tg = ks.length > 1 ? P[ks[0]] : o; tg[ks[ks.length - 1]] = i.dataset.c; draw(); props(); });
+}
+function delSel() { if (!SELO) return; push(); P.objs = P.objs.filter(x => x !== SELO); SELO = null; draw(); props(); }
+/* ---------- templates ---------- */
+function TPL(kind) {
+  const L = LIB, S = L.school;
+  const mk = (w, h, name, bg, objs) => { const p = newProj(w, h, name); p.bg = Object.assign(p.bg, bg); p.objs = objs; return p; };
+  const logo = (x, y, s) => L.logo ? [{ t: 'img', x, y, w: s, h: s, src: L.logo, fit: 'contain', op: 1 }] : [{ t: 'ell', x, y, w: s, h: s, fill: '#ffffff', sw: 6, stroke: '#d4a017', op: 1 }, { t: 'text', x, y: y + s * .36, w: s, text: 'NEMBO', font: 'Oswald', size: s * .18, color: '#0b3d6e', align: 'center', bold: 1, lh: 1.2 }];
+  const t = (x, y, w, text, size, o) => Object.assign({ t: 'text', x, y, w, text, size, font: 'Montserrat', color: '#111827', align: 'center', lh: 1.2, bold: 0 }, o || {});
+  switch (kind) {
+    case 'kikao': return mk(1240, 1754, 'Tangazo la kikao cha wazazi', { type: 'solid', c1: '#ffffff' }, [{ t: 'rect', x: 0, y: 0, w: 1240, h: 420, fill: 'grad:#0b3d6e:#1e6fd9', r: 0 }, { t: 'rect', x: 0, y: 420, w: 1240, h: 18, fill: '#d4a017' }, ...logo(540, 40, 160), t(60, 215, 1120, S, 46, { color: '#fff', bold: 1, font: 'Oswald' }), t(60, 290, 1120, 'TANGAZO KWA WAZAZI NA WALEZI', 38, { color: '#facc15', bold: 1 }),
+      t(80, 520, 1080, 'KIKAO CHA WAZAZI', 120, { font: 'Oswald', bold: 1, color: '#0b3d6e' }), t(120, 700, 1000, 'Wazazi na walezi wote mnakaribishwa kwenye kikao muhimu cha wazazi kujadili maendeleo ya wanafunzi na shule.', 40, { font: 'Poppins', color: '#334155', lh: 1.4 }),
+      { t: 'rect', x: 140, y: 930, w: 960, h: 420, fill: '#f1f5f9', r: 40 }, t(180, 970, 880, '📅 TAREHE: ____ / ____ / 2027\n⏰ SAA: ____ ASUBUHI\n📍 MAHALI: UKUMBI WA SHULE', 46, { font: 'Poppins', bold: 1, color: '#0b3d6e', align: 'left', lh: 1.9 }),
+      t(100, 1420, 1040, 'Kuhudhuria kwako ni muhimu kwa maendeleo ya mtoto wako.', 38, { italic: 1, font: 'Lora', color: '#475569' }), { t: 'rect', x: 0, y: 1600, w: 1240, h: 154, fill: '#0b3d6e' }, t(60, 1640, 1120, 'MKUU WA SHULE • ' + L.phone, 34, { color: '#fff', bold: 1 })]);
+    case 'mahafali': return mk(1050, 1500, 'Mwaliko wa mahafali', { type: 'grad', c1: '#0b1f45', c2: '#1a3a7a', ang: 160 }, [{ t: 'rect', x: 40, y: 40, w: 970, h: 1420, fill: 'none', sw: 6, stroke: '#d4a017', r: 20 }, { t: 'rect', x: 62, y: 62, w: 926, h: 1376, fill: 'none', sw: 2, stroke: '#d4a017', r: 14 }, ...logo(445, 110, 160), t(80, 300, 890, S, 34, { color: '#f4d06f', bold: 1, font: 'Cinzel' }),
+      t(80, 400, 890, 'Mwaliko', 150, { color: '#ffffff', font: 'Great Vibes' }), t(80, 600, 890, 'MAHAFALI YA KIDATO CHA NNE', 56, { color: '#f4d06f', font: 'Cinzel', bold: 1 }), t(120, 740, 810, 'Uongozi wa shule unayo furaha kukualika wewe ndugu ____________________ katika sherehe ya mahafali.', 36, { color: '#e2e8f0', font: 'Lora', lh: 1.5, italic: 1 }),
+      t(120, 960, 810, 'TAREHE: ____ / ____ / 2027\nSAA: ____\nMAHALI: VIWANJA VYA SHULE', 40, { color: '#fff', bold: 1, font: 'Poppins', lh: 1.7 }), { t: 'star', x: 480, y: 1210, w: 90, h: 90, fill: '#d4a017' }, t(80, 1340, 890, 'Karibu sana! • ' + L.phone, 30, { color: '#f4d06f' })]);
+    case 'pongezi': return mk(1080, 1080, 'Pongezi kwa wanafunzi bora', { type: 'grad', c1: '#7c3aed', c2: '#ec4899', ang: 135 }, [{ t: 'ell', x: -160, y: -160, w: 520, h: 520, fill: '#ffffff', op: .12 }, { t: 'ell', x: 760, y: 720, w: 520, h: 520, fill: '#ffffff', op: .12 }, ...logo(470, 50, 140), t(60, 210, 960, 'HONGERA!', 150, { color: '#fff', font: 'Oswald', bold: 1, sh: 1 }),
+      { t: 'img', x: 390, y: 410, w: 300, h: 300, src: '', circle: 1, sw: 10, stroke: '#facc15' }, t(60, 740, 960, 'JINA LA MWANAFUNZI', 56, { color: '#facc15', bold: 1 }), t(60, 820, 960, 'Kwa kuwa mwanafunzi bora katika mtihani wa ________', 34, { color: '#fff', font: 'Poppins' }), t(60, 980, 960, S, 28, { color: '#fff', bold: 1 })]);
+    case 'michezo': return mk(1240, 1754, 'Tangazo la michezo', { type: 'solid', c1: '#111827' }, [{ t: 'tri', x: -200, y: 1100, w: 900, h: 700, fill: '#16a34a' }, { t: 'tri', x: 600, y: 1200, w: 900, h: 600, fill: '#facc15' }, ...logo(60, 60, 150), t(240, 90, 940, S, 40, { color: '#fff', bold: 1, align: 'left' }),
+      t(60, 330, 1120, 'BONANZA LA MICHEZO', 140, { color: '#facc15', font: 'Oswald', bold: 1, sh: 1 }), t(60, 650, 1120, '⚽ MPIRA WA MIGUU • 🏐 NETIBOLI • 🏃 RIADHA', 50, { color: '#fff', bold: 1 }), { t: 'rect', x: 160, y: 800, w: 920, h: 260, fill: '#16a34a', r: 30 }, t(200, 840, 840, 'JUMAMOSI ____ / ____ / 2027\nSAA 2:00 ASUBUHI', 54, { color: '#fff', bold: 1, lh: 1.5 }), t(60, 1130, 1120, 'Wote mnakaribishwa! Kiingilio BURE', 44, { color: '#fff', font: 'Poppins' })]);
+    case 'status': return mk(1080, 1920, 'WhatsApp status', { type: 'grad', c1: '#0ea5e9', c2: '#1e3a8a', ang: 180 }, [{ t: 'ell', x: 540, y: -300, w: 900, h: 900, fill: '#ffffff', op: .1 }, ...logo(440, 160, 200), t(60, 420, 960, S, 44, { color: '#fff', bold: 1 }), t(60, 700, 960, 'TANGAZO', 170, { color: '#facc15', font: 'Oswald', bold: 1, sh: 1 }),
+      t(90, 960, 900, 'Andika tangazo lako hapa kwa ufupi na kwa uwazi.', 64, { color: '#fff', font: 'Poppins', lh: 1.35 }), { t: 'rect', x: 140, y: 1500, w: 800, h: 140, fill: '#facc15', r: 70 }, t(140, 1535, 800, '📞 ' + L.phone, 54, { color: '#1e3a8a', bold: 1 })]);
+    case 'sikukuu': return mk(1080, 1080, 'Salamu za sikukuu', { type: 'grad', c1: '#14532d', c2: '#166534', ang: 135 }, [{ t: 'star', x: 90, y: 90, w: 90, h: 90, fill: '#facc15' }, { t: 'star', x: 900, y: 140, w: 60, h: 60, fill: '#facc15' }, { t: 'star', x: 860, y: 860, w: 110, h: 110, fill: '#facc15' }, t(60, 260, 960, 'Heri ya', 120, { color: '#fff', font: 'Great Vibes' }), t(60, 400, 960, 'MWAKA MPYA 2027', 110, { color: '#facc15', font: 'Cinzel', bold: 1 }),
+      t(120, 620, 840, 'Tunawatakia wazazi, wanafunzi, walimu na jamii yote baraka, afya na mafanikio tele.', 40, { color: '#fff', font: 'Lora', italic: 1, lh: 1.5 }), t(60, 930, 960, '— ' + S, 32, { color: '#fff', bold: 1 })]);
+    case 'notisi': return mk(1240, 1754, 'Notisi rasmi ya shule', { type: 'solid', c1: '#ffffff' }, [...logo(540, 60, 160), t(60, 240, 1120, 'OFISI YA WAZIRI MKUU, TAWALA ZA MIKOA NA SERIKALI ZA MITAA', 30, { bold: 1, font: 'Libre Baskerville' }), t(60, 290, 1120, S, 40, { bold: 1, font: 'Libre Baskerville' }), { t: 'rect', x: 80, y: 360, w: 1080, h: 5, fill: '#111827' },
+      t(80, 420, 1080, 'NOTISI', 90, { bold: 1, font: 'Libre Baskerville', ls: 8 }), t(100, 580, 1040, 'Andika maudhui ya notisi hapa. Unaweza kubadili kila neno kwa kubonyeza maandishi.', 38, { align: 'left', font: 'Lora', lh: 1.6 }), t(700, 1450, 460, '______________________\nMKUU WA SHULE', 32, { bold: 1, font: 'Lora' })]);
+    case 'bango': return mk(1800, 600, 'Bango (banner)', { type: 'grad', c1: '#be123c', c2: '#7c3aed', ang: 90 }, [...logo(60, 150, 300), t(400, 120, 1340, S, 80, { color: '#fff', font: 'Oswald', bold: 1, align: 'left' }), t(400, 250, 1340, 'Quality Education for Future Achievement', 50, { color: '#facc15', font: 'Lora', italic: 1, align: 'left' }), t(400, 380, 1340, 'KARIBUNI SANA', 70, { color: '#fff', bold: 1, align: 'left' })]);
+  }
+}
+const TPLS = [['kikao', 'Kikao cha wazazi'], ['mahafali', 'Mwaliko wa mahafali'], ['pongezi', 'Pongezi / Hongera'], ['michezo', 'Bonanza la michezo'], ['status', 'WhatsApp status'], ['sikukuu', 'Salamu za sikukuu'], ['notisi', 'Notisi rasmi'], ['bango', 'Bango (banner)']];
+/* ---------- skrini ---------- */
+let VIEW = 'home';
+async function home() {
+  VIEW = 'home'; const L = (await K.db.get('list')) || [];
+  document.body.innerHTML = `<div class="wrap">${K.header(null)}
+    <div class="card ac"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">✨ Anza na template</h2><button class="btn k" id="lgo">🏫 NEMBO NA SHULE</button></div><div class="tg" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${TPLS.map(([k, l]) => `<button data-tp="${k}"><canvas data-th="${k}"></canvas><span>${l}</span></button>`).join('')}</div></div>
+    <div class="card"><h2>📄 Ukurasa mtupu</h2><div class="rw">${SIZES.map(([l, w, h]) => `<button class="btn o s" data-sz="${w}x${h}">${l}</button>`).join('')}</div></div>
+    <div class="card"><h2>🗂 Miundo yangu (${L.length})</h2>${L.map(x => `<div class="pj"><img src="${x.th}"><div style="flex:1"><b>${K.esc(x.name)}</b><br><small class="nt">${new Date(x.at).toLocaleString('en-GB')}</small></div><button class="btn p s" data-op="${x.id}">✎ FUNGUA</button><button class="btn k s" data-cp="${x.id}">⧉</button><button class="btn r s" data-rm="${x.id}">✕</button></div>`).join('') || '<p class="nt">Bado hujahifadhi muundo wowote.</p>'}</div>${K.footer()}</div>`;
+  await document.fonts.ready;
+  K.$$('[data-th]').forEach(c => { const p = TPL(c.dataset.th), s = 300 / Math.max(p.w, p.h); c.width = p.w * s; c.height = p.h * s; const x = c.getContext('2d'); x.scale(s, s); paint(x, p, null); });
+  setTimeout(() => K.$$('[data-th]').forEach(c => { const p = TPL(c.dataset.th), s = c.width / p.w, x = c.getContext('2d'); x.setTransform(s, 0, 0, s, 0, 0); paint(x, p, null); }), 900);
+  K.$$('[data-tp]').forEach(b => b.onclick = () => { P = TPL(b.dataset.tp); HIST = []; FUT = []; editor(); saveProj(); });
+  K.$$('[data-sz]').forEach(b => b.onclick = () => { const [w, h] = b.dataset.sz.split('x').map(Number); P = newProj(w, h); HIST = []; editor(); });
+  K.$$('[data-op]').forEach(b => b.onclick = async () => { P = await K.db.get('p:' + b.dataset.op); if (P) { HIST = []; editor(); } });
+  K.$$('[data-cp]').forEach(b => b.onclick = async () => { const p = await K.db.get('p:' + b.dataset.cp); if (!p) return; P = clone(p); P.id = K.uid('D'); P.name += ' (nakala)'; await saveProj(); home(); });
+  K.$$('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm('Futa muundo huu?')) return; await K.db.del('p:' + b.dataset.rm); await K.db.set('list', L.filter(x => x.id !== b.dataset.rm)); home(); });
+  K.$('#lgo').onclick = libDlg;
+}
+function libDlg() {
+  const m = K.modal(`<h3>🏫 Nembo na taarifa za shule (zinatumika kwenye templates)</h3><div class="rw"><div style="width:110px;height:110px;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden">${LIB.logo ? `<img src="${LIB.logo}" style="max-width:100%;max-height:100%">` : '<span style="color:#999">nembo</span>'}</div><button class="btn k" id="lu">🖼 CHAGUA NEMBO (PNG)</button></div><label class="f">Jina la shule<input id="ls" value="${K.esc(LIB.school)}"></label><label class="f">Simu<input id="lp" value="${K.esc(LIB.phone)}"></label><div class="rw"><button class="btn p" id="lg">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#lu', m).onclick = async () => { const [f] = await K.pick('image/*'); if (!f) return; LIB.logo = await shrinkImg(f, 600); await K.db.set('lib', LIB); m.close(); libDlg(); };
+  K.$('#lg', m).onclick = async () => { LIB.school = K.$('#ls', m).value.trim(); LIB.phone = K.$('#lp', m).value.trim(); await K.db.set('lib', LIB); m.close(); if (VIEW === 'home') home(); K.toast('Imehifadhiwa ✔'); };
+}
+function editor() {
+  VIEW = 'ed'; SELO = null;
+  document.body.innerHTML = `<div class="wrap" style="max-width:1500px">${K.header(null, '', null, `<button class="btn o s" id="bk">⟵ MIUNDO</button><button class="btn o s" id="un" title="Ctrl+Z">↶</button><button class="btn o s" id="re" title="Ctrl+Y">↷</button><button class="btn g s" id="ex">⬇ PAKUA PICHA</button><button class="btn k s" id="pr">🖨</button>`)}
+    <div class="ds"><div class="pane noprint"><h3>➕ ONGEZA</h3><div class="tools"><button class="btn p" data-ad="h">🔠 Kichwa</button><button class="btn p" data-ad="p">🔤 Maandishi</button><button class="btn t" id="im">🖼 Picha</button><button class="btn t" data-ad="logo">🏫 Nembo</button><button class="btn k" data-ad="rect">▭ Mstatili</button><button class="btn k" data-ad="ell">◯ Duara</button><button class="btn k" data-ad="tri">△ Pembetatu</button><button class="btn k" data-ad="star">☆ Nyota</button><button class="btn k" data-ad="line">— Mstari</button><button class="btn k" id="lgo">⚙ Shule</button></div>
+      <h3 style="margin-top:12px">🧾 VITU (${P.objs.length})</h3><div id="lyr" style="max-height:300px;overflow:auto"></div></div>
+      <div class="stage" id="stg"><canvas id="cv"></canvas></div>
+      <div class="pane prop noprint" id="props"></div></div>${K.footer()}</div>`;
+  setup();
+  K.$('#bk').onclick = async () => { await saveProj(); home(); };
+  K.$('#un').onclick = undo; K.$('#re').onclick = redo; K.$('#ex').onclick = exportDlg; K.$('#pr').onclick = printIt; K.$('#lgo').onclick = libDlg;
+  K.$$('[data-ad]').forEach(b => b.onclick = () => addKind(b.dataset.ad)); K.$('#im').onclick = addImg;
+  const c = cv(); c.onpointerdown = down; c.onpointermove = move; c.onpointerup = up; c.onpointercancel = up;
+  document.onkeydown = e => { if (VIEW !== 'ed' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && SELO) { e.preventDefault(); const x = clone(SELO); x.x += 30; x.y += 30; add(x); } else if ((e.key === 'Delete' || e.key === 'Backspace') && SELO) { e.preventDefault(); delSel(); } else if (SELO && e.key.startsWith('Arrow')) { e.preventDefault(); push(); const d = e.shiftKey ? 20 : 2; if (e.key === 'ArrowLeft') SELO.x -= d; if (e.key === 'ArrowRight') SELO.x += d; if (e.key === 'ArrowUp') SELO.y -= d; if (e.key === 'ArrowDown') SELO.y += d; draw(); } else if (e.key === 'Escape') { SELO = null; draw(); props(); } };
+}
+function setup() { const c = cv(); c.width = P.w; c.height = P.h; const st = K.$('#stg'), maxW = st.clientWidth - 30, maxH = innerHeight * .78; const s = Math.min(maxW / P.w, maxH / P.h, 1); c.style.width = P.w * s + 'px'; c.style.height = P.h * s + 'px'; const fs = [...new Set(P.objs.filter(o => o.t === 'text').map(o => fontStr(o)))]; Promise.all(fs.map(f => document.fonts.load(f))).then(draw); draw(); props(); layers(); }
+const _draw = draw; draw = function () { _draw(); layers(); };
+function layers() { const el = K.$('#lyr'); if (!el || !P) return; el.innerHTML = P.objs.slice().reverse().map(o => `<div class="pj" style="padding:5px;cursor:pointer;${o === SELO ? 'background:rgba(255,79,163,.15);border-radius:8px' : ''}" data-ly2="${P.objs.indexOf(o)}"><span style="width:22px">${o.t === 'text' ? '🔤' : o.t === 'img' ? '🖼' : o.t === 'ell' ? '◯' : o.t === 'tri' ? '△' : o.t === 'star' ? '☆' : '▭'}</span><small style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${K.esc(o.t === 'text' ? o.text.slice(0, 30) : o.t === 'img' ? 'Picha' : 'Umbo')}</small>${o.lock ? '🔒' : ''}</div>`).join(''); K.$$('[data-ly2]', el).forEach(d => d.onclick = () => { const o = P.objs[+d.dataset.ly2]; if (o.lock) { o.lock = 0; } SELO = o; _draw(); props(); layers(); }); }
+function render_out(scale) { const c = document.createElement('canvas'); c.width = P.w * scale; c.height = P.h * scale; const x = c.getContext('2d'); x.scale(scale, scale); paint(x, P, null); return c; }
+function exportDlg() {
+  const m = K.modal(`<h3>⬇ Pakua muundo</h3><div class="g2"><label class="f">Aina<select id="ef"><option value="png">PNG (ubora wa juu)</option><option value="jpg">JPG (faili dogo — WhatsApp)</option></select></label><label class="f">Ukubwa<select id="es"><option value="1">${P.w}×${P.h} (kawaida)</option><option value="2">${P.w * 2}×${P.h * 2} (print kubwa)</option><option value="0.5">${P.w / 2}×${P.h / 2} (ndogo)</option></select></label></div><div class="rw"><button class="btn p" id="eg">⬇ PAKUA</button><button class="btn g" id="esh">📤 SHIRIKI (simu)</button><button class="btn o" data-close>FUNGA</button></div>`);
+  const blob = () => new Promise(r => render_out(+K.$('#es', m).value).toBlob(r, K.$('#ef', m).value === 'jpg' ? 'image/jpeg' : 'image/png', .92));
+  const nm = () => (P.name || 'muundo').replace(/[^\w-]+/g, '_') + '.' + K.$('#ef', m).value;
+  K.$('#eg', m).onclick = async () => { K.download(nm(), await blob()); m.close(); };
+  K.$('#esh', m).onclick = async () => { const b = await blob(), f = new File([b], nm(), { type: b.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: P.name }); } catch (e) { } } else { K.download(nm(), b); K.toast('Kifaa hiki hakiruhusu kushiriki moja kwa moja — picha imepakuliwa.'); } };
+}
+function printIt() { const u = render_out(P.w < 1500 ? 2 : 1).toDataURL('image/png'), w = open('', '_blank'); if (!w) return K.toast('Ruhusu pop-up.'); const land = P.w > P.h; w.document.write(`<html><head><title>${K.esc(P.name)}</title><style>@page{size:A4 ${land ? 'landscape' : 'portrait'};margin:0}body{margin:0;display:flex;align-items:center;justify-content:center;height:100vh}img{max-width:100%;max-height:100vh}</style></head><body><img src="${u}" onload="setTimeout(()=>print(),300)"></body></html>`); w.document.close(); }
+addEventListener('resize', () => { if (VIEW === 'ed') setup(); });
+(async () => { LIB = Object.assign(LIB, (await K.db.get('lib').catch(() => null)) || {}); K.start(() => home()); })();
+</script>
+
+</body></html>

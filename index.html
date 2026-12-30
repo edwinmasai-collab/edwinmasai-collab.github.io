@@ -66,6 +66,11 @@ footer b{color:var(--txt)}
 <script>
 const CATS=[['shule','🏫 Usimamizi wa Shule'],['taaluma','📚 Taaluma na Ufundishaji'],['matokeo','📊 Matokeo na Mitihani'],['apps','📱 Apps Nyingine']];
 const A=[
+ ['shule','mahudhurio/','MAHUDHURIO + SMS KWA WAZAZI','Mahudhurio ya kila siku, watoro sugu, ripoti za mwezi na SMS/WhatsApp kwa wazazi','mahudhurio/icon-192.png','',1,'',1],
+ ['shule','id-card/','MASSAI ID CARD MAKER','Vitambulisho vya wanafunzi na walimu: picha, QR, barcode, print A4 pande mbili','id-card/icon-192.png','',1,'',1],
+ ['matokeo','cbt/','MASSAI CBT — MITIHANI YA KOMPYUTA','Mitihani ya kuchagua kwenye simu/kompyuta: kusahihisha papo hapo, link ya mtihani, LAB mode, uchambuzi','cbt/icon-192.png','',1,'',1],
+ ['apps','design-studio/','MASSAI DESIGN STUDIO','Posters, matangazo, mialiko, status za WhatsApp — templates 8, fonti 11, pakua PNG/JPG','design-studio/icon-192.png','',1,'',1],
+ ['apps','video-editor/','MASSAI VIDEO EDITOR','Kata video, picha, kadi za vichwa, maandishi, muziki, nembo, filters — pakua MP4','video-editor/icon-192.png','',1,'',1],
  ['shule','kiungo/','MASSAI KIUNGO — TUMA LINK MOJA KWA MOJA','Mmiliki/Admin: tuma link + nenosiri moja kwa moja kwa mifumo yote ya kimasomo; nenosiri halibadilishwi, kifaa kimoja tu','kiungo/icon-192.png','',1],
  ['shule','mradi-live/','MRADI LIVE','Ufuatiliaji wa mradi wa ujenzi: BOQ na uhalisia, kazi, fedha, hatua na picha','mradi-live/icon-192.png','downloads/MRADI_LIVE.apk',1],
  ['shule','uripoti/','URIPOTI KIDATO CHA KWANZA','Taarifa ya uripoti wa kidato cha kwanza — shule na Halmashauri','uripoti/icon-192.png','downloads/URIPOTI_KIDATO_CHA_KWANZA.apk',1],
@@ -104,7 +109,7 @@ function draw(){const q=document.getElementById('q').value.trim().toLowerCase();
  document.getElementById('tabs').innerHTML=[['','Zote']].concat(CATS).map(([k,l])=>`<button class="${CAT===k?'on':''}" onclick="CAT='${k}';draw()">${l}</button>`).join('');
  document.getElementById('main').innerHTML=CATS.filter(c=>!CAT||c[0]===CAT).map(([k,l])=>{const L=A.filter(a=>a[0]===k&&(!q||(a[2]+' '+a[3]).toLowerCase().includes(q)));n+=L.length;if(!L.length)return'';
   return `<h2>${l} <small>${L.length}</small></h2><div class="grid">${L.map((a,i)=>{const [c1,c2]=COL[(i+k.length)%COL.length],img=/\.(png|svg)$/.test(a[4]);
-  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':a[6]===3?'<span class="tag">🔐 Online · Password</span>':''}${OFF.has(a[1].replace(/\/$/,''))?'<span class="off">✔ Ipo offline</span>':''}</div></div>
+  return `<div class="card"><div class="top"><div class="ic" style="--c1:${c1};--c2:${c2}">${img?`<img src="${a[4]}" alt="" loading="lazy">`:a[4]}</div><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small>${a[8]?'<span class="tag" style="background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff">✨ MPYA</span>':''}${a[6]===1?'<span class="tag">🟢 Online + Offline</span>':a[6]===0?'<span class="tag off">📴 Offline</span>':a[6]===3?'<span class="tag">🔐 Online · Password</span>':''}${OFF.has(a[1].replace(/\/$/,''))?'<span class="off">✔ Ipo offline</span>':''}</div></div>
   <div class="act"><a class="go" href="${a[1]}">FUNGUA ➜</a>${a[5]?`<a class="apk" href="${a[5]}" download title="Pakua app ya Android">📲 APK</a>`:''}${a[7]?`<a class="apk" href="${a[7]}" title="Pakua programu ya PC (Windows)">💻 EXE</a>`:''}</div></div>`}).join('')}</div>`}).join('');
  document.getElementById('empty').style.display=n?'none':'block';}
 let OFF=new Set();
