@@ -298,5 +298,17 @@
         "9E:E4:CD:36:17:64:29:93:53:D2:7E:72:09:8D:74:6B:3A:FB:18:E8:0F:A7:CA:1B:BA:42:06:26:11:89:1E:AD"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.edwinmasai_collab.photostudio",
+      "sha256_cert_fingerprints": [
+        "15:A5:FD:2D:37:16:CB:E8:A6:95:9B:7D:1E:47:A5:1F:78:78:BA:1E:9A:47:F9:9C:8C:ED:1A:AB:43:B7:7F:D1"
+      ]
+    }
   }
 ]
