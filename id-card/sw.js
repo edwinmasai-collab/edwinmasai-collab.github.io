@@ -1,5 +1,5 @@
 /* MASSAI HUB service worker: id-card */
-const C='hub-id-card-202612302321',PFX='hub-id-card-',F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "maskable-512.png", "qrcode.js"];
+const C='hub-id-card-202612311809',PFX='hub-id-card-',F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "maskable-512.png", "qrcode.js", "lib/jsQR.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F).catch(()=>{})).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(PFX)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.pathname.includes('/img/')&&u.origin!==location.origin){e.respondWith(caches.open(PFX+'img').then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x}))));return}if(u.origin!==location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(fetch(r).then(x=>{if(x.ok){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('index.html'))))});
