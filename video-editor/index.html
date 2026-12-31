@@ -72,7 +72,7 @@ input[type=color]{height:38px;padding:3px;cursor:pointer}
 .drop{border:2px dashed var(--ln);border-radius:16px;padding:26px;text-align:center;color:var(--mu)}
 
 </style></head><body>
-<script>window.APPCFG={"id": "vedit", "name": "MASSAI VIDEO EDITOR", "icon": "🎬", "tagline": "Kata video, ongeza maandishi, muziki, nembo na madoido — kisha pakua video"};</script>
+<script>window.APPCFG={"id": "vedit", "name": "MASSAI VIDEO EDITOR", "icon": "🎬", "tagline": "Kata video, mipito 8, maandishi yenye mwendo, intro/outro ya shule, sauti yako (voice-over), muziki, manukuu (subtitles), nembo — pakua MP4"};</script>
 <script>
 /* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
 const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
@@ -92,7 +92,7 @@ const K = (() => {
   async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
   const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
   function lockScreen(go) {
-    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg">${C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
       <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
       <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
       ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
@@ -123,7 +123,7 @@ const K = (() => {
     if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
   }
   function header(tabs, cur, onTab, extra) {
-    return `<div class="top noprint"><div class="lg">${C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
       <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
       <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
       ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
@@ -135,9 +135,11 @@ const K = (() => {
 </script>
 <script>
 /* ======================= MASSAI VIDEO EDITOR ======================= */
+const TFONTS = [['Montserrat, Arial, sans-serif', 'Montserrat'], ['Arial, sans-serif', 'Arial'], ['Georgia, serif', 'Georgia'], ['Impact, Arial Black, sans-serif', 'Impact'], ['"Times New Roman", serif', 'Times'], ['"Comic Sans MS", cursive', 'Comic'], ['"Courier New", monospace', 'Courier']];
+const TRANS = [['none', 'Hakuna'], ['fade', 'Fifia ndani/nje'], ['fadein', 'Fifia ndani tu'], ['slideL', 'Teleza kutoka kulia'], ['slideR', 'Teleza kutoka kushoto'], ['up', 'Panda kutoka chini'], ['zoom', 'Kuza (zoom in)'], ['wipe', 'Futa (wipe)'], ['dipw', 'Mwanga mweupe (flash)']];
 const ASP = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [1080, 1080], '4:5': [1080, 1350] };
 const FIL = { none: ['Kawaida', ''], bw: ['Nyeusi-nyeupe', 'grayscale(1)'], warm: ['Joto', 'sepia(.3) saturate(1.25)'], cool: ['Baridi', 'hue-rotate(-12deg) saturate(1.1) brightness(1.03)'], vivid: ['Rangi kali', 'contrast(1.15) saturate(1.45)'], bright: ['Mwanga', 'brightness(1.18) contrast(1.05)'], old: ['Ya zamani', 'sepia(.75) contrast(1.1)'] };
-let PJ = { name: 'Video yangu', asp: '16:9', clips: [], music: null, mvol: .6, logo: null, lpos: 'tr', lop: .85, wm: '' }, SEL = -1, IMGS = {}, VIDS = {}, URLS = {};
+let PJ = { name: 'Video yangu', asp: '16:9', clips: [], music: null, mvol: .6, moff: 0, logo: null, lpos: 'tr', lop: .85, wm: '', voice: null, vvol: 1, subs: [] }, SEL = -1, VBUF = null, IMGS = {}, VIDS = {}, URLS = {};
 let AC = null, MASTER = null, RECDEST = null, MSRC = null, MBUF = null, PLAY = null;
 const W = () => ASP[PJ.asp][0], H = () => ASP[PJ.asp][1];
 const fmt = t => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = (t % 60); return String(m).padStart(2, '0') + ':' + s.toFixed(1).padStart(4, '0'); };
@@ -155,36 +157,57 @@ function audio() { if (!AC) { AC = new (window.AudioContext || window.webkitAudi
 function vgain(c) { const v = media(c); if (!v._g) { audio(); try { const s = AC.createMediaElementSource(v); v._g = AC.createGain(); s.connect(v._g); v._g.connect(MASTER); } catch (e) { v._g = { gain: { value: 1 } }; } } v._g.gain.value = c.mute ? 0 : (c.vol ?? 1); return v; }
 /* ---------- kuchora fremu ---------- */
 let LOGO = null;
-function drawFrame(x, c, tl, len) {
-  const w = W(), h = H(); x.save(); x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.filter = (FIL[c.fil || 'none'] || FIL.none)[1] || 'none';
+function drawFrame(x, c, tl, len, g) {
+  const w = W(), h = H(); x.save(); x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
   let a = 1; if (c.trans === 'fade' || c.trans === 'fadeb') a = Math.max(0, Math.min(1, tl / .5, (len - tl) / .5)); if (c.trans === 'fadein') a = Math.min(1, tl / .5);
+  const pe = Math.min(1, tl / .6), ez = 1 - Math.pow(1 - pe, 3); x.save();
+  if (c.trans === 'slideL') x.translate((1 - ez) * w, 0); else if (c.trans === 'slideR') x.translate(-(1 - ez) * w, 0); else if (c.trans === 'up') x.translate(0, (1 - ez) * h);
+  else if (c.trans === 'zoom') { const z = .55 + .45 * ez; x.translate(w / 2, h / 2); x.scale(z, z); x.translate(-w / 2, -h / 2); a = Math.min(a, ez + .05); }
+  else if (c.trans === 'wipe') { x.beginPath(); x.rect(0, 0, w * ez, h); x.clip(); }
+  if (['slideL', 'slideR', 'up', 'zoom', 'wipe', 'dipw'].includes(c.trans) && len - tl < .4) a = Math.max(0, (len - tl) / .4);
+  x.filter = (FIL[c.fil || 'none'] || FIL.none)[1] || 'none';
   x.globalAlpha = a;
-  if (c.kind === 'title') { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, c.bg1 || '#0b1f45'); g.addColorStop(1, c.bg2 || '#7c3aed'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+  if (c.kind === 'title') { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, c.bg1 || '#0b1f45'); g.addColorStop(1, c.bg2 || '#7c3aed'); x.fillStyle = g; x.fillRect(0, 0, w, h); if (c.tlogo && LOGO && LOGO.complete && LOGO.naturalWidth) { const pz = Math.min(1, tl / .8), z = .6 + .4 * (1 - Math.pow(1 - pz, 3)), s = Math.min(w, h) * .26 * z, r = LOGO.naturalWidth / LOGO.naturalHeight, lw = r >= 1 ? s : s * r, lh = r >= 1 ? s / r : s; x.save(); x.globalAlpha = a * pz; x.drawImage(LOGO, (w - lw) / 2, h * .3 - lh / 2, lw, lh); x.restore(); } }
   else { const m = media(c), mw = c.kind === 'video' ? m.videoWidth : m.naturalWidth, mh = c.kind === 'video' ? m.videoHeight : m.naturalHeight;
-    if (mw && mh) { const cover = c.fit === 'cover' || (c.kind === 'image' && c.fit !== 'contain'); let s = cover ? Math.max(w / mw, h / mh) : Math.min(w / mw, h / mh);
+    const rt = (c.rot || 0) % 360, sw90 = rt === 90 || rt === 270; if (mw && mh && rt) { x.save(); x.translate(w / 2, h / 2); x.rotate(rt * Math.PI / 180); x.translate(-(sw90 ? h : w) / 2, -(sw90 ? w : h) / 2); }
+    const W0 = sw90 ? h : w, H0 = sw90 ? w : h;
+    if (mw && mh) { const w = W0, h = H0, cover = c.fit === 'cover' || (c.kind === 'image' && c.fit !== 'contain'); let s = cover ? Math.max(w / mw, h / mh) : Math.min(w / mw, h / mh);
       if (!cover && c.blur !== 0) { x.save(); x.filter = (x.filter === 'none' ? '' : x.filter + ' ') + 'blur(24px) brightness(.55)'; const s2 = Math.max(w / mw, h / mh); x.drawImage(m, (w - mw * s2) / 2, (h - mh * s2) / 2, mw * s2, mh * s2); x.restore(); }
-      let z = 1, dx = 0, dy = 0; if (c.kind === 'image' && c.kb !== 0) { const p = len ? tl / len : 0; z = 1 + .12 * p; dx = (c.kbd || 1) * 30 * p; }
-      const dw = mw * s * z, dh = mh * s * z; x.drawImage(m, (w - dw) / 2 + dx, (h - dh) / 2, dw, dh); } }
+      let z = c.zoom || 1, dx = 0, dy = 0; if (c.kind === 'image' && c.kb !== 0) { const p = len ? tl / len : 0; z *= 1 + .12 * p; dx = (c.kbd || 1) * 30 * p; }
+      const dw = mw * s * z, dh = mh * s * z; x.drawImage(m, (w - dw) / 2 + dx, (h - dh) / 2, dw, dh); }
+    if (mw && mh && rt) x.restore(); }
   x.filter = 'none';
-  if (c.text || c.sub) { const ta = c.tanim === 'none' ? 1 : Math.max(0, Math.min(1, (tl - .25) / .5)); x.globalAlpha = a * ta; const sc = (c.tsize || 1) * Math.min(w, h) / 720, y0 = c.tpos === 'top' ? h * .12 : c.tpos === 'center' ? h * .42 : h * .74;
-    const t1 = String(c.text || ''), t2 = String(c.sub || ''); x.textAlign = 'center'; x.textBaseline = 'top';
-    const f1 = `800 ${Math.round(54 * sc)}px Montserrat, Arial, sans-serif`, f2 = `500 ${Math.round(30 * sc)}px Arial, sans-serif`;
+  if ((c.text || c.sub) && c.tstyle === 'lt') { const sc = (c.tsize || 1) * Math.min(w, h) / 720, pa = Math.min(1, Math.max(0, (tl - .2) / .5)), e2 = 1 - Math.pow(1 - pa, 3), ff = c.tfont || TFONTS[0][0]; x.globalAlpha = a * Math.min(1, pa * 2);
+    x.font = `800 ${Math.round(46 * sc)}px ${ff}`; const w1 = x.measureText(c.text || '').width; x.font = `500 ${Math.round(28 * sc)}px ${ff}`; const w2 = x.measureText(c.sub || '').width, bw = Math.max(w1, w2) + 70 * sc, bx = w * .05 - (1 - e2) * (bw + w * .05), by = h * .72;
+    x.fillStyle = c.tacc || '#facc15'; x.fillRect(bx, by, 10 * sc, 104 * sc); x.fillStyle = c.tbg || 'rgba(11,31,69,.88)'; x.fillRect(bx + 10 * sc, by, bw, 60 * sc); if (c.sub) { x.fillStyle = 'rgba(255,255,255,.92)'; x.fillRect(bx + 10 * sc, by + 60 * sc, bw * .82, 44 * sc); }
+    x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = c.tcol || '#ffffff'; x.font = `800 ${Math.round(46 * sc)}px ${ff}`; x.fillText(c.text || '', bx + 34 * sc, by + 31 * sc); if (c.sub) { x.fillStyle = '#0b1f45'; x.font = `600 ${Math.round(28 * sc)}px ${ff}`; x.fillText(c.sub, bx + 34 * sc, by + 82 * sc); } x.globalAlpha = 1; }
+  else if (c.text || c.sub) { const pr = Math.max(0, Math.min(1, (tl - .25) / .5)), ta = c.tanim === 'none' || c.tanim === 'type' ? 1 : pr; x.globalAlpha = a * ta; const sc = (c.tsize || 1) * Math.min(w, h) / 720 * (c.tanim === 'pop' ? .7 + .3 * (1 - Math.pow(1 - pr, 3)) : 1); let y0 = c.tpos === 'top' ? h * .12 : c.tpos === 'center' ? h * .42 : h * .74; if (c.tanim === 'up') y0 += (1 - pr) * h * .08;
+    let t1 = String(c.text || ''), t2 = String(c.sub || ''); if (c.tanim === 'type') { const n = Math.floor(Math.max(0, tl - .2) * 18), f1 = t1; t1 = f1.slice(0, n); t2 = n > f1.length ? t2.slice(0, n - f1.length) : ''; }
+    x.textAlign = 'center'; x.textBaseline = 'top'; const ff = c.tfont || TFONTS[0][0];
+    const f1 = `800 ${Math.round(54 * sc)}px ${ff}`, f2 = `500 ${Math.round(30 * sc)}px ${ff}`;
     x.font = f1; const w1 = t1 ? x.measureText(t1).width : 0; x.font = f2; const w2 = t2 ? x.measureText(t2).width : 0; const bw = Math.min(w * .94, Math.max(w1, w2) + 60 * sc), bh = (t1 ? 70 * sc : 0) + (t2 ? 44 * sc : 0) + 24 * sc;
     if (c.tstyle !== 'shadow') { x.fillStyle = c.tbg || 'rgba(0,0,0,.55)'; const bx = (w - bw) / 2, r = 14 * sc; x.beginPath(); x.moveTo(bx + r, y0); x.arcTo(bx + bw, y0, bx + bw, y0 + bh, r); x.arcTo(bx + bw, y0 + bh, bx, y0 + bh, r); x.arcTo(bx, y0 + bh, bx, y0, r); x.arcTo(bx, y0, bx + bw, y0, r); x.fill(); if (c.tstyle === 'bar') { x.fillStyle = c.tacc || '#facc15'; x.fillRect(bx, y0, 8 * sc, bh); } }
     x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 10 * sc; x.fillStyle = c.tcol || '#ffffff';
     if (t1) { x.font = f1; x.fillText(t1, w / 2, y0 + 12 * sc, w * .92); } if (t2) { x.font = f2; x.fillStyle = c.tcol2 || '#facc15'; x.fillText(t2, w / 2, y0 + 12 * sc + (t1 ? 70 * sc : 0), w * .92); } x.shadowColor = 'transparent'; }
-  x.globalAlpha = 1;
-  if (LOGO && LOGO.complete && LOGO.naturalWidth) { const s = Math.min(w, h) * .14, r = LOGO.naturalWidth / LOGO.naturalHeight, lw = r >= 1 ? s : s * r, lh = r >= 1 ? s / r : s, m = Math.min(w, h) * .03; x.globalAlpha = PJ.lop; const px = PJ.lpos.includes('r') ? w - lw - m : m, py = PJ.lpos.includes('b') ? h - lh - m : m; x.drawImage(LOGO, px, py, lw, lh); x.globalAlpha = 1; }
+  x.globalAlpha = 1; x.restore();
+  if (c.trans === 'dipw' && (tl < .45 || len - tl < .3)) { x.fillStyle = `rgba(255,255,255,${tl < .45 ? 1 - tl / .45 : 1 - (len - tl) / .3})`; x.fillRect(0, 0, w, h); }
+  if (PJ.subs && PJ.subs.length && g != null) { const sb = PJ.subs.find(z => g >= z.s && g < z.e); if (sb) { const fs = Math.round(Math.min(w, h) * .045); x.font = `700 ${fs}px Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; const L = String(sb.t).split('\n'), bw = Math.min(w * .94, Math.max(...L.map(l => x.measureText(l).width)) + fs * 1.2), bh = L.length * fs * 1.3 + fs * .5, by = h - bh - h * .05; x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect((w - bw) / 2, by, bw, bh); x.fillStyle = '#fff'; L.forEach((l, i) => x.fillText(l, w / 2, by + fs * .25 + fs * 1.3 * (i + .5))); } }
+  if (LOGO && LOGO.complete && LOGO.naturalWidth && !(c.kind === 'title' && c.tlogo)) { const s = Math.min(w, h) * .14, r = LOGO.naturalWidth / LOGO.naturalHeight, lw = r >= 1 ? s : s * r, lh = r >= 1 ? s / r : s, m = Math.min(w, h) * .03; x.globalAlpha = PJ.lop; const px = PJ.lpos.includes('r') ? w - lw - m : m, py = PJ.lpos.includes('b') ? h - lh - m : m; x.drawImage(LOGO, px, py, lw, lh); x.globalAlpha = 1; }
   if (PJ.wm) { x.font = `700 ${Math.round(Math.min(w, h) * .028)}px Arial`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillStyle = 'rgba(255,255,255,.75)'; x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 6; x.fillText(PJ.wm, w - Math.min(w, h) * .03, h - Math.min(w, h) * .025); }
   x.restore();
 }
 /* ---------- kucheza (preview na export ni injini moja) ---------- */
-function stopAll() { if (PLAY) { PLAY.stop = 1; cancelAnimationFrame(PLAY.raf); } Object.values(VIDS).forEach(v => { try { v.pause(); } catch (e) { } }); if (MSRC) { try { MSRC.stop(); } catch (e) { } MSRC = null; } PLAY = null; K.$('#pb') && (K.$('#pb').textContent = '▶'); }
+let PLAYV = null;
+function stopAll() { if (PLAYV) { try { PLAYV.stop(); } catch (e) { } PLAYV = null; } if (PLAY) { PLAY.stop = 1; cancelAnimationFrame(PLAY.raf); } Object.values(VIDS).forEach(v => { try { v.pause(); } catch (e) { } }); if (MSRC) { try { MSRC.stop(); } catch (e) { } MSRC = null; } PLAY = null; K.$('#pb') && (K.$('#pb').textContent = '▶'); }
 async function seekV(v, t) { if (Math.abs(v.currentTime - t) < .03 && v.readyState >= 2) return; await new Promise(r => { const f = () => { v.removeEventListener('seeked', f); r(); }; v.addEventListener('seeked', f); v.currentTime = t; setTimeout(r, 1500); }); }
 async function play(from = 0, rec) {
   stopAll(); const S = segs(); if (!S.length) return; const T = total(); from = Math.min(from, T - .05);
   audio(); const st = PLAY = { stop: 0, rec }; K.$('#pb') && (K.$('#pb').textContent = '⏸');
-  if (PJ.music && MBUF) { MSRC = AC.createBufferSource(); MSRC.buffer = MBUF; MSRC.loop = true; const g = AC.createGain(); g.gain.value = PJ.mvol; const t0 = AC.currentTime, left = T - from; if (left > 2.5) { g.gain.setValueAtTime(PJ.mvol, t0 + left - 2); g.gain.linearRampToValueAtTime(0, t0 + left); } MSRC.connect(g); g.connect(MASTER); MSRC.start(0, from % MBUF.duration); }
+  const t0 = AC.currentTime, left = T - from, V = PJ.voice && VBUF ? { s: PJ.voice.at || 0, e: (PJ.voice.at || 0) + VBUF.duration } : null;
+  if (PJ.music && MBUF) { MSRC = AC.createBufferSource(); MSRC.buffer = MBUF; MSRC.loop = true; const g = AC.createGain(), mv = PJ.mvol, dk = mv * .3; g.gain.setValueAtTime(from < 1 ? 0 : mv, t0); if (from < 1) g.gain.linearRampToValueAtTime(mv, t0 + 1);
+    if (V && PJ.duck !== 0) { const a1 = V.s - from, a2 = V.e - from; if (a2 > 0) { if (a1 > .4) { g.gain.setValueAtTime(mv, t0 + a1 - .4); g.gain.linearRampToValueAtTime(dk, t0 + a1); } else g.gain.setValueAtTime(dk, t0 + Math.max(0, a1)); g.gain.setValueAtTime(dk, t0 + a2); g.gain.linearRampToValueAtTime(mv, t0 + a2 + .5); } }
+    if (left > 2.5) { g.gain.setValueAtTime(mv, t0 + left - 2); g.gain.linearRampToValueAtTime(0, t0 + left); } MSRC.connect(g); g.connect(MASTER); MSRC.start(0, ((PJ.moff || 0) + from) % MBUF.duration); }
+  if (V && V.e > from) { const vs = AC.createBufferSource(); vs.buffer = VBUF; const vg = AC.createGain(); vg.gain.value = PJ.vvol ?? 1; vs.connect(vg); vg.connect(MASTER); if (from <= V.s) vs.start(t0 + (V.s - from)); else vs.start(t0, from - V.s); PLAYV = vs; }
   const x = K.$('#vc').getContext('2d'); let i = S.findIndex(s => from < s.end); if (i < 0) i = S.length - 1;
   const startSeg = async (k, off) => { const s = S[k], c = s.c; st.k = k; st.off = off; if (c.kind === 'video') { const v = vgain(c); v.playbackRate = c.speed || 1; await seekV(v, (c.inT || 0) + off * (c.speed || 1)); if (st.stop) return; try { await v.play(); } catch (e) { } } st.wall = performance.now() - off * 1000; };
   await startSeg(i, from - S[i].start);
@@ -193,14 +216,14 @@ async function play(from = 0, rec) {
     if (st.stop) return; const s = S[st.k], c = s.c; let tl;
     if (c.kind === 'video') { const v = media(c); tl = (v.currentTime - (c.inT || 0)) / (c.speed || 1); if (v.ended) tl = s.len; } else tl = (performance.now() - st.wall) / 1000;
     if (tl >= s.len - .01) { if (c.kind === 'video') media(c).pause(); if (st.k + 1 >= S.length) { drawFrame(x, c, s.len, s.len); finishPlay(st); return; } st.busy = 1; drawFrame(x, c, s.len, s.len); await startSeg(st.k + 1, 0); st.busy = 0; }
-    else { drawFrame(x, c, Math.max(0, tl), s.len); const g = s.start + Math.max(0, tl); const sl = K.$('#sk'); if (sl && !sl._drag) sl.value = g; K.$('#tc') && (K.$('#tc').textContent = fmt(g) + ' / ' + fmt(T)); if (st.rec && st.onprog) st.onprog(g / T); }
+    else { const g = s.start + Math.max(0, tl); drawFrame(x, c, Math.max(0, tl), s.len, g); const sl = K.$('#sk'); if (sl && !sl._drag) sl.value = g; K.$('#tc') && (K.$('#tc').textContent = fmt(g) + ' / ' + fmt(T)); if (st.rec && st.onprog) st.onprog(g / T); }
     st.raf = requestAnimationFrame(loop);
   };
   st.raf = requestAnimationFrame(loop);
 }
 function finishPlay(st) { if (st.rec) { setTimeout(() => { try { st.rec.stop(); } catch (e) { } }, 250); } stopAll(); }
 function still(t) { const S = segs(); if (!S.length) { const x = K.$('#vc') && K.$('#vc').getContext('2d'); if (x) { x.fillStyle = '#000'; x.fillRect(0, 0, W(), H()); x.fillStyle = '#666'; x.font = '28px Arial'; x.textAlign = 'center'; x.fillText('Ongeza video au picha kuanza', W() / 2, H() / 2); } return; } if (t == null) t = SEL >= 0 && S[SEL] ? S[SEL].start + .05 : 0; const s = S.find(s => t < s.end) || S[S.length - 1], c = s.c, x = K.$('#vc').getContext('2d'), tl = Math.min(s.len - .01, t - s.start);
-  if (c.kind === 'video') { const v = media(c); const go = () => drawFrame(x, c, tl, s.len); seekV(v, (c.inT || 0) + tl * (c.speed || 1)).then(go); } else drawFrame(x, c, Math.max(.6, tl), s.len); K.$('#tc') && (K.$('#tc').textContent = fmt(t) + ' / ' + fmt(total())); }
+  if (c.kind === 'video') { const v = media(c); const go = () => drawFrame(x, c, tl, s.len, t); seekV(v, (c.inT || 0) + tl * (c.speed || 1)).then(go); } else drawFrame(x, c, Math.max(.6, tl), s.len, t); K.$('#tc') && (K.$('#tc').textContent = fmt(t) + ' / ' + fmt(total())); }
 /* ---------- kuongeza vitu ---------- */
 async function addFiles(fs) {
   for (const f of fs) {
@@ -216,12 +239,13 @@ function addTitle() { PJ.clips.splice(SEL + 1, 0, { id: K.uid('T'), kind: 'title
 /* ---------- skrini ---------- */
 function render() {
   stopAll();
-  document.body.innerHTML = `<div class="wrap" style="max-width:1400px">${K.header(null, '', null, `<select class="i" id="asp" style="width:auto;margin:0">${Object.keys(ASP).map(k => `<option ${PJ.asp === k ? 'selected' : ''}>${k}</option>`).join('')}</select><button class="btn g s" id="exp">⬇ PAKUA VIDEO</button>`)}
+  document.body.innerHTML = `<div class="wrap" style="max-width:1400px">${K.header(null, '', null, `<select class="i" id="asp" style="width:auto;margin:0">${Object.keys(ASP).map(k => `<option ${PJ.asp === k ? 'selected' : ''}>${k}</option>`).join('')}</select><button class="btn k s" id="thm" title="Pakua fremu hii kama picha (jalada la YouTube)">🖼 JALADA</button><button class="btn g s" id="exp">⬇ PAKUA VIDEO</button>`)}
     <div class="ve"><div><div class="screen"><canvas id="vc" width="${W()}" height="${H()}"></canvas><div class="rec" id="recB">● INAREKODI</div></div>
       <div class="ctl"><button class="btn p" id="pb">▶</button><button class="btn o s" id="st">⏹</button><input type="range" id="sk" min="0" max="${total() || 1}" step="0.05" value="0"><span class="tc" id="tc">00:00.0 / ${fmt(total())}</span></div>
-      <div class="card" style="margin-top:12px"><div class="rw"><h2 style="margin:0;flex:1">🎞 Mfuatano wa vipande (${PJ.clips.length}) • ${fmt(total())}</h2><button class="btn k s" id="adF">＋ VIDEO / PICHA</button><button class="btn k s" id="adT">＋ KADI YA KICHWA</button><button class="btn k s" id="adM">🎵 MUZIKI</button></div>
-        <div class="tl" id="tl">${PJ.clips.map((c, i) => `<div class="cl ${i === SEL ? 'on' : ''}" data-i="${i}"><div class="th" style="${c.thumb ? `background-image:url(${c.thumb})` : c.kind === 'title' ? `background:linear-gradient(135deg,${c.bg1},${c.bg2})` : ''}">${c.kind === 'title' ? '🔠' : c.thumb ? '' : '⏳'}</div><span class="ix">${i + 1}</span>${c.trans && c.trans !== 'none' ? '<span class="tr">fade</span>' : ''}<div class="ci"><b>${K.esc(c.text || c.name)}</b>${c.kind === 'video' ? '🎥' : c.kind === 'image' ? '🖼' : '🔠'} ${fmt(lenOf(c))}</div></div>`).join('')}<div class="add" id="adF2">＋<br>Ongeza video,<br>picha au muziki</div></div>
-        ${PJ.music ? `<div class="rw" style="margin-top:6px"><span class="chip">🎵 ${K.esc(PJ.music.name)}</span><label class="nt">Sauti ya muziki <input type="range" min="0" max="1" step="0.05" id="mv" value="${PJ.mvol}"></label><button class="btn o s" id="mx">ondoa muziki</button></div>` : ''}</div></div>
+      <div class="card" style="margin-top:12px"><div class="rw"><h2 style="margin:0;flex:1">🎞 Mfuatano wa vipande (${PJ.clips.length}) • ${fmt(total())}</h2><button class="btn k s" id="adF">＋ VIDEO / PICHA</button><button class="btn k s" id="adT">＋ KADI YA KICHWA</button><button class="btn k s" id="adM">🎵 MUZIKI</button><button class="btn k s" id="adV">🎙 SAUTI YANGU</button><button class="btn y s" id="adI">⭐ INTRO</button><button class="btn y s" id="adO">🏁 OUTRO</button></div>
+        <div class="tl" id="tl">${PJ.clips.map((c, i) => `<div class="cl ${i === SEL ? 'on' : ''}" data-i="${i}"><div class="th" style="${c.thumb ? `background-image:url(${c.thumb})` : c.kind === 'title' ? `background:linear-gradient(135deg,${c.bg1},${c.bg2})` : ''}">${c.kind === 'title' ? '🔠' : c.thumb ? '' : '⏳'}</div><span class="ix">${i + 1}</span>${c.trans && c.trans !== 'none' ? `<span class="tr">${(TRANS.find(t => t[0] === c.trans) || ['', ''])[1].split(' ')[0]}</span>` : ''}<div class="ci"><b>${K.esc(c.text || c.name)}</b>${c.kind === 'video' ? '🎥' : c.kind === 'image' ? '🖼' : '🔠'} ${fmt(lenOf(c))}</div></div>`).join('')}<div class="add" id="adF2">＋<br>Ongeza video,<br>picha au muziki</div></div>
+        ${PJ.music ? `<div class="rw" style="margin-top:6px"><span class="chip">🎵 ${K.esc(PJ.music.name)}</span><label class="nt">Sauti <input type="range" min="0" max="1" step="0.05" id="mv" value="${PJ.mvol}"></label><label class="nt">Anza muziki sekunde <input type="number" min="0" step="1" id="mo" value="${PJ.moff || 0}" style="width:64px" class="i"></label><button class="btn o s" id="mx">ondoa</button></div>` : ''}
+        ${PJ.voice ? `<div class="rw" style="margin-top:6px"><span class="chip">🎙 ${K.esc(PJ.voice.name)} • ${fmt(VBUF ? VBUF.duration : 0)}</span><label class="nt">Inaanza sekunde <input type="number" min="0" step="0.5" id="va" value="${PJ.voice.at || 0}" style="width:70px" class="i"></label><label class="nt">Sauti <input type="range" min="0" max="2" step="0.05" id="vv" value="${PJ.vvol ?? 1}"></label><label class="chip"><input type="checkbox" id="vd" ${PJ.duck !== 0 ? 'checked' : ''}> punguza muziki ninapoongea</label><button class="btn o s" id="vx">ondoa</button></div>` : ''}</div></div>
       <div class="pane" id="side" style="background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px"></div></div>${K.footer()}</div>`;
   const cv = K.$('#vc');
   K.$('#asp').onchange = e => { PJ.asp = e.target.value; save(); render(); };
@@ -229,7 +253,12 @@ function render() {
   K.$('#st').onclick = () => { stopAll(); K.$('#sk').value = 0; still(0); };
   const sk = K.$('#sk'); sk.oninput = () => { sk._drag = 1; stopAll(); still(+sk.value); }; sk.onchange = () => sk._drag = 0;
   K.$('#adF').onclick = K.$('#adF2').onclick = async () => addFiles(await K.pick('video/*,image/*,audio/*', true));
-  K.$('#adT').onclick = addTitle; K.$('#adM').onclick = async () => { const [f] = await K.pick('audio/*'); if (f) { await setMusic(f); render(); } };
+  K.$('#adT').onclick = addTitle; K.$('#adV').onclick = voiceDlg; K.$('#thm').onclick = () => K.$('#vc').toBlob(b => K.download((PJ.name || 'video').replace(/[^\w-]+/g, '_') + '_jalada.png', b), 'image/png');
+  K.$('#adI').onclick = () => { PJ.clips.unshift({ id: K.uid('T'), kind: 'title', name: 'Intro', imgDur: 4, text: PJ.wm || 'SHULE YA SEKONDARI MWAMAGEMBE', sub: 'Quality Education for Future Achievement', tpos: 'bottom', tstyle: 'shadow', tanim: 'up', trans: 'zoom', bg1: '#0b1f45', bg2: '#1e6fd9', tsize: 1.1, tlogo: 1 }); SEL = 0; save(); render(); if (!LOGO) K.toast('Weka nembo (bonyeza ✕ kwenye kipande → 🖼 CHAGUA NEMBO) ili ionekane kwenye intro'); };
+  K.$('#adO').onclick = () => { PJ.clips.push({ id: K.uid('T'), kind: 'title', name: 'Outro', imgDur: 5, text: 'ASANTE KWA KUTAZAMA', sub: '📞 +255 762 083 408 • Like • Share • Subscribe', tpos: 'center', tstyle: 'shadow', tanim: 'pop', trans: 'fade', bg1: '#7c3aed', bg2: '#0b1f45', tsize: 1.1, tlogo: 0 }); SEL = PJ.clips.length - 1; save(); render(); };
+  if (K.$('#mo')) K.$('#mo').oninput = e => { PJ.moff = +e.target.value || 0; save(); };
+  if (K.$('#va')) { K.$('#va').oninput = e => { PJ.voice.at = Math.max(0, +e.target.value || 0); save(); }; K.$('#vv').oninput = e => { PJ.vvol = +e.target.value; save(); }; K.$('#vd').onchange = e => { PJ.duck = e.target.checked ? 1 : 0; save(); }; K.$('#vx').onclick = () => { PJ.voice = null; VBUF = null; save(); render(); }; }
+  K.$$('.cl').forEach(d => { d.draggable = true; d.ondragstart = e => { e.dataTransfer.setData('text/cl', d.dataset.i); }; d.ondragover = e => e.preventDefault(); d.ondrop = e => { const f = e.dataTransfer.getData('text/cl'); if (f === '') return; e.preventDefault(); e.stopPropagation(); const a = +f, b = +d.dataset.i; if (a === b) return; const [c] = PJ.clips.splice(a, 1); PJ.clips.splice(b, 0, c); SEL = b; save(); render(); }; }); K.$('#adM').onclick = async () => { const [f] = await K.pick('audio/*'); if (f) { await setMusic(f); render(); } };
   if (K.$('#mv')) { K.$('#mv').oninput = e => { PJ.mvol = +e.target.value; save(); }; K.$('#mx').onclick = () => { PJ.music = null; MBUF = null; save(); render(); }; }
   K.$$('.cl').forEach(d => d.onclick = () => { SEL = +d.dataset.i; K.$$('.cl').forEach(x => x.classList.toggle('on', x === d)); side(); still(); });
   K.$('#exp').onclick = exportDlg;
@@ -240,6 +269,9 @@ function side() {
   const el = K.$('#side'), c = PJ.clips[SEL];
   if (!c) { el.innerHTML = `<h3>⚙ Mradi</h3><label class="f">Jina la video<input class="i" id="pn" value="${K.esc(PJ.name)}"></label><h3>🏫 Nembo kwenye video</h3><div class="rw"><button class="btn k s" id="lg">🖼 CHAGUA NEMBO</button>${PJ.logo ? '<button class="btn o s" id="lx">ondoa</button>' : ''}</div>${PJ.logo ? `<label class="f">Mahali<select class="i" id="lp">${[['tl', 'Juu kushoto'], ['tr', 'Juu kulia'], ['bl', 'Chini kushoto'], ['br', 'Chini kulia']].map(([k, l]) => `<option value="${k}" ${PJ.lpos === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="f">Uwazi<input type="range" id="lo" min="0.2" max="1" step="0.05" value="${PJ.lop}"></label>` : ''}
     <label class="f">Maandishi ya pembeni (watermark)<input class="i" id="wm" value="${K.esc(PJ.wm)}" placeholder="mf. MWAMAGEMBE SEC • 2027"></label>
+    <h3 style="margin-top:10px">📝 Manukuu (subtitles) — ${PJ.subs.length}</h3><div style="max-height:160px;overflow:auto">${PJ.subs.map((z, i) => `<div class="rw" style="font-size:12px;margin:3px 0"><b class="tc">${fmt(z.s)}–${fmt(z.e)}</b><span style="flex:1">${K.esc(z.t)}</span><button class="btn o s" data-sx="${i}">✕</button></div>`).join('') || '<p class="nt">Hakuna bado. Weka kiashiria mahali, kisha ＋ MANUKUU.</p>'}</div>
+    <div class="rw"><button class="btn k s" id="sa">＋ MANUKUU HAPA</button><button class="btn k s" id="si">📂 SRT</button>${PJ.subs.length ? '<button class="btn o s" id="se">⬇ SRT</button>' : ''}</div>
+    <h3 style="margin-top:10px">🖼 Picha zote</h3><div class="rw"><input class="i" type="number" id="ad" min="0.5" step="0.5" value="4" style="width:80px;margin:0"><span class="nt">sekunde kila picha</span><button class="btn k s" id="adA">TUMIA KWA ZOTE</button></div>
     <div class="drop" style="margin-top:10px">📥 Buruta video, picha au muziki hapa<br><small>au bonyeza ＋ VIDEO / PICHA</small></div><p class="nt" style="margin-top:10px">Chagua kipande kwenye mfuatano ili kukikata, kuongeza maandishi, madoido na zaidi.</p>
     <div class="rw"><button class="btn r s" id="nw">🗑 ANZA MRADI MPYA</button></div>`;
     K.$('#pn').oninput = e => { PJ.name = e.target.value; save(); };
@@ -247,6 +279,11 @@ function side() {
     if (K.$('#lx')) K.$('#lx').onclick = () => { PJ.logo = null; LOGO = null; save(); side(); still(); };
     if (K.$('#lp')) { K.$('#lp').onchange = e => { PJ.lpos = e.target.value; save(); still(); }; K.$('#lo').oninput = e => { PJ.lop = +e.target.value; save(); still(); }; }
     K.$('#wm').oninput = e => { PJ.wm = e.target.value; save(); still(); };
+    K.$$('[data-sx]').forEach(b => b.onclick = () => { PJ.subs.splice(+b.dataset.sx, 1); save(); side(); still(+K.$('#sk').value); });
+    K.$('#sa').onclick = () => { const t0 = +K.$('#sk').value, t = prompt('Maandishi ya manukuu (yataonekana sekunde 3):'); if (!t) return; const d = +prompt('Muda (sekunde):', '3') || 3; PJ.subs.push({ s: t0, e: Math.min(total(), t0 + d), t }); PJ.subs.sort((a, b) => a.s - b.s); save(); side(); still(t0 + .1); };
+    K.$('#si').onclick = async () => { const [f] = await K.pick('.srt,.vtt,.txt'); if (!f) return; const tx = await K.readFile(f, 'text'), ts = v => { const m = v.trim().replace(',', '.').split(':').map(Number); return m.length === 3 ? m[0] * 3600 + m[1] * 60 + m[2] : m[0] * 60 + m[1]; }; const L = []; tx.replace(/\r/g, '').split(/\n\n+/).forEach(b => { const m = b.match(/(\d[\d:.,]+)\s*-->\s*(\d[\d:.,]+)[^\n]*\n([\s\S]+)/); if (m) L.push({ s: ts(m[1]), e: ts(m[2]), t: m[3].trim() }); }); PJ.subs = L; save(); side(); K.toast('Manukuu ' + L.length + ' yameingizwa ✔'); };
+    if (K.$('#se')) K.$('#se').onclick = () => { const f = t => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s2 = t % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s2.toFixed(3).padStart(6, '0').replace('.', ',')}`; }; K.download((PJ.name || 'video').replace(/[^\w-]+/g, '_') + '.srt', PJ.subs.map((z, i) => `${i + 1}\n${f(z.s)} --> ${f(z.e)}\n${z.t}\n`).join('\n')); };
+    K.$('#adA').onclick = () => { const d = +K.$('#ad').value || 4; PJ.clips.forEach(c => { if (c.kind === 'image') c.imgDur = d; }); save(); render(); };
     K.$('#nw').onclick = async () => { if (!confirm('Futa mradi huu na kuanza upya?')) return; PJ = { name: 'Video yangu', asp: PJ.asp, clips: [], music: null, mvol: .6, logo: null, lpos: 'tr', lop: .85, wm: '' }; MBUF = null; LOGO = null; VIDS = {}; IMGS = {}; SEL = -1; await K.db.set('pj', PJ); render(); };
     return; }
   const sel = (k, opts, v) => `<select class="i" data-k="${k}">${opts.map(([a, b]) => `<option value="${a}" ${String(v) === String(a) ? 'selected' : ''}>${b}</option>`).join('')}</select>`;
@@ -254,17 +291,18 @@ function side() {
     ${c.kind === 'video' ? `<p class="nt">Urefu wa asili: ${fmt(c.dur)}</p><div class="rng"><span>Anza</span><input type="range" id="ti" min="0" max="${c.dur}" step="0.05" value="${c.inT || 0}"><b id="tiv">${fmt(c.inT)}</b><span>Mwisho</span><input type="range" id="to" min="0" max="${c.dur}" step="0.05" value="${c.outT ?? c.dur}"><b id="tov">${fmt(c.outT ?? c.dur)}</b></div>
       <div class="g2" style="margin-top:8px"><label class="f">Sauti ya video<input type="range" data-k="vol" min="0" max="1.5" step="0.05" value="${c.vol ?? 1}"></label><label class="f">Kasi${sel('speed', [[0.5, '0.5× (polepole)'], [0.75, '0.75×'], [1, '1× kawaida'], [1.25, '1.25×'], [1.5, '1.5×'], [2, '2× (haraka)']], c.speed || 1)}</label></div>
       <div class="rw"><label class="chip"><input type="checkbox" data-cb="mute" ${c.mute ? 'checked' : ''}> Ondoa sauti</label><button class="btn k s" id="spl">✂ GAWANYA HAPA</button></div>
-      <label class="f">Mpangilio${sel('fit', [['contain', 'Video nzima (na mandhari yenye ukungu)'], ['cover', 'Jaza skrini (kata pembeni)']], c.fit || 'contain')}</label>`
-      : c.kind === 'image' ? `<label class="f">Muda (sekunde) <input class="i" type="number" min="0.5" step="0.5" data-k="imgDur" value="${c.imgDur}"></label><label class="f">Mpangilio${sel('fit', [['cover', 'Jaza skrini'], ['contain', 'Picha nzima (mandhari ya ukungu)']], c.fit || 'cover')}</label><label class="chip"><input type="checkbox" data-cb="kb" ${c.kb !== 0 ? 'checked' : ''} data-inv="1"> Kusogea polepole (Ken Burns)</label>`
-      : `<label class="f">Muda (sekunde) <input class="i" type="number" min="0.5" step="0.5" data-k="imgDur" value="${c.imgDur}"></label><div class="g2"><label class="f">Rangi 1<input type="color" data-k="bg1" value="${c.bg1}"></label><label class="f">Rangi 2<input type="color" data-k="bg2" value="${c.bg2}"></label></div>`}
+      <label class="f">Mpangilio${sel('fit', [['contain', 'Video nzima (na mandhari yenye ukungu)'], ['cover', 'Jaza skrini (kata pembeni)']], c.fit || 'contain')}</label><div class="g2"><label class="f">Zungusha${sel('rot', [[0, '0°'], [90, '90° (simu wima)'], [180, '180°'], [270, '270°']], c.rot || 0)}</label><label class="f">Kuza (crop)<input type="range" data-k="zoom" min="1" max="2.5" step="0.05" value="${c.zoom || 1}"></label></div>`
+      : c.kind === 'image' ? `<label class="f">Muda (sekunde) <input class="i" type="number" min="0.5" step="0.5" data-k="imgDur" value="${c.imgDur}"></label><label class="f">Mpangilio${sel('fit', [['cover', 'Jaza skrini'], ['contain', 'Picha nzima (mandhari ya ukungu)']], c.fit || 'cover')}</label><label class="chip"><input type="checkbox" data-cb="kb" ${c.kb !== 0 ? 'checked' : ''} data-inv="1"> Kusogea polepole (Ken Burns)</label><div class="g2"><label class="f">Zungusha${sel('rot', [[0, '0°'], [90, '90°'], [180, '180°'], [270, '270°']], c.rot || 0)}</label><label class="f">Kuza<input type="range" data-k="zoom" min="1" max="2.5" step="0.05" value="${c.zoom || 1}"></label></div>`
+      : `<label class="f">Muda (sekunde) <input class="i" type="number" min="0.5" step="0.5" data-k="imgDur" value="${c.imgDur}"></label><div class="g2"><label class="f">Rangi 1<input type="color" data-k="bg1" value="${c.bg1}"></label><label class="f">Rangi 2<input type="color" data-k="bg2" value="${c.bg2}"></label></div><label class="chip"><input type="checkbox" data-cb="tlogo" ${c.tlogo ? 'checked' : ''}> Onyesha nembo (inakuza)</label>`}
     <h3 style="margin-top:10px">🔤 Maandishi juu ya kipande</h3><label class="f">Kichwa<input class="i" data-k="text" value="${K.esc(c.text || '')}"></label><label class="f">Maelezo<input class="i" data-k="sub" value="${K.esc(c.sub || '')}"></label>
-    <div class="g2"><label class="f">Mahali${sel('tpos', [['top', 'Juu'], ['center', 'Katikati'], ['bottom', 'Chini']], c.tpos || 'bottom')}</label><label class="f">Mtindo${sel('tstyle', [['box', 'Kisanduku'], ['bar', 'Kisanduku + mstari'], ['shadow', 'Kivuli tu']], c.tstyle || 'box')}</label></div>
+    <div class="g2"><label class="f">Mahali${sel('tpos', [['top', 'Juu'], ['center', 'Katikati'], ['bottom', 'Chini']], c.tpos || 'bottom')}</label><label class="f">Mtindo${sel('tstyle', [['box', 'Kisanduku'], ['bar', 'Kisanduku + mstari'], ['shadow', 'Kivuli tu'], ['lt', 'Jina na cheo (lower third)']], c.tstyle || 'box')}</label></div>
+    <div class="g2"><label class="f">Fonti${sel('tfont', TFONTS, c.tfont || TFONTS[0][0])}</label><label class="f">Kuingia kwa maandishi${sel('tanim', [['fade', 'Fifia'], ['up', 'Panda juu'], ['pop', 'Ruka (pop)'], ['type', 'Kuandikwa herufi kwa herufi'], ['none', 'Hakuna']], c.tanim || 'fade')}</label></div>
     <div class="g3"><label class="f">Ukubwa<input type="range" data-k="tsize" min="0.5" max="2" step="0.05" value="${c.tsize || 1}"></label><label class="f">Rangi<input type="color" data-k="tcol" value="${c.tcol || '#ffffff'}"></label><label class="f">Rangi 2<input type="color" data-k="tcol2" value="${c.tcol2 || '#facc15'}"></label></div>
-    <h3>✨ Madoido</h3><div class="g2"><label class="f">Mpito${sel('trans', [['none', 'Hakuna'], ['fade', 'Fifia ndani/nje'], ['fadein', 'Fifia ndani tu']], c.trans || 'none')}</label><label class="f">Rangi (filter)${sel('fil', Object.entries(FIL).map(([k, v]) => [k, v[0]]), c.fil || 'none')}</label></div>
+    <h3>✨ Madoido</h3><div class="g2"><label class="f">Mpito${sel('trans', TRANS, c.trans || 'none')}</label><label class="f">Rangi (filter)${sel('fil', Object.entries(FIL).map(([k, v]) => [k, v[0]]), c.fil || 'none')}</label></div>
     <div class="rw" style="margin-top:8px"><button class="btn o s" id="ml">◀ SOGEZA</button><button class="btn o s" id="mr">SOGEZA ▶</button><button class="btn k s" id="dp">⧉ NAKILI</button><button class="btn r s" id="dl">✕ FUTA</button><button class="btn p s" id="pv">▶ CHEZA HIKI</button></div>`;
   K.$('#cl0').onclick = () => { SEL = -1; render(); };
   const upd = () => { save(); const k = K.$$('.cl')[SEL]; if (k) k.querySelector('.ci').innerHTML = `<b>${K.esc(c.text || c.name)}</b>${c.kind === 'video' ? '🎥' : c.kind === 'image' ? '🖼' : '🔠'} ${fmt(lenOf(c))}`; K.$('#sk').max = total(); K.$('#tc').textContent = fmt(0) + ' / ' + fmt(total()); };
-  K.$$('[data-k]', el).forEach(i => i.oninput = i.onchange = () => { const k = i.dataset.k; c[k] = i.type === 'range' || i.type === 'number' || k === 'speed' ? +i.value : i.value; upd(); still(segs()[SEL].start + .6); });
+  K.$$('[data-k]', el).forEach(i => i.oninput = i.onchange = () => { const k = i.dataset.k; c[k] = i.type === 'range' || i.type === 'number' || k === 'speed' || k === 'rot' ? +i.value : i.value; upd(); still(segs()[SEL].start + .6); });
   K.$$('[data-cb]', el).forEach(i => i.onchange = () => { c[i.dataset.cb] = i.dataset.inv ? (i.checked ? 1 : 0) : (i.checked ? 1 : 0); upd(); still(); });
   if (K.$('#ti')) { const ti = K.$('#ti'), to = K.$('#to'); ti.oninput = () => { c.inT = Math.min(+ti.value, (c.outT ?? c.dur) - .2); ti.value = c.inT; K.$('#tiv').textContent = fmt(c.inT); upd(); still(segs()[SEL].start); }; to.oninput = () => { c.outT = Math.max(+to.value, (c.inT || 0) + .2); to.value = c.outT; K.$('#tov').textContent = fmt(c.outT); upd(); still(segs()[SEL].end - .05); }; }
   if (K.$('#spl')) K.$('#spl').onclick = () => { const S = segs()[SEL], t = +K.$('#sk').value; if (t <= S.start + .2 || t >= S.end - .2) return K.toast('Sogeza kiashiria (slider) ndani ya kipande hiki kwanza, kisha GAWANYA.'); const at = (c.inT || 0) + (t - S.start) * (c.speed || 1), b = Object.assign({}, c, { id: K.uid('V'), inT: at }); b.blob = c.blob; c.outT = at; VIDS[b.id] = null; PJ.clips.splice(SEL + 1, 0, b); save(); render(); };
@@ -291,10 +329,26 @@ function exportDlg() {
     K.$('#recB').style.display = 'block'; await play(0, rec); if (PLAY) PLAY.onprog = p => { K.$('#pg', m).style.width = (p * 100).toFixed(1) + '%'; K.$('#pgT', m).textContent = 'Inatengeneza… ' + Math.round(p * 100) + '%'; };
   };
 }
+
+/* ---------- sauti yangu (voice-over) ---------- */
+async function setVoice(blob, name, at) { try { audio(); VBUF = await AC.decodeAudioData(await blob.arrayBuffer()); PJ.voice = { blob, name, at: at || 0 }; save(); K.toast('🎙 Sauti imewekwa (' + fmt(VBUF.duration) + ')'); } catch (e) { K.toast('⚠ Sauti haikusomeka'); } }
+function voiceDlg() {
+  const m = K.modal(`<h3>🎙 Sauti yangu (maelezo juu ya video)</h3><p class="nt">Rekodi maelezo yako huku video ikicheza (kuanzia mahali kiashiria kilipo), au pakia faili la sauti. Muziki utapunguzwa wenyewe unapoongea.</p><div class="rw"><button class="btn r" id="vr">● REKODI HUKU VIDEO INACHEZA</button><button class="btn k" id="vf">📂 PAKIA FAILI LA SAUTI</button></div><p class="nt" id="vst" style="font-weight:800"></p><div class="rw"><button class="btn o" data-close>FUNGA</button></div>`);
+  let rec = null, st = null;
+  K.$('#vf', m).onclick = async () => { const [f] = await K.pick('audio/*'); if (!f) return; await setVoice(f, f.name, +K.$('#sk').value || 0); m.close(); render(); };
+  K.$('#vr', m).onclick = async () => {
+    if (rec) { rec.stop(); return; }
+    try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { return K.toast('⚠ Ruhusu kipaza sauti (microphone)'); }
+    const at = +K.$('#sk').value || 0, parts = []; rec = new MediaRecorder(st); rec.ondataavailable = e => e.data.size && parts.push(e.data);
+    rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); stopAll(); const b = new Blob(parts, { type: rec.mimeType || 'audio/webm' }); rec = null; await setVoice(b, 'Sauti yangu ' + new Date().toLocaleTimeString('sw-TZ', { hour: '2-digit', minute: '2-digit' }), at); m.close(); render(); };
+    const mv = MASTER ? MASTER.gain.value : 1; if (MASTER) MASTER.gain.value = 0.25; rec.start(); K.$('#vr', m).textContent = '⏹ SIMAMISHA KUREKODI'; K.$('#vst', m).textContent = '● Inarekodi… ongea sasa';
+    await play(at); const chk = setInterval(() => { if (!PLAY && rec) { clearInterval(chk); rec.stop(); } if (!rec) { clearInterval(chk); if (MASTER) MASTER.gain.value = mv; } }, 300);
+  };
+}
 (async () => {
-  const s = await K.db.get('pj').catch(() => null); if (s) PJ = Object.assign(PJ, s);
+  const s = await K.db.get('pj').catch(() => null); if (s) PJ = Object.assign(PJ, s); PJ.subs = PJ.subs || [];
   if (PJ.logo) { LOGO = new Image(); LOGO.src = urlOf(PJ.logo); }
-  K.start(async () => { render(); if (PJ.music && PJ.music.blob) { try { audio(); MBUF = await AC.decodeAudioData(await PJ.music.blob.arrayBuffer()); } catch (e) { } } });
+  K.start(async () => { render(); if (PJ.music && PJ.music.blob) { try { audio(); MBUF = await AC.decodeAudioData(await PJ.music.blob.arrayBuffer()); } catch (e) { } } if (PJ.voice && PJ.voice.blob) { try { audio(); VBUF = await AC.decodeAudioData(await PJ.voice.blob.arrayBuffer()); render(); } catch (e) { } } });
 })();
 </script>
 
