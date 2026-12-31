@@ -1,0 +1,16 @@
+/* ===== MASSAI — kuskani QR kwa kamera (c) Edwin Brown Massai 2027 ===== */
+function qrSVG(t, fg = '#000') { try { const q = qrcode(0, 'M'); q.addData(t); q.make(); const n = q.getModuleCount(); let p = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c},${r}h1v1h-1z`; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${p}" fill="${fg}"/></svg>`; } catch (e) { return ''; } }
+async function scanQR(onText, title = '📷 Skani QR') {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { const t = prompt('Kamera haipatikani. Andika namba ya tiketi/kodi:'); if (t) onText(t.trim()); return; }
+  let det = null; if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; } }
+  if (!det && !window.jsQR) await new Promise(r => { const s = document.createElement('script'); s.src = 'lib/jsQR.js'; s.onload = r; s.onerror = r; document.head.appendChild(s); });
+  const m = K.modal(`<div class="rw"><h3 style="flex:1;margin:0">${title}</h3><button class="btn o s" id="qF">🔄</button><button class="btn o s" id="qX">FUNGA</button></div><div style="position:relative;max-width:440px;margin:10px auto"><video id="qv" playsinline muted style="width:100%;border-radius:14px;background:#000"></video><div style="position:absolute;inset:18%;border:3px solid #22d36b;border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.3);pointer-events:none"></div></div><div class="rw"><input class="i" id="qm" placeholder="au andika kodi hapa" style="flex:1;margin:0"><button class="btn k" id="qg">✔</button></div>`, true);
+  const v = K.$('#qv', m), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }); let st = null, face = 'environment', alive = true, last = '', lastT = 0;
+  const start = async () => { if (st) st.getTracks().forEach(t => t.stop()); try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: face }, audio: false }); v.srcObject = st; await v.play(); } catch (e) { K.toast('⚠ Kamera haikufunguka'); } };
+  const stop = () => { alive = false; if (st) st.getTracks().forEach(t => t.stop()); };
+  const hit = t => { const now = Date.now(); if (t === last && now - lastT < 3000) return; last = t; lastT = now; onText(t, m); };
+  const loop = async () => { if (!alive || !document.body.contains(m)) return stop(); if (v.readyState >= 2) { try { if (det) { const r = await det.detect(v); if (r[0]) hit(r[0].rawValue); } else if (window.jsQR) { cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0); const d = cx.getImageData(0, 0, cv.width, cv.height), r = jsQR(d.data, d.width, d.height); if (r) hit(r.data); } } catch (e) { } } setTimeout(loop, 220); };
+  K.$('#qX', m).onclick = () => { stop(); m.close(); }; K.$('#qF', m).onclick = () => { face = face === 'environment' ? 'user' : 'environment'; start(); };
+  K.$('#qg', m).onclick = () => { const t = K.$('#qm', m).value.trim(); if (t) { onText(t, m); K.$('#qm', m).value = ''; } };
+  await start(); loop(); return { stop, m };
+}
