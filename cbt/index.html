@@ -79,7 +79,7 @@ table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background
 .rv .bg{font-size:11px}
 
 </style></head><body>
-<script>window.APPCFG={"id": "cbt", "name": "MASSAI CBT", "icon": "📝", "tagline": "Mitihani kwa simu/kompyuta — benki ya maswali, Word/PDF, matokeo online, ripoti na vyeti", "guest": ["🎓 MWANAFUNZI: FANYA MTIHANI", "guest"]};</script>
+<script>window.APPCFG={"id": "cbt", "name": "MASSAI CBT", "icon": "📝", "tagline": "Mitihani kwa simu/kompyuta — benki ya maswali, Word/PDF, matokeo online, ripoti na vyeti", "guest": ["🎓 MWANAFUNZI: FANYA MTIHANI", "guest"], "img": 1};</script>
 <script>
 /* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
 const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
@@ -99,7 +99,7 @@ const K = (() => {
   async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
   const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
   function lockScreen(go) {
-    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg">${C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
       <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
       <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
       ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
@@ -130,7 +130,7 @@ const K = (() => {
     if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
   }
   function header(tabs, cur, onTab, extra) {
-    return `<div class="top noprint"><div class="lg">${C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
       <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
       <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
       ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
