@@ -23,7 +23,7 @@
     ['AGR', 'AGRICULTURE', 'en', /agriculture/i],
     ['SPS', 'SPORTS STUDIES', 'en', /sports?\s+stud/i],
     ['PED', 'PHYSICAL EDUCATION', 'en', /physical\s+educ/i],
-    ['FOD', 'FOOD PRODUCTION', 'en', /food\s+production/i]];
+    ['FOD', 'FOOD AND HUMAN NUTRITION', 'en', /food\s+(production|and\s+(human\s+)?nutrition)/i]];
   const ROM = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx'];
   const romN = r => ROM.indexOf(String(r).toLowerCase()) + 1;
   function subjOf(t) { const h = String(t).slice(0, 2500); for (const s of SUBJ) if (s[3].test(h)) return { code: s[0], name: s[1], lang: s[2] }; return null; }
