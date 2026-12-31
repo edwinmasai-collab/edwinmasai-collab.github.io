@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MASSAI GAMES</title><meta name="theme-color" content="#0b1230"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#070b1f;--bg2:#0d1433;--card:rgba(16,24,58,.82);--ln:rgba(255,255,255,.12);--tx:#e9f0ff;--mu:#9fb0d6;--pk:#ff4fa3;--bl:#1e90ff;--gr:#22d36b;--ye:#ffd400;--rd:#ff3b5c;--in:rgba(255,255,255,.06);--sh:0 18px 50px rgba(0,0,0,.35)}
+html.light{--bg:#eef2fb;--bg2:#ffffff;--card:rgba(255,255,255,.92);--ln:rgba(10,20,60,.12);--tx:#0d1530;--mu:#56618a;--in:#f4f6fc;--sh:0 10px 30px rgba(20,30,80,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.18),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(34,211,107,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html.light body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.10),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.10),transparent 60%),var(--bg)}
+a{color:var(--bl)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--pk),var(--bl));box-shadow:0 0 26px rgba(255,79,163,.4);flex:none}
+.top h1{margin:0;font-size:19px;letter-spacing:.04em;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .top h1{background:linear-gradient(90deg,#c2185b,#1e40af);-webkit-background-clip:text;background-clip:text}
+.top small{display:block;color:var(--mu);font-size:12px}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(90deg,#ff3b8d,#1e90ff);border-color:transparent;color:#fff}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:var(--sh);position:relative;margin-bottom:14px}
+.card.ac:before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--ye),var(--rd),var(--pk),var(--gr),var(--bl))}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:#2a3a78;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:inherit;line-height:1.2}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.p{background:linear-gradient(90deg,#ff3b8d,#1e90ff)}.btn.g{background:#16a34a}.btn.y{background:#c78a00}.btn.r{background:#d92643}.btn.k{background:#3a4566}.btn.t{background:#0d9488}.btn.o{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.s{padding:7px 10px;font-size:12px;border-radius:10px}.btn.b{width:100%;justify-content:center;padding:13px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:9px;letter-spacing:.02em}
+label.f input,label.f select,label.f textarea,input.i,select.i,textarea.i{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font-size:14.5px;font-family:inherit;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--pk)!important;box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+.nt{color:var(--mu);font-size:13px;line-height:1.55}.er{color:#ff8a9c;font-weight:800;font-size:13px;min-height:16px}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--ln)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background:rgba(30,144,255,.14);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}table.t td{padding:7px 8px;border-top:1px solid var(--ln);vertical-align:middle}
+.bg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(127,127,127,.18)}
+.bg.g{background:rgba(34,211,107,.2);color:#22c55e}.bg.r{background:rgba(255,59,92,.2);color:#ff6b84}.bg.y{background:rgba(255,212,0,.18);color:#d4a900}.bg.b{background:rgba(30,144,255,.2);color:#4ea8ff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kp>div{padding:12px;border-radius:16px;background:var(--in);border:1px solid var(--ln)}.kp b{display:block;font-size:24px}.kp span{font-size:12px;color:var(--mu)}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}
+#kToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#0b1530;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:9999;transition:.3s;border:1px solid var(--pk);max-width:92vw;pointer-events:none}#kToast.on{opacity:1;transform:translate(-50%,0)}
+.kM{position:fixed;inset:0;z-index:9000;background:rgba(3,6,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.kM>.bx{width:min(640px,100%);background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+.kM>.bx.w{width:min(1000px,100%)}
+.kM h3{margin:0 0 12px}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{width:min(420px,100%);text-align:center;padding:26px 22px}
+.lock .lg{width:70px;height:70px;font-size:36px;margin:0 auto 10px;border-radius:22px}
+.lock h1{margin:4px 0;font-size:22px;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:18px;line-height:1.7}
+.foot b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--in);border:1px solid var(--ln);font-size:12.5px;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important;color:#000}.noprint,.top,.tabs,#kToast{display:none!important}.card{box-shadow:none;border:0;background:#fff;padding:0}}
+
+.card h2{font-size:16px;margin:0 0 10px}.card h3{font-size:14px;margin:12px 0 6px}
+.gs{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:14px;align-items:start}@media(max-width:900px){.gs{grid-template-columns:1fr}}
+.tm{display:flex;gap:6px;align-items:center;margin-bottom:6px}.tm input[type=color]{width:44px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--ln);background:none}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.set{background:var(--in);border:2px solid var(--ln);border-radius:16px;padding:12px;cursor:pointer}.set.on{border-color:var(--pk);background:rgba(255,79,163,.12)}.set b{display:block}.set small{color:var(--mu)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.modes button{background:var(--in);color:var(--tx);border:2px solid var(--ln);border-radius:16px;padding:12px;text-align:left;cursor:pointer;font-family:inherit}.modes button.on{border-color:var(--pk);background:rgba(255,79,163,.14)}.modes b{display:block;font-size:15px}.modes span{font-size:12px;color:var(--mu)}
+.ql{max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:6px}.qi{background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:8px 10px;font-size:13px;display:flex;gap:8px;align-items:flex-start}.qi .n{font-weight:800;color:var(--ye);min-width:26px}.qi .x{flex:1}.qi .ok{color:#22d36b;font-weight:700}
+/* jukwaa */
+#stage{position:fixed;inset:0;z-index:5000;background:radial-gradient(1200px 700px at 20% 0%,#3b1d72,transparent 60%),radial-gradient(900px 600px at 100% 100%,#0c4a6e,transparent 60%),#0b0f2a;color:#fff;display:flex;flex-direction:column;font-family:system-ui,'Segoe UI',Roboto,sans-serif;overflow:auto}
+.sth{display:flex;align-items:center;gap:10px;padding:10px 16px}.sth .t{font-weight:800;letter-spacing:.06em;color:#fde68a}.sth .sp{flex:1}.sth button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer;font-family:inherit}
+.stq{flex:1;display:flex;flex-direction:column;padding:0 16px 16px;gap:14px;max-width:1300px;width:100%;margin:0 auto}
+.qbox{background:#fff;color:#111;border-radius:22px;padding:22px 26px;font-size:clamp(20px,3.2vw,40px);font-weight:800;text-align:center;line-height:1.25;box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;color:#c7d2fe}
+.ring{width:84px;height:84px;position:relative;flex:none}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.opts{grid-template-columns:1fr}}
+.op{border:0;border-radius:18px;padding:18px 20px;color:#fff;font-size:clamp(16px,2.2vw,28px);font-weight:800;text-align:left;display:flex;align-items:center;gap:14px;cursor:pointer;min-height:84px;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:.25s;font-family:inherit}
+.op i{font-style:normal;font-size:1.3em;width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.18);display:grid;place-items:center;flex:none}
+.op.c0{background:#e21b3c}.op.c1{background:#1368ce}.op.c2{background:#d89e00}.op.c3{background:#26890c}
+.op.dim{opacity:.25;filter:grayscale(.7)}.op.win{outline:6px solid #fff;transform:scale(1.03)}.op.gone{visibility:hidden}
+.trow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tc{border-radius:16px;padding:10px;color:#fff;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.25)}.tc .nm{font-weight:900;font-size:15px;display:flex;justify-content:space-between}.tc .sc{font-size:26px;font-weight:900}.tc .ab{display:flex;gap:4px;margin-top:6px}.tc .ab button{flex:1;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.18);color:#fff;border-radius:10px;padding:6px 0;font-weight:900;cursor:pointer;font-family:inherit}.tc .ab button.sel{background:#fff;color:#111}
+.tc.ok{animation:pop .6s}.tc.buzz{outline:5px solid #fff;animation:pulse 1s infinite}.tc .fx{position:absolute;right:8px;top:8px;font-size:20px}
+@keyframes pop{50%{transform:scale(1.08)}}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,255,255,.25)}}
+.big{background:linear-gradient(90deg,#f59e0b,#ef4444);border:0;color:#fff;font-weight:900;border-radius:16px;padding:14px 26px;font-size:20px;cursor:pointer;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.3)}.big.g{background:linear-gradient(90deg,#16a34a,#0d9488)}.big.k{background:#334155}
+.ctr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.board{max-width:760px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}.brow{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 16px;font-weight:900;font-size:22px;transition:.6s}.brow .r{width:40px;font-size:26px}.brow .n{flex:1}.brow .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.5);margin-top:4px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:20px}.pod>div{width:min(200px,28vw);text-align:center;font-weight:900}.pod .col{border-radius:16px 16px 0 0;display:flex;align-items:flex-start;justify-content:center;font-size:48px;padding-top:10px;color:#fff;box-shadow:inset 0 -12px 0 rgba(0,0,0,.15)}
+.solo .op{min-height:70px}.fb{font-size:28px;font-weight:900;text-align:center}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:6000}
+.dboard{display:grid;grid-template-columns:repeat(8,1fr);width:min(560px,92vw);aspect-ratio:1;border:10px solid #5b3a1e;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.sq{position:relative;display:flex;align-items:center;justify-content:center}.sq.lt{background:#f0d9b5}.sq.dk{background:#8b5a2b}.sq.ls{box-shadow:inset 0 0 0 3px rgba(250,204,21,.7)}
+.sq .pc{width:78%;height:78%;border-radius:50%;display:grid;place-items:center;font-size:clamp(12px,3vw,24px);cursor:pointer;transition:.15s}
+.pc.w{background:radial-gradient(circle at 35% 30%,#fff,#d6d3d1 70%);box-shadow:0 4px 0 #a8a29e,inset 0 0 0 4px rgba(0,0,0,.06)}.pc.b{background:radial-gradient(circle at 35% 30%,#57534e,#0c0a09 70%);box-shadow:0 4px 0 #000,inset 0 0 0 4px rgba(255,255,255,.06)}
+.pc.mv{outline:3px solid rgba(34,211,107,.85)}.pc.sl{outline:4px solid #facc15;transform:scale(1.08)}
+.dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(34,211,107,.75);pointer-events:none}.dot.cp{background:rgba(239,68,68,.85)}
+.bao{background:linear-gradient(#8b5a2b,#6b4423);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 6px #5b3a1e}
+.bao .brow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.pit{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3b2414,#5b3a1e);position:relative;box-shadow:inset 0 6px 12px rgba(0,0,0,.55)}
+.pit.ok{cursor:pointer;box-shadow:inset 0 6px 12px rgba(0,0,0,.55),0 0 0 3px #22d36b}.pit.lst{box-shadow:inset 0 6px 12px rgba(0,0,0,.55),0 0 0 3px #facc15}
+.pit i{position:absolute;width:16%;height:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#a16207);transform:translate(-50%,-50%)}.pit b{position:absolute;right:4px;bottom:-2px;color:#fde68a;font-size:13px}
+.bstore{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin:8px 4px}.bstore b{font-size:26px;color:var(--ye)}
+.kb{font-size:12px;color:#a5b4fc;text-align:center}
+
+</style></head><body>
+<script src="gm2.js"></script><script>window.APPCFG={"id": "games", "name": "MASSAI GAMES", "icon": "🎮", "tagline": "Michezo ya kielimu: Quiz Live ya darasa (timu, buzzer, saa, alama — maswali 6,000+ ya CBT), drafti na bao dhidi ya kompyuta au rafiki"};</script>
+<script>
+/* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
+const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
+const K = (() => {
+  const C = window.APPCFG, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = { get(k, d) { try { const v = localStorage.getItem(C.id + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(C.id + '_' + k, JSON.stringify(v)); } catch (e) { } } };
+  /* IndexedDB: hifadhi kubwa (picha, video, miradi) */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('massai-' + C.id, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('kv', m), s = t.objectStore('kv'), q = f(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const db = { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  const toast = t => { let el = $('#kToast'); if (!el) { el = document.createElement('div'); el.id = 'kToast'; document.body.appendChild(el); } el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 3800); };
+  function modal(html, wide) { const m = document.createElement('div'); m.className = 'kM'; m.innerHTML = `<div class="bx ${wide ? 'w' : ''}">${html}</div>`; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) m.remove(); }); m.close = () => m.remove(); $$('[data-close]', m).forEach(b => b.onclick = () => m.remove()); return m; }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'h' + h; } }
+  const pwKey = () => C.id + '_pwh', DEF = 'Denisia';
+  async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
+  const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
+  function lockScreen(go) {
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+      <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
+      <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
+      ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
+      <p class="nt" style="font-size:12px;margin-top:12px">Nenosiri la mwanzo: <b>Denisia</b> — utaweza kulibadilisha ndani ya mfumo.</p></div>${footer()}</div>`;
+    const go2 = async () => { if (await pwOk($('#kPw').value)) { sessionStorage.setItem(C.id + '_in', '1'); go('admin'); } else $('#kEr').textContent = 'Nenosiri si sahihi. / Wrong password.'; };
+    $('#kGo').onclick = go2; $('#kPw').onkeydown = e => { if (e.key === 'Enter') go2(); }; $('#kPw').focus();
+    if (C.guest) $('#kGuest').onclick = () => go('guest');
+  }
+  function changePw() {
+    const m = modal(`<h3>🔑 Badili nenosiri / Change password</h3><label class="f">Nenosiri la sasa<input id="cp0" type="password"></label><label class="f">Nenosiri jipya (alama 1 au zaidi)<input id="cp1" type="password"></label><label class="f">Rudia nenosiri jipya<input id="cp2" type="password"></label><p class="er" id="cpE"></p><div class="rw"><button class="btn p" id="cpG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+    $('#cpG', m).onclick = async () => { const e = t => $('#cpE', m).textContent = t; if (!(await pwOk($('#cp0', m).value))) return e('Nenosiri la sasa si sahihi.'); const n = $('#cp1', m).value; if (n.length < 1) return e('Andika nenosiri jipya.'); if (n !== $('#cp2', m).value) return e('Manenosiri hayalingani.'); localStorage.setItem(pwKey(), await sha('MASSAI|' + n)); m.close(); toast('Nenosiri limebadilishwa ✔'); };
+  }
+  function theme(t) { if (t) LS.set('theme', t); document.documentElement.classList.toggle('light', LS.get('theme', 'dark') === 'light'); }
+  const lockNow = () => { sessionStorage.removeItem(C.id + '_in'); location.reload(); };
+  function download(name, data, type) { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const readFile = (f, as) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; as === 'text' ? r.readAsText(f) : as === 'buf' ? r.readAsArrayBuffer(f) : r.readAsDataURL(f); });
+  const pick = (accept, multi) => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  async function backup() { const ks = await db.keys(), o = { app: C.id, at: new Date().toISOString(), kv: {} }; for (const k of ks) o.kv[k] = await db.get(k); download(C.id + '-hifadhi-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o)); }
+  async function restore() { const [f] = await pick('.json'); if (!f) return; try { const o = JSON.parse(await readFile(f, 'text')); if (o.app !== C.id) throw new Error('Faili hili si la ' + C.name); if (!confirm('Rudisha data kutoka kwenye faili hili? Data za sasa zitaandikwa juu.')) return; for (const [k, v] of Object.entries(o.kv || {})) await db.set(k, v); toast('Data zimerudishwa ✔'); setTimeout(() => location.reload(), 700); } catch (e) { alert('⚠ ' + e.message); } }
+  const phone = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
+  const fd = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+  const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function start(main) {
+    theme();
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    const go = mode => { document.body.innerHTML = ''; main(mode || 'admin'); };
+    if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
+  }
+  function header(tabs, cur, onTab, extra) {
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+      <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
+      <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
+      ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  function menu() { const m = modal(`<h3>☰ ${esc(C.name)}</h3><div style="display:grid;gap:8px"><button class="btn k b" id="mPw">🔑 Badili nenosiri</button><button class="btn k b" id="mBk">💾 Hifadhi nakala (backup)</button><button class="btn k b" id="mRs">📂 Rudisha nakala (restore)</button><a class="btn k b" href="../">⌂ MASSAI HUB</a><button class="btn r b" id="mLk">🔒 Funga / Toka</button></div>${footer()}`); $('#mPw', m).onclick = () => { m.close(); changePw(); }; $('#mBk', m).onclick = backup; $('#mRs', m).onclick = restore; $('#mLk', m).onclick = lockNow; }
+  /* kusoma data ya programu nyingine ya MASSAI kwenye kifaa hiki (mf. MAHUDHURIO) */
+  async function peer(app, key) { try { const d = await new Promise((res, rej) => { const r = indexedDB.open('massai-' + app, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); return await new Promise((res, rej) => { const t = d.transaction('kv', 'readonly').objectStore('kv').get(key); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch (e) { return null; } }
+  async function students() { const d = await peer('mahud', 'mahud'); if (!d) return null; const out = { s: [], u: [] }; Object.keys(d).forEach(k => { const r = d[k]; if (!r || !r.name || r.del) return; if (k.startsWith('s:')) out.s.push(Object.assign({ id: k.slice(2) }, r)); else if (k.startsWith('u:')) out.u.push(Object.assign({ id: k.slice(2) }, r)); }); return out; }
+  return { peer, students, C, $, $$, esc, LS, db, toast, modal, sha, footer, changePw, theme, lockNow, download, readFile, pick, backup, restore, phone, today, fd, uid, start, header, menu, wa: (p, t) => 'https://wa.me/' + phone(p) + '?text=' + encodeURIComponent(t), sms: (p, t) => 'sms:+' + phone(p) + '?body=' + encodeURIComponent(t) };
+})();
+
+</script>
+<script>
+/* ===== MASSAI QUIZ LIVE (c) Edwin Brown Massai 2027 ===== */
+const SUBJ = { HTM: 'Historia ya Tanzania na Maadili', EDK: 'Elimu ya Dini ya Kiislamu', KIS: 'Kiswahili', BIB: 'Bible Knowledge', LIT: 'Literature in English', ENG: 'English Language', HIS: 'History', GEO: 'Geography', CIV: 'Civics', BIO: 'Biology', CHE: 'Chemistry', PHY: 'Physics', MAT: 'Mathematics', BST: 'Business Studies', COM: 'Commerce', BKP: 'Book Keeping', CSC: 'Computer Science', CAP: 'Computer Application', ICS: 'Information & Computer Studies', AGR: 'Agriculture', FOD: 'Food & Nutrition', PED: 'Physical Education', FIN: 'Fine Art', MUS: 'Music' };
+const COLS = ['#e21b3c', '#1368ce', '#d89e00', '#26890c', '#9333ea', '#0891b2', '#db2777', '#ea580c'], SHP = ['▲', '◆', '●', '■'], LET = ['A', 'B', 'C', 'D'];
+let D = { sets: [], games: [], teams: [['SIMBA', COLS[0]], ['TEMBO', COLS[1]], ['CHUI', COLS[2]], ['TWIGA', COLS[3]]], cfg: { secs: 30, pts: 'speed', shuf: 1, ff: 1, sound: 1, mode: 'wote', n: 0 }, cur: null }, TAB = 'gm', BANK = null;
+const save = () => K.db.set('quiz', D);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* ---------- sauti ---------- */
+let AC = null; const tone = (f, d = .12, type = 'sine', v = .2, when = 0) => { if (!D.cfg.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + when; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch (e) { } };
+const SND = { tick: () => tone(880, .05, 'square', .06), ok: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .18, 'triangle', .22, i * .09)); }, bad: () => { tone(220, .35, 'sawtooth', .15); tone(160, .45, 'sawtooth', .12, .15); }, buzz: () => tone(330, .4, 'square', .2), win: () => { [523, 523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', .25, i * .16)); }, go: () => { tone(440, .15, 'sine', .2); tone(880, .3, 'sine', .2, .2); } };
+
+/* ---------- benki ya CBT ---------- */
+async function cbtBank() {
+  if (BANK) return BANK;
+  try { const d = await new Promise((res, rej) => { const r = indexedDB.open('massai-cbt', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); const v = await new Promise((res, rej) => { const t = d.transaction('kv', 'readonly').objectStore('kv').get('cbt'); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); if (v && v.bank && v.bank.length > 100) return BANK = v.bank.filter(b => b.t === 'mc' && !b.noAns && b.opts && b.opts.length >= 2); } catch (x) { }
+  const o = await (await fetch('../cbt/bank0.json')).json(); return BANK = (o.qs || []).filter(b => b.t === 'mc' && !b.noAns && b.opts && b.opts.length >= 2);
+}
+const stripQ = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+function render() {
+  document.body.innerHTML = `<div class="wrap">${K.header([['gm', '🏆 QUIZ LIVE'], ['st', '📝 SETI ZA MASWALI (' + D.sets.length + ')'], ['hs', '📜 HISTORIA (' + D.games.length + ')'], ['dr', '♟ DRAFTI'], ['bo', '🟤 BAO']], TAB)}<div id="bd"></div>${K.footer()}</div>`;
+  K.$$('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; render(); });
+  ({ gm: vGm, st: vSt, hs: vHs, dr: vDr, bo: vBo })[TAB]();
+}
+/* ================= ANZA MCHEZO ================= */
+const MODES = [['wote', '👥 Timu zote zinajibu', 'Kila timu inachagua A/B/C/D, kisha jibu linaonyeshwa. Alama kwa wote waliopatia.'], ['buzzer', '🔔 Buzzer (wa kwanza)', 'Timu ya kwanza kubonyeza (vitufe 1–8 au kubofya) inajibu. Ikikosea, wengine wanapata nafasi.'], ['solo', '🙋 Mmoja mmoja (simu)', 'Mwanafunzi anacheza peke yake kwenye simu au kompyuta: saa, alama na marudio.']];
+function vGm() {
+  const c = D.cfg, S = D.sets.find(s => s.id === D.cur);
+  K.$('#bd').innerHTML = `<div class="gs"><div class="card ac"><h2>1️⃣ Chagua seti ya maswali</h2>${D.sets.length ? `<div class="sets">${D.sets.map(s => `<div class="set ${s.id === D.cur ? 'on' : ''}" data-s="${s.id}"><b>${K.esc(s.name)}</b><small>Maswali ${s.qs.length}</small></div>`).join('')}</div>` : '<div class="empty">Hakuna seti bado.</div>'}
+    <div class="rw" style="margin-top:10px"><button class="btn p" id="qk">⚡ SETI YA HARAKA KUTOKA CBT</button><button class="btn k" id="gst">📝 TENGENEZA / HARIRI SETI</button></div></div>
+  <div><div class="card ac"><h2>2️⃣ Aina ya mchezo</h2><div class="modes">${MODES.map(([k, t, d]) => `<button data-m="${k}" class="${c.mode === k ? 'on' : ''}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+    <div id="tms"></div>
+    <h3>⚙ Mipangilio</h3><div class="g4"><label class="f">Sekunde kwa swali<select id="cs">${[10, 15, 20, 30, 45, 60, 90, 120].map(v => `<option ${c.secs == v ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label class="f">Alama<select id="cp"><option value="speed" ${c.pts === 'speed' ? 'selected' : ''}>Hadi 1000 (haraka = zaidi)</option><option value="10" ${c.pts === '10' ? 'selected' : ''}>10 kwa jibu sahihi</option><option value="1" ${c.pts === '1' ? 'selected' : ''}>1 kwa jibu sahihi</option></select></label><label class="f">Idadi ya maswali<input type="number" id="cn" min="0" value="${c.n || ''}" placeholder="zote"></label><label class="f">&nbsp;<span class="rw" style="margin-top:6px"><label class="chip"><input type="checkbox" id="cf2" ${c.shuf ? 'checked' : ''}> changanya</label></span></label></div>
+    <div class="rw"><label class="chip"><input type="checkbox" id="cff" ${c.ff ? 'checked' : ''}> 50:50 mara moja kwa kila timu</label><label class="chip"><input type="checkbox" id="csd" ${c.sound ? 'checked' : ''}> 🔊 sauti</label></div>
+    <div class="rw" style="margin-top:12px"><button class="btn g b" id="go" style="font-size:18px;padding:14px" ${S ? '' : 'disabled'}>▶ ANZA MCHEZO ${S ? '— ' + K.esc(S.name) : '(chagua seti kwanza)'}</button></div><p class="nt">Unganisha kompyuta na projekta/TV kwa ajili ya darasa zima. Bonyeza <b>F11</b> kwa skrini nzima.</p></div></div></div>`;
+  K.$$('[data-s]').forEach(x => x.onclick = () => { D.cur = x.dataset.s; save(); vGm(); });
+  K.$$('[data-m]').forEach(x => x.onclick = () => { c.mode = x.dataset.m; save(); vGm(); });
+  K.$('#qk').onclick = () => bankDlg(s => { D.cur = s.id; vGm(); }); K.$('#gst').onclick = () => { TAB = 'st'; render(); };
+  K.$('#cs').onchange = e => { c.secs = +e.target.value; save(); }; K.$('#cp').onchange = e => { c.pts = e.target.value; save(); }; K.$('#cn').oninput = e => { c.n = +e.target.value || 0; save(); };
+  K.$('#cf2').onchange = e => { c.shuf = e.target.checked ? 1 : 0; save(); }; K.$('#cff').onchange = e => { c.ff = e.target.checked ? 1 : 0; save(); }; K.$('#csd').onchange = e => { c.sound = e.target.checked ? 1 : 0; save(); };
+  if (c.mode !== 'solo') { K.$('#tms').innerHTML = `<h3>👥 Timu (${D.teams.length})</h3>${D.teams.map((t, i) => `<div class="tm"><input type="color" data-tc="${i}" value="${t[1]}"><input class="i" data-tn="${i}" value="${K.esc(t[0])}" style="margin:0"><button class="btn o s" data-tx="${i}" ${D.teams.length <= 2 ? 'disabled' : ''}>✕</button></div>`).join('')}${D.teams.length < 8 ? '<button class="btn k s" id="ta">＋ timu</button>' : ''}`;
+    K.$$('[data-tn]').forEach(i => i.oninput = () => { D.teams[+i.dataset.tn][0] = i.value.toUpperCase(); save(); }); K.$$('[data-tc]').forEach(i => i.oninput = () => { D.teams[+i.dataset.tc][1] = i.value; save(); });
+    K.$$('[data-tx]').forEach(b => b.onclick = () => { D.teams.splice(+b.dataset.tx, 1); save(); vGm(); }); if (K.$('#ta')) K.$('#ta').onclick = () => { const nm = ['KIFARU', 'NYATI', 'DUMA', 'FISI', 'PUNDAMILIA', 'SWALA'][D.teams.length % 6]; D.teams.push([nm, COLS[D.teams.length % 8]]); save(); vGm(); }; }
+  else K.$('#tms').innerHTML = `<label class="f" style="margin-top:10px">Jina la mchezaji<input id="pn" value="${K.esc(c.player || '')}" placeholder="mf. NEEMA JOHN"></label>`;
+  if (K.$('#pn')) K.$('#pn').oninput = e => { c.player = e.target.value.toUpperCase(); save(); };
+  K.$('#go').onclick = () => startGame(S);
+}
+/* ================= SETI ================= */
+function bankDlg(done) {
+  const m = K.modal(`<h3>⚡ Seti kutoka benki ya CBT</h3><p class="nt" id="bi">⏳ Inapakia benki ya maswali…</p><div class="g3"><label class="f">Somo<select id="bs"></select></label><label class="f">Kidato<select id="bf"><option value="0">Vyote</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label class="f">Idadi<input type="number" id="bn" value="15" min="3" max="100"></label></div><label class="f">Mada / neno (si lazima)<input id="bq" placeholder="mf. colonial, photosynthesis, ngeli"></label><p class="nt" id="bc"></p><div class="rw"><button class="btn p" id="bg" disabled>✔ TENGENEZA SETI</button><button class="btn o" data-close>FUNGA</button></div>`);
+  cbtBank().then(B => { const cnt = {}; B.forEach(b => cnt[b.subj] = (cnt[b.subj] || 0) + 1); K.$('#bi', m).textContent = `Maswali ya kuchagua (multiple choice) ${B.length.toLocaleString()} yamepatikana.`; K.$('#bs', m).innerHTML = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(k => `<option value="${k}">${SUBJ[k] || k} (${cnt[k]})</option>`).join(''); K.$('#bg', m).disabled = false;
+    const pool = () => { const s = K.$('#bs', m).value, f = +K.$('#bf', m).value, q = K.$('#bq', m).value.trim().toLowerCase(); return B.filter(b => b.subj === s && (!f || b.form === f) && (!q || (b.q + ' ' + (b.topic || '')).toLowerCase().includes(q))); };
+    const upd = () => K.$('#bc', m).textContent = `Yanayolingana: ${pool().length}`; ['#bs', '#bf', '#bq'].forEach(x => K.$(x, m).addEventListener(x === '#bq' ? 'input' : 'change', upd)); upd();
+    K.$('#bg', m).onclick = () => { const P = shuffle(pool()).slice(0, +K.$('#bn', m).value || 15); if (!P.length) return K.toast('Hakuna maswali yanayolingana'); const s = K.$('#bs', m).value, f = +K.$('#bf', m).value; const S = { id: K.uid('S'), name: `${SUBJ[s] || s}${f ? ' • Kidato ' + f : ''}${K.$('#bq', m).value.trim() ? ' • ' + K.$('#bq', m).value.trim() : ''}`, qs: P.map(b => ({ q: stripQ(b.q), opts: b.opts.slice(0, 4).map(stripQ), ans: Math.min(b.ans, 3), src: b.src })).filter(x => x.ans < x.opts.length), at: Date.now() }; D.sets.unshift(S); save(); m.close(); K.toast('✔ Seti imetengenezwa: maswali ' + S.qs.length); done && done(S); };
+  }).catch(e => { K.$('#bi', m).textContent = '⚠ Benki ya CBT haikupatikana. Fungua MASSAI CBT mara moja ukiwa mtandaoni, au tengeneza seti yako mwenyewe.'; });
+}
+let ES = null;
+function vSt() {
+  const S = D.sets.find(s => s.id === ES);
+  K.$('#bd').innerHTML = `<div class="gs"><div class="card ac"><h2>📝 Seti zako</h2><div class="rw"><button class="btn p s" id="nb">⚡ KUTOKA CBT</button><button class="btn g s" id="nn">＋ SETI MPYA TUPU</button><button class="btn k s" id="ni">📂 INGIZA (TXT/CSV/.mquiz)</button></div>
+    <div class="sets" style="margin-top:10px;grid-template-columns:1fr">${D.sets.map(s => `<div class="set ${s.id === ES ? 'on' : ''}" data-e="${s.id}"><b>${K.esc(s.name)}</b><small>Maswali ${s.qs.length}</small></div>`).join('') || '<div class="empty">Hakuna seti</div>'}</div>
+    <p class="nt"><b>Muundo wa TXT:</b> swali mstari mmoja, kisha majibu A. B. C. D. kila moja mstari wake; weka <b>*</b> mbele ya jibu sahihi. Acha mstari mtupu kati ya maswali.</p></div>
+  <div class="card">${S ? `<div class="rw"><input class="i" id="sn" value="${K.esc(S.name)}" style="flex:1;margin:0;font-weight:800"><button class="btn g s" id="sa">＋ SWALI</button><button class="btn k s" id="sx">⬇ .mquiz</button><button class="btn r s" id="sd">✕ futa seti</button></div>
+    <div class="ql" style="margin-top:10px">${S.qs.map((q, i) => `<div class="qi"><span class="n">${i + 1}.</span><div class="x"><b>${K.esc(q.q)}</b><br>${q.opts.map((o, j) => `<span class="${j === q.ans ? 'ok' : ''}">${LET[j]}. ${K.esc(o)}</span>`).join(' &nbsp; ')}</div><button class="btn o s" data-qe="${i}">✎</button><button class="btn o s" data-qd="${i}">✕</button></div>`).join('')}</div>` : '<div class="empty">Chagua seti upande wa kushoto ili kuihariri.</div>'}</div></div>`;
+  K.$$('[data-e]').forEach(x => x.onclick = () => { ES = x.dataset.e; vSt(); });
+  K.$('#nb').onclick = () => bankDlg(s => { ES = s.id; vSt(); });
+  K.$('#nn').onclick = () => { const n = prompt('Jina la seti:', 'Seti mpya'); if (!n) return; const s = { id: K.uid('S'), name: n, qs: [], at: Date.now() }; D.sets.unshift(s); ES = s.id; save(); vSt(); qDlg(s); };
+  K.$('#ni').onclick = importSet;
+  if (!S) return;
+  K.$('#sn').oninput = e => { S.name = e.target.value; save(); };
+  K.$('#sa').onclick = () => qDlg(S); K.$('#sx').onclick = () => K.download(S.name.replace(/\W+/g, '_') + '.mquiz', JSON.stringify({ app: 'massai-quiz', set: S }));
+  K.$('#sd').onclick = () => { if (!confirm('Futa seti hii?')) return; D.sets = D.sets.filter(x => x !== S); if (D.cur === S.id) D.cur = null; ES = null; save(); vSt(); };
+  K.$$('[data-qe]').forEach(b => b.onclick = () => qDlg(S, +b.dataset.qe)); K.$$('[data-qd]').forEach(b => b.onclick = () => { S.qs.splice(+b.dataset.qd, 1); save(); vSt(); });
+}
+function qDlg(S, i) {
+  const q = i != null ? S.qs[i] : { q: '', opts: ['', '', '', ''], ans: 0 };
+  const m = K.modal(`<h3>${i != null ? '✎ Hariri swali' : '＋ Swali jipya'}</h3><label class="f">Swali<textarea class="i" rows="3" id="qq">${K.esc(q.q)}</textarea></label>${[0, 1, 2, 3].map(j => `<div class="tm"><label class="chip" style="background:${COLS[j]};color:#fff"><input type="radio" name="qa" value="${j}" ${q.ans === j ? 'checked' : ''}> ${LET[j]}</label><input class="i" data-o="${j}" value="${K.esc(q.opts[j] || '')}" style="margin:0" placeholder="${j < 2 ? 'Jibu ' + LET[j] : 'Jibu ' + LET[j] + ' (si lazima)'}"></div>`).join('')}<p class="nt">Chagua kitufe cha herufi ya jibu sahihi.</p><div class="rw"><button class="btn p" id="qs">✔ HIFADHI</button>${i == null ? '<button class="btn k" id="qs2">✔ HIFADHI + JINGINE</button>' : ''}<button class="btn o" data-close>FUNGA</button></div>`);
+  const sv = () => { const t = K.$('#qq', m).value.trim(), o = K.$$('[data-o]', m).map(x => x.value.trim()), a = +((K.$('[name=qa]:checked', m) || {}).value || 0); if (!t || !o[0] || !o[1]) { K.toast('Andika swali na angalau majibu mawili'); return false; } if (!o[a]) { K.toast('Jibu sahihi ni tupu'); return false; } const L = o.filter(Boolean), nq = { q: t, opts: L, ans: L.indexOf(o[a]) }; if (i != null) S.qs[i] = nq; else S.qs.push(nq); save(); return true; };
+  K.$('#qs', m).onclick = () => { if (sv()) { m.close(); vSt(); } }; if (K.$('#qs2', m)) K.$('#qs2', m).onclick = () => { if (sv()) { m.close(); vSt(); qDlg(S); } };
+}
+async function importSet() { const [f] = await K.pick('.txt,.csv,.mquiz,.json'); if (!f) return; const t = await K.readFile(f, 'text'); let S = null;
+  try { const o = JSON.parse(t); if (o.app === 'massai-quiz' && o.set) { S = o.set; S.id = K.uid('S'); } } catch (e) { }
+  if (!S && /\.csv$/i.test(f.name)) { const qs = t.replace(/\r/g, '').split('\n').map(l => l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x => x.replace(/^"|"$/g, '').trim())).filter(r => r.length >= 4 && r[0] && !/^swali$/i.test(r[0])).map(r => { const opts = r.slice(1, 5).filter(Boolean), a = r[5] ? (isNaN(r[5]) ? LET.indexOf(r[5].toUpperCase()) : +r[5] - 1) : 0; return { q: r[0], opts: opts.slice(0, Math.min(4, opts.length)), ans: Math.max(0, a) }; }); S = { id: K.uid('S'), name: f.name.replace(/\.\w+$/, ''), qs }; }
+  if (!S) { const qs = []; t.replace(/\r/g, '').split(/\n\s*\n/).forEach(bl => { const L = bl.split('\n').map(x => x.trim()).filter(Boolean); if (L.length < 3) return; const q = L[0].replace(/^\d+[.)]\s*/, ''); let ans = 0; const opts = L.slice(1, 5).map((o, j) => { if (/^\*/.test(o) || /\*$/.test(o)) ans = j; return o.replace(/^\*/, '').replace(/\*$/, '').replace(/^[A-Da-d][.)]\s*/, '').trim(); }); qs.push({ q, opts, ans }); }); S = { id: K.uid('S'), name: f.name.replace(/\.\w+$/, ''), qs }; }
+  if (!S.qs.length) return K.toast('⚠ Hakuna maswali yaliyosomeka'); S.at = Date.now(); D.sets.unshift(S); ES = S.id; save(); vSt(); K.toast('✔ Maswali ' + S.qs.length + ' yameingizwa'); }
+
+/* ================= MCHEZO ================= */
+let G = null, TMR = null;
+function startGame(S) {
+  if (!S || !S.qs.length) return K.toast('Seti haina maswali'); const c = D.cfg;
+  let qs = c.shuf ? shuffle(S.qs) : S.qs.slice(); if (c.n) qs = qs.slice(0, c.n);
+  qs = qs.map(q => { if (!c.shuf) return Object.assign({}, q); const idx = shuffle(q.opts.map((_, j) => j)); return { q: q.q, opts: idx.map(j => q.opts[j]), ans: idx.indexOf(q.ans) }; });
+  G = { set: S.name, mode: c.mode, qs, i: -1, teams: c.mode === 'solo' ? [{ n: c.player || 'MCHEZAJI', c: '#7c3aed', s: 0, ff: 1, ok: 0 }] : D.teams.map(t => ({ n: t[0], c: t[1], s: 0, ff: c.ff ? 1 : 0, ok: 0, streak: 0 })), log: [], t0: Date.now() };
+  const st = document.createElement('div'); st.id = 'stage'; document.body.appendChild(st); document.addEventListener('keydown', keys);
+  try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { }
+  intro();
+}
+function stage(html) { const st = K.$('#stage'); st.innerHTML = `<div class="sth"><span class="t">🏆 MASSAI QUIZ LIVE • ${K.esc(G.set)}</span><span class="sp"></span><button id="snd">${D.cfg.sound ? '🔊' : '🔇'}</button><button id="ext">✕ TOKA</button></div>${html}<canvas id="cf"></canvas>`; K.$('#ext').onclick = endStage; K.$('#snd').onclick = () => { D.cfg.sound = D.cfg.sound ? 0 : 1; save(); K.$('#snd').textContent = D.cfg.sound ? '🔊' : '🔇'; }; }
+function endStage() { if (G && G.i >= 0 && G.i < G.qs.length && !confirm('Maliza mchezo sasa?')) return; clearInterval(TMR); document.removeEventListener('keydown', keys); const s = K.$('#stage'); if (s) s.remove(); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) { } G = null; render(); }
+function intro() { stage(`<div class="stq" style="justify-content:center;align-items:center;text-align:center"><div style="font-size:80px">🏆</div><h1 style="font-size:clamp(28px,5vw,60px);margin:0">${K.esc(G.set)}</h1><p style="font-size:22px;color:#c7d2fe">Maswali ${G.qs.length} • sekunde ${D.cfg.secs} kila swali • ${MODES.find(m => m[0] === G.mode)[1]}</p>${G.mode !== 'solo' ? `<div class="trow" style="width:min(900px,100%)">${G.teams.map(t => `<div class="tc" style="background:${t.c}"><div class="nm">${K.esc(t.n)}</div></div>`).join('')}</div>` : `<p style="font-size:26px;font-weight:900">${K.esc(G.teams[0].n)}</p>`}<div class="ctr" style="margin-top:20px"><button class="big" id="st">▶ ANZA</button></div>${G.mode === 'buzzer' ? `<p class="kb">Buzzer: timu ${G.teams.map((t, i) => `<b>${i + 1}</b>=${K.esc(t.n)}`).join(' • ')} (vitufe vya kibodi) au bofya kadi ya timu</p>` : ''}</div>`); K.$('#st').onclick = () => { SND.go(); next(); }; }
+function ringSVG(p) { const r = 36, C = 2 * Math.PI * r; return `<svg width="84" height="84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${p > .5 ? '#22d36b' : p > .2 ? '#facc15' : '#ef4444'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}"/></svg>`; }
+function next() {
+  clearInterval(TMR); G.i++; if (G.i >= G.qs.length) return finish();
+  const q = G.qs[G.i]; G.st = { t0: Date.now(), left: D.cfg.secs, sel: {}, done: 0, buzz: null, out: {}, hidden: [] };
+  stage(`<div class="stq ${G.mode === 'solo' ? 'solo' : ''}"><div class="qmeta"><span>Swali ${G.i + 1} / ${G.qs.length}</span><div class="ring" id="rg">${ringSVG(1)}<b id="tl">${D.cfg.secs}</b></div><span>${G.mode === 'solo' ? '⭐ ' + G.teams[0].s : ''}</span></div>
+    <div class="qbox">${K.esc(q.q)}</div><div class="opts">${q.opts.map((o, j) => `<button class="op c${j}" data-op="${j}"><i>${SHP[j]}</i><span><small style="opacity:.8">${LET[j]}.</small> ${K.esc(o)}</span></button>`).join('')}</div>
+    <div id="tz"></div><div class="ctr" id="ctl"></div></div>`);
+  drawTeams(); drawCtl();
+  K.$$('[data-op]').forEach(b => b.onclick = () => { if (G.st.done) return; const j = +b.dataset.op; if (G.mode === 'solo') { G.st.sel[0] = j; reveal(); } else if (G.mode === 'buzzer' && G.st.buzz != null) judgeBuzz(j); });
+  TMR = setInterval(() => { const left = Math.max(0, D.cfg.secs - (Date.now() - G.st.t0) / 1000); if (G.st.paused) return; const L = Math.ceil(left); if (L !== G.st.left) { G.st.left = L; if (L <= 5 && L > 0) SND.tick(); } const tl = K.$('#tl'); if (tl) { tl.textContent = L; K.$('#rg').firstChild.outerHTML = ringSVG(left / D.cfg.secs); } if (left <= 0) { clearInterval(TMR); if (!G.st.done) reveal(); } }, 200);
+}
+function drawTeams() { if (G.mode === 'solo') return; const q = G.qs[G.i];
+  K.$('#tz').innerHTML = `<div class="trow">${G.teams.map((t, k) => `<div class="tc ${G.st.buzz === k ? 'buzz' : ''} ${G.st.okT && G.st.okT.includes(k) ? 'ok' : ''}" style="background:${t.c};${G.st.out[k] ? 'opacity:.35' : ''}" data-tk="${k}"><div class="nm"><span>${G.mode === 'buzzer' ? (k + 1) + '. ' : ''}${K.esc(t.n)}</span>${t.streak >= 3 ? '<span>🔥' + t.streak + '</span>' : ''}</div><div class="sc">${t.s}</div>${G.mode === 'wote' && !G.st.done ? `<div class="ab">${q.opts.map((_, j) => `<button data-ta="${k}:${j}" class="${G.st.sel[k] === j ? 'sel' : ''}">${LET[j]}</button>`).join('')}</div>` : ''}${G.st.done && G.mode === 'wote' ? `<div style="font-weight:800">${G.st.sel[k] == null ? '— hakujibu' : LET[G.st.sel[k]] + (G.st.sel[k] === q.ans ? ' ✔' : ' ✘')}</div>` : ''}${t.ff && !G.st.done && G.mode !== 'solo' ? `<span class="fx" data-ff="${k}" title="50:50" style="cursor:pointer">½</span>` : ''}</div>`).join('')}</div>`;
+  K.$$('[data-ta]').forEach(b => b.onclick = e => { e.stopPropagation(); const [k, j] = b.dataset.ta.split(':').map(Number); G.st.sel[k] = j; tone(500 + j * 80, .06, 'sine', .1); drawTeams(); if (Object.keys(G.st.sel).length === G.teams.length) reveal(); });
+  K.$$('[data-tk]').forEach(d => d.onclick = () => { if (G.mode === 'buzzer') buzz(+d.dataset.tk); });
+  K.$$('[data-ff]').forEach(x => x.onclick = e => { e.stopPropagation(); fifty(+x.dataset.ff); });
+}
+function drawCtl() { const el = K.$('#ctl'); if (!el) return; if (G.st.done) el.innerHTML = `<button class="big g" id="nx">${G.i + 1 >= G.qs.length ? '🏁 MATOKEO' : '➡ SWALI LIFUATALO'}</button>${G.mode !== 'solo' ? '<button class="big k" id="sb">📊 UBAO WA ALAMA</button>' : ''}`; else el.innerHTML = G.mode === 'solo' ? '' : `<button class="big k" id="ps">${G.st.paused ? '▶ ENDELEA' : '⏸ SIMAMISHA'}</button><button class="big" id="rv">👁 ONYESHA JIBU</button>`;
+  if (K.$('#nx')) K.$('#nx').onclick = next; if (K.$('#sb')) K.$('#sb').onclick = () => board(false); if (K.$('#rv')) K.$('#rv').onclick = reveal;
+  if (K.$('#ps')) K.$('#ps').onclick = () => { if (G.st.paused) { G.st.t0 += Date.now() - G.st.paused; G.st.paused = 0; } else G.st.paused = Date.now(); drawCtl(); }; }
+function fifty(k) { const t = G.teams[k], q = G.qs[G.i]; if (!t.ff || G.st.done || q.opts.length < 3) return; t.ff = 0; const wrong = shuffle(q.opts.map((_, j) => j).filter(j => j !== q.ans)).slice(0, q.opts.length - 2); wrong.forEach(j => K.$(`[data-op="${j}"]`).classList.add('gone')); G.st.hidden = wrong; K.toast(`½ ${t.n} wametumia 50:50`); tone(660, .2, 'triangle'); drawTeams(); }
+const ptsFor = el => D.cfg.pts === 'speed' ? Math.round(500 + 500 * Math.max(0, 1 - el / D.cfg.secs)) : +D.cfg.pts;
+function buzz(k) { if (G.st.done || G.st.buzz != null || G.st.out[k] || G.st.paused) return; G.st.buzz = k; G.st.bt = (Date.now() - G.st.t0) / 1000; G.st.paused = Date.now(); SND.buzz(); drawTeams();
+  K.$('#ctl').innerHTML = `<div style="font-size:24px;font-weight:900;width:100%;text-align:center">🔔 ${K.esc(G.teams[k].n)} — chagua jibu lao (bofya jibu) au:</div><button class="big g" id="bOk">✔ SAHIHI</button><button class="big" id="bNo" style="background:#dc2626">✘ SI SAHIHI</button>`; K.$('#bOk').onclick = () => judgeBuzz(G.qs[G.i].ans); K.$('#bNo').onclick = () => judgeBuzz(-1); }
+function judgeBuzz(j) { const k = G.st.buzz, q = G.qs[G.i]; if (k == null) return; if (j === q.ans) { G.st.sel[k] = j; reveal(); return; } SND.bad(); G.st.out[k] = 1; G.teams[k].streak = 0; if (j >= 0) K.$(`[data-op="${j}"]`).classList.add('dim'); G.st.buzz = null; G.st.t0 += Date.now() - G.st.paused; G.st.paused = 0; if (Object.keys(G.st.out).length >= G.teams.length) return reveal(); drawTeams(); drawCtl(); }
+function reveal() {
+  if (G.st.done) return; G.st.done = 1; clearInterval(TMR); const q = G.qs[G.i], el = (Date.now() - G.st.t0) / 1000, okT = [];
+  K.$$('[data-op]').forEach(b => { const j = +b.dataset.op; b.classList.remove('gone'); b.classList.add(j === q.ans ? 'win' : 'dim'); });
+  G.teams.forEach((t, k) => { const s = G.st.sel[k]; if (s === q.ans) { const p = ptsFor(G.mode === 'buzzer' ? G.st.bt || el : el); t.s += p + (t.streak >= 2 && D.cfg.pts === 'speed' ? 100 : 0); t.ok++; t.streak = (t.streak || 0) + 1; okT.push(k); } else t.streak = 0; });
+  G.st.okT = okT; G.log.push({ q: q.q, ans: q.opts[q.ans], sel: Object.assign({}, G.st.sel), ok: okT.slice() });
+  if (okT.length) SND.ok(); else SND.bad();
+  if (G.mode === 'solo') { const ok = okT.length > 0; K.$('#tz').innerHTML = `<div class="fb" style="color:${ok ? '#4ade80' : '#f87171'}">${ok ? '✔ SAHIHI! +' + ptsFor(el) : G.st.sel[0] == null ? '⏰ Muda umekwisha' : '✘ Si sahihi'}</div>${ok ? '' : `<div class="kb" style="font-size:16px">Jibu sahihi: <b>${LET[q.ans]}. ${K.esc(q.opts[q.ans])}</b></div>`}`; if (ok) confetti(40); }
+  else drawTeams(); drawCtl();
+}
+function board(final) { const L = G.teams.map((t, k) => Object.assign({ k }, t)).sort((a, b) => b.s - a.s), mx = Math.max(1, L[0].s);
+  stage(`<div class="stq"><h1 style="text-align:center;margin:6px 0 10px">📊 UBAO WA ALAMA ${final ? '' : '— baada ya swali ' + (G.i + 1)}</h1><div class="board">${L.map((t, r) => `<div class="brow" style="background:${t.c}"><span class="r">${['🥇', '🥈', '🥉'][r] || r + 1}</span><span class="n">${K.esc(t.n)}<div class="bar" style="width:${Math.max(4, 100 * t.s / mx)}%"></div></span><span>${t.s}</span></div>`).join('')}</div><div class="ctr" style="margin-top:16px">${final ? '<button class="big g" id="fn">🏁 MAONYESHO YA WASHINDI</button>' : `<button class="big g" id="nx">${G.i + 1 >= G.qs.length ? '🏁 MATOKEO' : '➡ SWALI LIFUATALO'}</button>`}</div></div>`);
+  if (K.$('#nx')) K.$('#nx').onclick = next; if (K.$('#fn')) K.$('#fn').onclick = finish; }
+function finish() {
+  clearInterval(TMR); const L = G.teams.map(t => Object.assign({}, t)).sort((a, b) => b.s - a.s);
+  if (!G.saved) { G.saved = 1; D.games.unshift({ at: Date.now(), set: G.set, mode: G.mode, n: G.qs.length, teams: L.map(t => ({ n: t.n, s: t.s, ok: t.ok, c: t.c })), log: G.log }); D.games = D.games.slice(0, 200); save(); }
+  SND.win(); setTimeout(() => confetti(220), 300);
+  if (G.mode === 'solo') { const t = L[0], pc = Math.round(100 * t.ok / G.qs.length); stage(`<div class="stq" style="align-items:center;text-align:center;justify-content:center"><div style="font-size:90px">${pc >= 80 ? '🏆' : pc >= 50 ? '🎉' : '💪'}</div><h1 style="font-size:44px;margin:0">${K.esc(t.n)}</h1><p style="font-size:30px;font-weight:900;margin:6px">${t.ok} / ${G.qs.length} sahihi (${pc}%)</p><p style="font-size:24px">⭐ Alama ${t.s}</p><p style="font-size:20px;color:#c7d2fe">${pc >= 80 ? 'Hongera sana! Umefanya vizuri mno.' : pc >= 50 ? 'Vizuri! Endelea kujifunza.' : 'Usikate tamaa — jaribu tena!'}</p><div class="ctr"><button class="big g" id="ag">🔁 CHEZA TENA</button><button class="big k" id="rvw">📋 MAREJEO YA MASWALI</button><button class="big k" id="ex2">✕ MWISHO</button></div></div>`); K.$('#ag').onclick = () => { const S = D.sets.find(s => s.name === G.set); endStage(); startGame(S); }; K.$('#rvw').onclick = review; K.$('#ex2').onclick = () => { G.i = G.qs.length; endStage(); }; return; }
+  const P = [L[1], L[0], L[2]];
+  stage(`<div class="stq" style="text-align:center"><h1 style="font-size:clamp(28px,4vw,50px);margin:6px 0">🏆 WASHINDI 🏆</h1><div class="pod">${P.map((t, i) => t ? `<div><div style="font-size:22px;margin-bottom:6px">${K.esc(t.n)}<br><span style="font-size:28px">${t.s}</span></div><div class="col" style="background:${t.c};height:${[170, 240, 120][i]}px">${['🥈', '🥇', '🥉'][i]}</div></div>` : '<div></div>').join('')}</div><div class="ctr" style="margin-top:22px"><button class="big k" id="bd2">📊 UBAO KAMILI</button><button class="big k" id="rvw">📋 MAREJEO YA MASWALI</button><button class="big g" id="ex2">✔ MALIZA</button></div></div>`);
+  K.$('#bd2').onclick = () => board(true); K.$('#rvw').onclick = review; K.$('#ex2').onclick = () => { G.i = G.qs.length; endStage(); TAB = 'hs'; render(); };
+}
+function review() { stage(`<div class="stq"><h1 style="text-align:center;margin:6px">📋 Marejeo ya maswali</h1><div style="background:#fff;color:#111;border-radius:18px;padding:16px;max-width:900px;margin:0 auto;width:100%">${G.log.map((l, i) => `<p style="margin:0 0 10px"><b>${i + 1}. ${K.esc(l.q)}</b><br>✔ <span style="color:#15803d;font-weight:700">${K.esc(l.ans)}</span>${G.mode !== 'solo' ? ` — <small>walipatia: ${l.ok.map(k => K.esc(G.teams[k].n)).join(', ') || 'hakuna'}</small>` : l.ok.length ? ' ✅' : ' ❌'}</p>`).join('')}</div><div class="ctr" style="margin:14px"><button class="big g" id="bk">⬅ RUDI</button></div></div>`); K.$('#bk').onclick = finish; }
+function keys(e) { if (!G || !K.$('#stage')) return; if (e.key === 'Escape') return; const n = +e.key; if (G.mode === 'buzzer' && n >= 1 && n <= G.teams.length && G.i >= 0 && G.st && !G.st.done) { buzz(n - 1); e.preventDefault(); }
+  if (G.mode === 'solo' && G.st && !G.st.done && /^[a-dA-D]$/.test(e.key)) { const j = 'abcd'.indexOf(e.key.toLowerCase()); if (j < G.qs[G.i].opts.length) { G.st.sel[0] = j; reveal(); } }
+  if ((e.key === 'Enter' || e.key === ' ') && G.st && G.st.done && K.$('#nx')) { e.preventDefault(); K.$('#nx').click(); } }
+function confetti(n) { const c = K.$('#cf'); if (!c) return; const x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight; const P = Array.from({ length: n }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, r: Math.random() * 6.3, s: 6 + Math.random() * 8, col: COLS[Math.floor(Math.random() * 8)] })); let f = 0; const step = () => { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.col; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++f < 240 && K.$('#cf') === c) requestAnimationFrame(step); else x.clearRect(0, 0, c.width, c.height); }; step(); }
+
+/* ================= HISTORIA ================= */
+function vHs() {
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw"><h2 style="margin:0;flex:1">🏆 Michezo iliyopita</h2>${D.games.length ? '<button class="btn k s" id="csv">⬇ CSV</button><button class="btn o s" id="clr">futa historia</button>' : ''}</div>${D.games.length ? `<div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Tarehe</th><th>Seti</th><th>Aina</th><th>Maswali</th><th>Mshindi</th><th>Matokeo yote</th></tr></thead><tbody>${D.games.map(g => `<tr><td>${new Date(g.at).toLocaleString('sw-TZ', { dateStyle: 'short', timeStyle: 'short' })}</td><td>${K.esc(g.set)}</td><td>${(MODES.find(m => m[0] === g.mode) || ['', g.mode])[1]}</td><td>${g.n}</td><td><b>🥇 ${K.esc(g.teams[0].n)}</b> (${g.teams[0].s})</td><td style="font-size:12px">${g.teams.map(t => `${K.esc(t.n)}: ${t.s} (${t.ok}/${g.n})`).join(' • ')}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Bado hakuna mchezo uliochezwa.</div>'}</div>`;
+  if (K.$('#csv')) K.$('#csv').onclick = () => { const R = [['Tarehe', 'Seti', 'Aina', 'Maswali', 'Timu/Mchezaji', 'Alama', 'Sahihi']]; D.games.forEach(g => g.teams.forEach(t => R.push([new Date(g.at).toISOString().slice(0, 16).replace('T', ' '), g.set, g.mode, g.n, t.n, t.s, t.ok]))); K.download('quiz_historia.csv', '\ufeff' + R.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv'); };
+  if (K.$('#clr')) K.$('#clr').onclick = () => { if (confirm('Futa historia yote?')) { D.games = []; save(); vHs(); } };
+}
+(async () => { const s = await K.db.get('quiz').catch(() => null); if (s) D = Object.assign(D, s); D.cfg = Object.assign({ secs: 30, pts: 'speed', shuf: 1, ff: 1, sound: 1, mode: 'wote', n: 0 }, D.cfg);
+  if (!D.sets.length) D.sets.push({ id: 'demo', name: 'Mfano: Maswali ya jumla', at: Date.now(), qs: [{ q: 'Mji mkuu wa Tanzania ni upi?', opts: ['Dar es Salaam', 'Dodoma', 'Arusha', 'Mwanza'], ans: 1 }, { q: 'Mlima mrefu kuliko yote Afrika ni upi?', opts: ['Mlima Meru', 'Mlima Kenya', 'Mlima Kilimanjaro', 'Mlima Elgon'], ans: 2 }, { q: 'Tanganyika ilipata uhuru mwaka gani?', opts: ['1961', '1964', '1957', '1977'], ans: 0 }, { q: 'Ziwa kubwa kuliko yote Afrika ni lipi?', opts: ['Tanganyika', 'Nyasa', 'Victoria', 'Rukwa'], ans: 2 }, { q: 'Chombo kinachopima joto huitwa?', opts: ['Barometa', 'Thermometa', 'Hygrometa', 'Anemometa'], ans: 1 }] });
+  if (!D.cur) D.cur = D.sets[0].id; K.start(() => render()); })();
+</script>
+
+</body></html>
