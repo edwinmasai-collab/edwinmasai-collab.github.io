@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIKETI ZA MATUKIO</title><meta name="theme-color" content="#0b1230"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#070b1f;--bg2:#0d1433;--card:rgba(16,24,58,.82);--ln:rgba(255,255,255,.12);--tx:#e9f0ff;--mu:#9fb0d6;--pk:#ff4fa3;--bl:#1e90ff;--gr:#22d36b;--ye:#ffd400;--rd:#ff3b5c;--in:rgba(255,255,255,.06);--sh:0 18px 50px rgba(0,0,0,.35)}
+html.light{--bg:#eef2fb;--bg2:#ffffff;--card:rgba(255,255,255,.92);--ln:rgba(10,20,60,.12);--tx:#0d1530;--mu:#56618a;--in:#f4f6fc;--sh:0 10px 30px rgba(20,30,80,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.18),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(34,211,107,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html.light body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.10),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.10),transparent 60%),var(--bg)}
+a{color:var(--bl)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--pk),var(--bl));box-shadow:0 0 26px rgba(255,79,163,.4);flex:none}
+.top h1{margin:0;font-size:19px;letter-spacing:.04em;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .top h1{background:linear-gradient(90deg,#c2185b,#1e40af);-webkit-background-clip:text;background-clip:text}
+.top small{display:block;color:var(--mu);font-size:12px}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(90deg,#ff3b8d,#1e90ff);border-color:transparent;color:#fff}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:var(--sh);position:relative;margin-bottom:14px}
+.card.ac:before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--ye),var(--rd),var(--pk),var(--gr),var(--bl))}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:#2a3a78;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:inherit;line-height:1.2}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.p{background:linear-gradient(90deg,#ff3b8d,#1e90ff)}.btn.g{background:#16a34a}.btn.y{background:#c78a00}.btn.r{background:#d92643}.btn.k{background:#3a4566}.btn.t{background:#0d9488}.btn.o{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.s{padding:7px 10px;font-size:12px;border-radius:10px}.btn.b{width:100%;justify-content:center;padding:13px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:9px;letter-spacing:.02em}
+label.f input,label.f select,label.f textarea,input.i,select.i,textarea.i{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font-size:14.5px;font-family:inherit;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--pk)!important;box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+.nt{color:var(--mu);font-size:13px;line-height:1.55}.er{color:#ff8a9c;font-weight:800;font-size:13px;min-height:16px}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--ln)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background:rgba(30,144,255,.14);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}table.t td{padding:7px 8px;border-top:1px solid var(--ln);vertical-align:middle}
+.bg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(127,127,127,.18)}
+.bg.g{background:rgba(34,211,107,.2);color:#22c55e}.bg.r{background:rgba(255,59,92,.2);color:#ff6b84}.bg.y{background:rgba(255,212,0,.18);color:#d4a900}.bg.b{background:rgba(30,144,255,.2);color:#4ea8ff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kp>div{padding:12px;border-radius:16px;background:var(--in);border:1px solid var(--ln)}.kp b{display:block;font-size:24px}.kp span{font-size:12px;color:var(--mu)}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}
+#kToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#0b1530;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:9999;transition:.3s;border:1px solid var(--pk);max-width:92vw;pointer-events:none}#kToast.on{opacity:1;transform:translate(-50%,0)}
+.kM{position:fixed;inset:0;z-index:9000;background:rgba(3,6,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.kM>.bx{width:min(640px,100%);background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+.kM>.bx.w{width:min(1000px,100%)}
+.kM h3{margin:0 0 12px}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{width:min(420px,100%);text-align:center;padding:26px 22px}
+.lock .lg{width:70px;height:70px;font-size:36px;margin:0 auto 10px;border-radius:22px}
+.lock h1{margin:4px 0;font-size:22px;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:18px;line-height:1.7}
+.foot b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--in);border:1px solid var(--ln);font-size:12.5px;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important;color:#000}.noprint,.top,.tabs,#kToast{display:none!important}.card{box-shadow:none;border:0;background:#fff;padding:0}}
+
+.card h2{font-size:16px;margin:0 0 10px}.card h3{font-size:14px;margin:12px 0 6px}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.ev{background:var(--in);border:2px solid var(--ln);border-radius:16px;padding:12px;cursor:pointer}.ev.on{border-color:var(--pk)}.ev b{display:block;font-size:15px}.ev small{color:var(--mu)}
+.tt{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tt input{margin:0}.tt input[type=color]{width:44px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--ln);background:none}
+.tk{width:180mm;height:62mm;display:flex;border:1.5px solid #222;border-radius:4mm;overflow:hidden;background:#fff;color:#111;font-family:Arial,sans-serif;box-sizing:border-box;page-break-inside:avoid}
+.tk .mn{flex:1;position:relative;padding:4mm 5mm;display:flex;flex-direction:column;background-size:cover;background-position:center}.tk .mn:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96) 55%,rgba(255,255,255,.75))}.tk .mn>*{position:relative}
+.tk .ty{display:inline-block;color:#fff;font-weight:900;padding:1mm 3mm;border-radius:2mm;font-size:10pt;letter-spacing:.06em}.tk .ti{font-size:17pt;font-weight:900;line-height:1.05;margin:2mm 0 1mm}.tk .or{font-size:8.5pt;font-weight:700;color:#555;letter-spacing:.05em}.tk .if{font-size:9.5pt;line-height:1.45;margin-top:auto}.tk .pr{position:absolute;right:5mm;top:4mm;font-size:15pt;font-weight:900}
+.tk .st{width:46mm;border-left:2px dashed #888;padding:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:8pt}.tk .st svg{width:34mm;height:34mm}.tk .st b{font-size:10pt;letter-spacing:.06em;margin-top:1mm}
+.tkp{transform-origin:0 0}.prevw{overflow:hidden;background:#64748b;border-radius:12px;padding:8px}
+.vr{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;font-family:system-ui;padding:20px}.vr h1{font-size:46px;margin:0}.vr p{font-size:22px;margin:8px 0}
+.ok{color:#4ade80;font-weight:800}.no{color:#f87171;font-weight:800}
+
+</style></head><body>
+<script src="school.js"></script><script src="qrcode.js"></script><script src="qrscan.js"></script><script>window.APPCFG={"id": "tiketi", "name": "TIKETI ZA MATUKIO", "icon": "🎟️", "tagline": "Tiketi zenye QR code salama kwa matamasha, mahafali na sherehe: aina na bei, kuchapa kwa wingi, mauzo na mapato, na kuhakiki mlangoni kwa kamera hata bila mtandao"};</script>
+<script>
+/* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
+const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
+const K = (() => {
+  const C = window.APPCFG, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = { get(k, d) { try { const v = localStorage.getItem(C.id + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(C.id + '_' + k, JSON.stringify(v)); } catch (e) { } } };
+  /* IndexedDB: hifadhi kubwa (picha, video, miradi) */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('massai-' + C.id, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('kv', m), s = t.objectStore('kv'), q = f(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const db = { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  const toast = t => { let el = $('#kToast'); if (!el) { el = document.createElement('div'); el.id = 'kToast'; document.body.appendChild(el); } el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 3800); };
+  function modal(html, wide) { const m = document.createElement('div'); m.className = 'kM'; m.innerHTML = `<div class="bx ${wide ? 'w' : ''}">${html}</div>`; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) m.remove(); }); m.close = () => m.remove(); $$('[data-close]', m).forEach(b => b.onclick = () => m.remove()); return m; }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'h' + h; } }
+  const pwKey = () => C.id + '_pwh', DEF = 'Denisia';
+  async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
+  const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
+  function lockScreen(go) {
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+      <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
+      <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
+      ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
+      <p class="nt" style="font-size:12px;margin-top:12px">Nenosiri la mwanzo: <b>Denisia</b> — utaweza kulibadilisha ndani ya mfumo.</p></div>${footer()}</div>`;
+    const go2 = async () => { if (await pwOk($('#kPw').value)) { sessionStorage.setItem(C.id + '_in', '1'); go('admin'); } else $('#kEr').textContent = 'Nenosiri si sahihi. / Wrong password.'; };
+    $('#kGo').onclick = go2; $('#kPw').onkeydown = e => { if (e.key === 'Enter') go2(); }; $('#kPw').focus();
+    if (C.guest) $('#kGuest').onclick = () => go('guest');
+  }
+  function changePw() {
+    const m = modal(`<h3>🔑 Badili nenosiri / Change password</h3><label class="f">Nenosiri la sasa<input id="cp0" type="password"></label><label class="f">Nenosiri jipya (alama 1 au zaidi)<input id="cp1" type="password"></label><label class="f">Rudia nenosiri jipya<input id="cp2" type="password"></label><p class="er" id="cpE"></p><div class="rw"><button class="btn p" id="cpG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+    $('#cpG', m).onclick = async () => { const e = t => $('#cpE', m).textContent = t; if (!(await pwOk($('#cp0', m).value))) return e('Nenosiri la sasa si sahihi.'); const n = $('#cp1', m).value; if (n.length < 1) return e('Andika nenosiri jipya.'); if (n !== $('#cp2', m).value) return e('Manenosiri hayalingani.'); localStorage.setItem(pwKey(), await sha('MASSAI|' + n)); m.close(); toast('Nenosiri limebadilishwa ✔'); };
+  }
+  function theme(t) { if (t) LS.set('theme', t); document.documentElement.classList.toggle('light', LS.get('theme', 'dark') === 'light'); }
+  const lockNow = () => { sessionStorage.removeItem(C.id + '_in'); location.reload(); };
+  function download(name, data, type) { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const readFile = (f, as) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; as === 'text' ? r.readAsText(f) : as === 'buf' ? r.readAsArrayBuffer(f) : r.readAsDataURL(f); });
+  const pick = (accept, multi) => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  async function backup() { const ks = await db.keys(), o = { app: C.id, at: new Date().toISOString(), kv: {} }; for (const k of ks) o.kv[k] = await db.get(k); download(C.id + '-hifadhi-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o)); }
+  async function restore() { const [f] = await pick('.json'); if (!f) return; try { const o = JSON.parse(await readFile(f, 'text')); if (o.app !== C.id) throw new Error('Faili hili si la ' + C.name); if (!confirm('Rudisha data kutoka kwenye faili hili? Data za sasa zitaandikwa juu.')) return; for (const [k, v] of Object.entries(o.kv || {})) await db.set(k, v); toast('Data zimerudishwa ✔'); setTimeout(() => location.reload(), 700); } catch (e) { alert('⚠ ' + e.message); } }
+  const phone = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
+  const fd = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+  const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function start(main) {
+    theme();
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    const go = mode => { document.body.innerHTML = ''; main(mode || 'admin'); };
+    if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
+  }
+  function header(tabs, cur, onTab, extra) {
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+      <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
+      <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
+      ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  function menu() { const m = modal(`<h3>☰ ${esc(C.name)}</h3><div style="display:grid;gap:8px"><button class="btn k b" id="mPw">🔑 Badili nenosiri</button><button class="btn k b" id="mBk">💾 Hifadhi nakala (backup)</button><button class="btn k b" id="mRs">📂 Rudisha nakala (restore)</button><a class="btn k b" href="../">⌂ MASSAI HUB</a><button class="btn r b" id="mLk">🔒 Funga / Toka</button></div>${footer()}`); $('#mPw', m).onclick = () => { m.close(); changePw(); }; $('#mBk', m).onclick = backup; $('#mRs', m).onclick = restore; $('#mLk', m).onclick = lockNow; }
+  /* kusoma data ya programu nyingine ya MASSAI kwenye kifaa hiki (mf. MAHUDHURIO) */
+  async function peer(app, key) { try { const d = await new Promise((res, rej) => { const r = indexedDB.open('massai-' + app, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); return await new Promise((res, rej) => { const t = d.transaction('kv', 'readonly').objectStore('kv').get(key); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch (e) { return null; } }
+  async function students() { const d = await peer('mahud', 'mahud'); if (!d) return null; const out = { s: [], u: [] }; Object.keys(d).forEach(k => { const r = d[k]; if (!r || !r.name || r.del) return; if (k.startsWith('s:')) out.s.push(Object.assign({ id: k.slice(2) }, r)); else if (k.startsWith('u:')) out.u.push(Object.assign({ id: k.slice(2) }, r)); }); return out; }
+  return { peer, students, C, $, $$, esc, LS, db, toast, modal, sha, footer, changePw, theme, lockNow, download, readFile, pick, backup, restore, phone, today, fd, uid, start, header, menu, wa: (p, t) => 'https://wa.me/' + phone(p) + '?text=' + encodeURIComponent(t), sms: (p, t) => 'sms:+' + phone(p) + '?body=' + encodeURIComponent(t) };
+})();
+
+</script>
+<script>
+/* ===== TIKETI ZA MATUKIO (c) Edwin Brown Massai 2027 ===== */
+let D = { ev: [], cur: null, sch: null }, TAB = 'mt', F = { q: '', t: '', s: '' };
+const save = () => K.db.set('tiketi', D);
+const EV = () => D.ev.find(e => e.id === D.cur);
+const money = n => (+n || 0).toLocaleString('en-US');
+const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rcode = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => AL[b % AL.length]).join('');
+const sig = async (e, code) => (await K.sha(e.secret + '|' + code)).slice(0, 8).toUpperCase();
+const qrData = async (e, t) => `MTK|${e.id}|${t.code}|${await sig(e, t.code)}`;
+function newEvent() { return { id: K.uid('V'), secret: rcode(24), name: 'MAHAFALI YA KIDATO CHA NNE ' + new Date().getFullYear(), org: SCH().name, date: todayISO(), time: '09:00', venue: 'Uwanja wa shule', note: 'Tiketi moja inaruhusu mtu mmoja. Haibadilishwi wala kurudishiwa fedha.', img: '', types: [{ n: 'KAWAIDA', price: 2000, color: '#2563eb' }, { n: 'VIP', price: 10000, color: '#b45309' }], tk: [], pref: 'MWS' }; }
+const T = (e, n) => e.types.find(t => t.n === n) || { n, price: 0, color: '#334155' };
+function render() {
+  const e = EV();
+  document.body.innerHTML = `<div class="wrap">${K.header([['mt', '🎪 MATUKIO'], ['tk', '🎟 TIKETI' + (e ? ' (' + e.tk.length + ')' : '')], ['mz', '💰 MAUZO'], ['ml', '🚪 MLANGONI (HAKIKI)']], TAB, null, e ? `<span class="chip noprint" style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🎪 ${K.esc(e.name)}</span>` : '')}<div id="bd"></div>${K.footer()}</div>`;
+  K.$$('[data-tab]').forEach(b => b.onclick = () => { if (b.dataset.tab !== 'mt' && !EV()) return K.toast('Unda au chagua tukio kwanza'); TAB = b.dataset.tab; render(); });
+  ({ mt: vMt, tk: vTk, mz: vMz, ml: vMl })[TAB]();
+}
+/* ================= MATUKIO ================= */
+function vMt() {
+  const e = EV();
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">🎪 Matukio yako</h2><button class="btn g" id="ne">＋ TUKIO JIPYA</button><button class="btn k s" id="im">📂 FUNGUA KIFURUSHI (.mtiketi)</button></div><div class="evs">${D.ev.map(x => `<div class="ev ${x.id === D.cur ? 'on' : ''}" data-e="${x.id}"><b>${HE(x.name)}</b><small>${fdt(x.date)} • ${HE(x.venue)}<br>tiketi ${x.tk.length} • zimeuzwa ${x.tk.filter(t => t.sold).length} • zimetumika ${x.tk.filter(t => t.used).length}${x.door ? ' • 📱 kifaa cha mlango' : ''}</small></div>`).join('') || '<div class="empty">Hakuna tukio bado.</div>'}</div></div>
+  ${e ? `<div class="card ac"><h2>✎ ${HE(e.name)}</h2>${e.door ? '<p class="er">Hiki ni kifurushi cha mlango (kuhakiki tu). Mabadiliko yafanywe kwenye kifaa kikuu.</p>' : ''}<div class="g2"><label class="f">Jina la tukio<input data-k="name" value="${HE(e.name)}"></label><label class="f">Mwandaaji<input data-k="org" value="${HE(e.org)}"></label></div><div class="g4"><label class="f">Tarehe<input type="date" data-k="date" value="${e.date}"></label><label class="f">Saa<input type="time" data-k="time" value="${e.time}"></label><label class="f" style="grid-column:span 2">Mahali<input data-k="venue" value="${HE(e.venue)}"></label></div><label class="f">Masharti / maelezo kwenye tiketi<input data-k="note" value="${HE(e.note)}"></label>
+    <h3>🏷 Aina za tiketi na bei</h3>${e.types.map((t, i) => `<div class="tt"><input type="color" data-tc="${i}" value="${t.color}"><input class="i" data-tn="${i}" value="${HE(t.n)}" style="max-width:200px"><span class="nt">TSh</span><input class="i" type="number" data-tp="${i}" value="${t.price}" style="max-width:140px"><span class="nt">tiketi ${e.tk.filter(x => x.type === t.n).length}</span><button class="btn o s" data-tx="${i}">✕</button></div>`).join('')}<button class="btn k s" id="ta">＋ aina</button>
+    <div class="rw" style="margin-top:10px"><button class="btn k s" id="bi">🖼 PICHA YA NYUMA YA TIKETI</button>${e.img ? '<button class="btn o s" id="bx">ondoa picha</button>' : ''}<button class="btn y s" id="dr">📱 KIFURUSHI CHA SIMU ZA MLANGONI</button><button class="btn r s" id="de">✕ futa tukio</button></div></div>` : ''}`;
+  K.$$('[data-e]').forEach(x => x.onclick = () => { D.cur = x.dataset.e; save(); render(); });
+  K.$('#ne').onclick = () => { const n = newEvent(); D.ev.unshift(n); D.cur = n.id; save(); render(); };
+  K.$('#im').onclick = async () => { const [f] = await K.pick('.mtiketi,.json'); if (!f) return; try { const o = JSON.parse(await K.readFile(f, 'text')); if (o.app !== 'massai-tiketi' || !o.ev) throw 0; const ex = D.ev.find(x => x.id === o.ev.id); if (ex) { if (!confirm('Tukio hili lipo tayari. Sasisha orodha ya tiketi (hali ya "imetumika" itabaki)?')) return; const used = new Map(ex.tk.filter(t => t.used).map(t => [t.code, t.used])); o.ev.tk.forEach(t => { if (used.has(t.code)) t.used = used.get(t.code); }); Object.assign(ex, o.ev); } else { o.ev.door = 1; D.ev.unshift(o.ev); } D.cur = o.ev.id; save(); render(); K.toast('✔ Kifurushi kimefunguliwa — tiketi ' + o.ev.tk.length); } catch (x) { K.toast('⚠ Faili si sahihi'); } };
+  if (!e) return;
+  K.$$('[data-k]').forEach(i => i.onchange = () => { e[i.dataset.k] = i.dataset.k === 'name' ? i.value.toUpperCase() : i.value; save(); });
+  K.$$('[data-tn]').forEach(i => i.onchange = () => { const old = e.types[+i.dataset.tn].n, nw = i.value.trim().toUpperCase(); e.types[+i.dataset.tn].n = nw; e.tk.forEach(t => { if (t.type === old) t.type = nw; }); save(); });
+  K.$$('[data-tp]').forEach(i => i.onchange = () => { e.types[+i.dataset.tp].price = +i.value || 0; save(); }); K.$$('[data-tc]').forEach(i => i.oninput = () => { e.types[+i.dataset.tc].color = i.value; save(); });
+  K.$$('[data-tx]').forEach(b => b.onclick = () => { const t = e.types[+b.dataset.tx]; if (e.tk.some(x => x.type === t.n) && !confirm('Kuna tiketi za aina hii. Ondoa aina hii hata hivyo?')) return; e.types.splice(+b.dataset.tx, 1); save(); vMt(); });
+  K.$('#ta').onclick = () => { e.types.push({ n: 'MPYA', price: 5000, color: '#16a34a' }); save(); vMt(); };
+  K.$('#bi').onclick = async () => { const [f] = await K.pick('image/*'); if (!f) return; e.img = await imgSmall(f, 900); save(); vMt(); }; if (K.$('#bx')) K.$('#bx').onclick = () => { e.img = ''; save(); vMt(); };
+  K.$('#dr').onclick = () => { const o = JSON.parse(JSON.stringify(e)); delete o.door; o.tk.forEach(t => { delete t.used; }); K.download(e.name.replace(/\W+/g, '_') + '.mtiketi', JSON.stringify({ app: 'massai-tiketi', ev: o })); alert('Tuma faili hili (WhatsApp/Bluetooth) kwa kila simu itakayotumika mlangoni. Kwenye simu hiyo: fungua TIKETI → MATUKIO → FUNGUA KIFURUSHI. Kisha tumia 🚪 MLANGONI.\n\nTahadhari: kila simu inakumbuka tiketi ilizohakiki yenyewe. Kama mnatumia milango mingi, kila mlango uwe na aina yake ya tiketi au mtumie simu moja kwa kila mlango.'); };
+  K.$('#de').onclick = () => { if (!confirm('Futa tukio hili na tiketi zake zote?')) return; D.ev = D.ev.filter(x => x !== e); D.cur = D.ev[0] ? D.ev[0].id : null; save(); render(); };
+}
+/* ================= TIKETI ================= */
+async function ticketHTML(e, t) { const ty = T(e, t.type), q = qrSVG(await qrData(e, t));
+  return `<div class="tk"><div class="mn" style="${e.img ? `background-image:url(${e.img})` : ''}"><div><span class="ty" style="background:${ty.color}">${HE(ty.n)}</span></div><span class="pr" style="color:${ty.color}">${ty.price ? 'TSh ' + money(ty.price) : 'BURE'}</span><div class="ti">${HE(e.name)}</div><div class="or">${HE(e.org)}</div><div class="if">📅 <b>${fdt(e.date)}</b> &nbsp; ⏰ <b>${HE(e.time)}</b><br>📍 ${HE(e.venue)}<br><small style="color:#555">${HE(e.note)}</small></div></div><div class="st">${q}<b>${HE(t.code)}</b><span>Na. ${t.no}</span></div></div>`; }
+async function genDlg() { const e = EV();
+  const m = K.modal(`<h3>🎟 Tengeneza tiketi</h3><div class="g2"><label class="f">Aina<select id="g1">${e.types.map(t => `<option>${HE(t.n)}</option>`).join('')}</select></label><label class="f">Idadi<input type="number" id="g2" value="50" min="1" max="2000"></label></div><p class="nt">Kila tiketi inapata namba ya kipekee isiyoweza kughushiwa (QR yenye saini ya siri ya tukio hili).</p><div class="rw"><button class="btn p" id="gg">✔ TENGENEZA</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#gg', m).onclick = () => { const ty = K.$('#g1', m).value, n = Math.min(2000, +K.$('#g2', m).value || 0); let no = e.tk.reduce((a, t) => Math.max(a, t.no), 0); const have = new Set(e.tk.map(t => t.code)); for (let i = 0; i < n; i++) { let c; do c = (e.pref || 'MWS') + '-' + rcode(6); while (have.has(c)); have.add(c); e.tk.push({ code: c, no: ++no, type: ty, sold: 0 }); } save(); m.close(); vTk(); K.toast(`✔ Tiketi ${n} za ${ty} zimetengenezwa`); }; }
+function list() { const e = EV(); return e.tk.filter(t => (!F.t || t.type === F.t) && (!F.s || (F.s === 'sold' ? t.sold : F.s === 'unsold' ? !t.sold : F.s === 'used' ? t.used : !t.used)) && (!F.q || (t.code + ' ' + (t.buyer || '') + ' ' + (t.phone || '') + ' ' + t.no).toUpperCase().includes(F.q.toUpperCase()))); }
+function vTk() {
+  const e = EV(), L = list();
+  K.$('#bd').innerHTML = `<div class="kp">${e.types.map(t => { const A = e.tk.filter(x => x.type === t.n); return `<div><b>${A.length}</b><span style="color:${t.color}">${HE(t.n)} • zimeuzwa ${A.filter(x => x.sold).length}</span></div>`; }).join('')}<div><b>${e.tk.filter(t => t.used).length}</b><span>zimetumika mlangoni</span></div></div>
+  <div class="card ac"><div class="rw" style="margin-bottom:10px">${e.door ? '' : '<button class="btn g" id="gn">＋ TENGENEZA TIKETI</button>'}<button class="btn p" id="pr">🖨 CHAPA (${L.length})</button><input class="i" id="q" placeholder="🔍 namba, mnunuzi" value="${HE(F.q)}" style="width:200px;margin:0"><select class="i" id="ft" style="width:auto;margin:0"><option value="">Aina zote</option>${e.types.map(t => `<option ${F.t === t.n ? 'selected' : ''}>${HE(t.n)}</option>`).join('')}</select><select class="i" id="fs" style="width:auto;margin:0">${[['', 'Zote'], ['unsold', 'Hazijauzwa'], ['sold', 'Zimeuzwa'], ['used', 'Zimetumika'], ['unused', 'Hazijatumika']].map(([k, l]) => `<option value="${k}" ${F.s === k ? 'selected' : ''}>${l}</option>`).join('')}</select><span style="flex:1"></span><button class="btn k s" id="xc">⬇ CSV</button></div>
+  <div class="prevw" id="pv"></div>
+  ${L.length ? `<div class="tw" style="margin-top:10px;max-height:50vh;overflow:auto"><table class="t"><thead><tr><th>Na.</th><th>Namba ya tiketi</th><th>Aina</th><th>Hali</th><th>Mnunuzi</th><th>Simu</th><th>Imetumika</th><th></th></tr></thead><tbody>${L.slice(0, 500).map(t => `<tr><td>${t.no}</td><td><b>${HE(t.code)}</b></td><td style="color:${T(e, t.type).color};font-weight:800">${HE(t.type)}</td><td>${t.sold ? '<span class="ok">imeuzwa</span>' : '—'}</td><td>${HE(t.buyer || '')}</td><td>${HE(t.phone || '')}</td><td>${t.used ? '<span class="no">' + new Date(t.used).toLocaleString('sw-TZ', { dateStyle: 'short', timeStyle: 'short' }) + '</span>' : ''}</td><td style="white-space:nowrap">${e.door ? '' : `<button class="btn ${t.sold ? 'o' : 'g'} s" data-sell="${t.code}">${t.sold ? '✎' : '💰 UZA'}</button>`}<button class="btn k s" data-png="${t.code}" title="Picha ya tiketi kwa WhatsApp">🖼</button></td></tr>`).join('')}</tbody></table>${L.length > 500 ? `<p class="nt">Zinaonyeshwa 500 za kwanza kati ya ${L.length}</p>` : ''}</div>` : '<div class="empty">Hakuna tiketi. Bonyeza ＋ TENGENEZA TIKETI.</div>'}</div>`;
+  if (K.$('#gn')) K.$('#gn').onclick = genDlg;
+  K.$('#q').oninput = ev => { F.q = ev.target.value; clearTimeout(vTk.t); vTk.t = setTimeout(() => { vTk(); const q = K.$('#q'); q.focus(); q.setSelectionRange(99, 99); }, 300); };
+  K.$('#ft').onchange = ev => { F.t = ev.target.value; vTk(); }; K.$('#fs').onchange = ev => { F.s = ev.target.value; vTk(); };
+  K.$('#xc').onclick = () => csvDl('tiketi.csv', [['Na', 'Namba', 'Aina', 'Bei', 'Imeuzwa', 'Mnunuzi', 'Simu', 'Malipo', 'Imetumika']].concat(L.map(t => [t.no, t.code, t.type, T(e, t.type).price, t.sold ? 'NDIYO' : 'HAPANA', t.buyer, t.phone, t.pay, t.used ? new Date(t.used).toISOString() : ''])));
+  K.$('#pr').onclick = async () => { if (!L.length) return; if (L.length > 300 && !confirm(`Chapa tiketi ${L.length}? Inaweza kuchukua muda kidogo.`)) return; K.toast('⏳ Inaandaa tiketi…'); const H = []; for (const t of L) H.push(await ticketHTML(e, t)); printDoc(`<style>@media print{.tkw{display:flex;flex-direction:column;gap:4mm;align-items:center}}</style><div class="tkw" style="display:flex;flex-direction:column;gap:4mm;align-items:center">${H.join('')}</div>`, 'A4'); };
+  K.$$('[data-sell]').forEach(b => b.onclick = () => sellDlg(e.tk.find(t => t.code === b.dataset.sell)));
+  K.$$('[data-png]').forEach(b => b.onclick = async () => { const t = e.tk.find(x => x.code === b.dataset.png); await ticketPNG(e, t); });
+  if (L[0]) ticketHTML(e, L[0]).then(h => { const pv = K.$('#pv'); if (!pv) return; pv.innerHTML = `<div class="tkp">${h}</div>`; const w = pv.clientWidth - 16, k = Math.min(1, w / (180 * 3.78)); pv.firstChild.style.transform = `scale(${k})`; pv.style.height = (62 * 3.78 * k + 16) + 'px'; }); else K.$('#pv').style.display = 'none';
+}
+async function ticketPNG(e, t) { const ty = T(e, t.type), q = qrSVG(await qrData(e, t)).replace('<svg ', '<svg x="1240" y="150" width="380" height="380" ');
+  const W = 1700, H = 600, wrapT = (s, n) => { const w = String(s).split(' '), L = ['']; w.forEach(x => { if ((L[L.length - 1] + ' ' + x).length > n) L.push(x); else L[L.length - 1] = (L[L.length - 1] + ' ' + x).trim(); }); return L; };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="40" fill="#fff" stroke="#222" stroke-width="6"/>${e.img ? `<image href="${e.img}" x="0" y="0" width="1180" height="${H}" preserveAspectRatio="xMidYMid slice" opacity=".25"/>` : ''}<rect x="50" y="50" width="${30 + ty.n.length * 30}" height="64" rx="14" fill="${ty.color}"/><text x="${65}" y="96" font-family="Arial" font-weight="900" font-size="40" fill="#fff">${HE(ty.n)}</text><text x="1140" y="96" text-anchor="end" font-family="Arial" font-weight="900" font-size="54" fill="${ty.color}">${ty.price ? 'TSh ' + money(ty.price) : 'BURE'}</text>${wrapT(e.name, 28).slice(0, 2).map((l, i) => `<text x="50" y="${200 + i * 78}" font-family="Arial" font-weight="900" font-size="72" fill="#111">${HE(l)}</text>`).join('')}<text x="50" y="${e.name.length > 28 ? 360 : 290}" font-family="Arial" font-weight="700" font-size="34" fill="#555">${HE(e.org)}</text><text x="50" y="470" font-family="Arial" font-size="40" fill="#111">📅 ${fdt(e.date)}   ⏰ ${HE(e.time)}</text><text x="50" y="530" font-family="Arial" font-size="38" fill="#111">📍 ${HE(e.venue)}</text><line x1="1190" y1="30" x2="1190" y2="${H - 30}" stroke="#888" stroke-width="5" stroke-dasharray="20 14"/>${q}<text x="1430" y="580" text-anchor="middle" font-family="Arial" font-weight="900" font-size="40">${HE(t.code)}</text><text x="1430" y="110" text-anchor="middle" font-family="Arial" font-size="32" fill="#555">Na. ${t.no}</text></svg>`;
+  const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(b => K.download(`tiketi_${t.code}.png`, b), 'image/png'); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+function sellDlg(t) { const e = EV();
+  const m = K.modal(`<h3>💰 Uza tiketi ${HE(t.code)} (${HE(t.type)} — TSh ${money(T(e, t.type).price)})</h3><div class="g2"><label class="f">Jina la mnunuzi<input id="s1" value="${HE(t.buyer || '')}"></label><label class="f">Simu<input id="s2" value="${HE(t.phone || '')}"></label></div><label class="f">Njia ya malipo<select id="s3">${['Taslimu', 'M-Pesa', 'Tigo Pesa', 'Airtel Money', 'HaloPesa', 'Benki', 'Bure (mwaliko)'].map(p => `<option ${t.pay === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+    <div class="rw"><button class="btn g" id="sg">✔ IMEUZWA</button>${t.sold ? '<button class="btn r" id="su">↩ SIYO (rudisha)</button>' : ''}<button class="btn k" id="sw">💬 TUMA KWA WHATSAPP</button><button class="btn o" data-close>FUNGA</button></div>`);
+  const sv = () => { Object.assign(t, { sold: 1, buyer: K.$('#s1', m).value.trim(), phone: K.$('#s2', m).value.trim(), pay: K.$('#s3', m).value, at: t.at || Date.now() }); save(); };
+  K.$('#sg', m).onclick = () => { sv(); m.close(); vTk(); }; if (K.$('#su', m)) K.$('#su', m).onclick = () => { Object.assign(t, { sold: 0, buyer: '', phone: '', pay: '', at: 0 }); save(); m.close(); vTk(); };
+  K.$('#sw', m).onclick = async () => { sv(); await ticketPNG(e, t); const ph = K.$('#s2', m).value.trim(); if (ph) window.open(K.wa(ph, `Habari ${t.buyer || ''}! Hii ni tiketi yako ya ${e.name} (${t.type}) — Namba: ${t.code}. Tarehe ${fdt(e.date)} saa ${e.time}, ${e.venue}. Onyesha picha ya tiketi (QR) mlangoni. Karibu!`), '_blank'); K.toast('Picha ya tiketi imepakuliwa — iambatishe kwenye WhatsApp'); }; }
+/* ================= MAUZO ================= */
+function vMz() { const e = EV(), S = e.tk.filter(t => t.sold), rev = S.reduce((a, t) => a + (t.pay === 'Bure (mwaliko)' ? 0 : T(e, t.type).price), 0), byPay = {}; S.forEach(t => byPay[t.pay || '—'] = (byPay[t.pay || '—'] || 0) + (t.pay === 'Bure (mwaliko)' ? 0 : T(e, t.type).price));
+  K.$('#bd').innerHTML = `<div class="kp"><div><b>${S.length}</b><span>tiketi zilizouzwa</span></div><div><b>TSh ${money(rev)}</b><span>mapato</span></div><div><b>${e.tk.filter(t => t.used).length}</b><span>walioingia</span></div><div><b>${e.tk.length - S.length}</b><span>hazijauzwa</span></div></div>
+  <div class="g2"><div class="card ac"><h2>Kwa aina</h2><table class="t"><tr><th>Aina</th><th>Bei</th><th>Zipo</th><th>Zimeuzwa</th><th>Mapato</th><th>Wameingia</th></tr>${e.types.map(t => { const A = e.tk.filter(x => x.type === t.n), Sx = A.filter(x => x.sold); return `<tr><td style="color:${t.color};font-weight:800">${HE(t.n)}</td><td>${money(t.price)}</td><td>${A.length}</td><td>${Sx.length}</td><td><b>${money(Sx.filter(x => x.pay !== 'Bure (mwaliko)').length * t.price)}</b></td><td>${A.filter(x => x.used).length}</td></tr>`; }).join('')}</table></div>
+  <div class="card ac"><div class="rw"><h2 style="margin:0;flex:1">Kwa njia ya malipo</h2><button class="btn k s" id="pr">🖨 TAARIFA YA MAPATO</button></div><table class="t">${Object.entries(byPay).map(([k, v]) => `<tr><td>${HE(k)}</td><td><b>TSh ${money(v)}</b></td></tr>`).join('') || '<tr><td class="nt">Bado hakuna mauzo</td></tr>'}</table></div></div>`;
+  K.$('#pr').onclick = () => printDoc(`${letterhead()}<h2>TAARIFA YA MAPATO YA TIKETI — ${HE(e.name)}</h2><p>Tarehe ya tukio: ${fdt(e.date)} • Mahali: ${HE(e.venue)}</p><table><tr><th>Aina</th><th>Bei</th><th>Zilizochapwa</th><th>Zilizouzwa</th><th>Mapato (TSh)</th><th>Walioingia</th></tr>${e.types.map(t => { const A = e.tk.filter(x => x.type === t.n), Sx = A.filter(x => x.sold); return `<tr><td>${HE(t.n)}</td><td>${money(t.price)}</td><td>${A.length}</td><td>${Sx.length}</td><td>${money(Sx.filter(x => x.pay !== 'Bure (mwaliko)').length * t.price)}</td><td>${A.filter(x => x.used).length}</td></tr>`; }).join('')}<tr><th colspan="4">JUMLA</th><th>${money(rev)}</th><th>${e.tk.filter(t => t.used).length}</th></tr></table><h3>Kwa njia ya malipo</h3><table>${Object.entries(byPay).map(([k, v]) => `<tr><td>${HE(k)}</td><td>${money(v)}</td></tr>`).join('')}</table><div style="display:flex;justify-content:space-between">${signBlock(SCH(), ['', 'MWEKA HAZINA'])}${signBlock()}</div>`); }
+/* ================= MLANGONI ================= */
+async function verify(text) { const e = EV(), p = String(text).trim().split('|'); let code = p.length >= 4 && p[0] === 'MTK' ? p[2] : String(text).trim().toUpperCase(), res;
+  if (p.length >= 4 && p[0] === 'MTK') { const ev = D.ev.find(x => x.id === p[1]); if (!ev) res = ['no', 'TIKETI YA TUKIO JINGINE', 'Haihusiani na tukio hili']; else if (ev.id !== e.id) res = ['no', 'TUKIO JINGINE', HE(ev.name)]; else if (p[3] !== await sig(e, code)) res = ['no', 'TIKETI BANDIA!', 'Saini ya QR si sahihi']; }
+  if (!res) { const t = e.tk.find(x => x.code === code); if (!t) res = ['no', 'HAIPO', 'Namba ' + HE(code) + ' haipo kwenye orodha']; else if (t.used) res = ['warn', 'IMESHATUMIKA!', `Iliingia ${new Date(t.used).toLocaleTimeString('sw-TZ', { hour: '2-digit', minute: '2-digit' })} • ${HE(t.type)}`]; else if (!t.sold && !e.allowUnsold) res = ['warn', 'HAIJAUZWA', `${HE(t.type)} • ${HE(code)} — thibitisha malipo`, t]; else { t.used = Date.now(); t.gate = e.gate || ''; save(); res = ['ok', 'KARIBU! ✔', `${HE(t.type)} • ${HE(code)}${t.buyer ? ' • ' + HE(t.buyer) : ''}`]; } }
+  const col = { ok: '#16a34a', warn: '#d97706', no: '#dc2626' }[res[0]]; try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.frequency.value = res[0] === 'ok' ? 880 : 200; o.type = res[0] === 'ok' ? 'sine' : 'square'; g.gain.value = .25; o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + (res[0] === 'ok' ? .25 : .6)); } catch (x) { } navigator.vibrate && navigator.vibrate(res[0] === 'ok' ? 80 : [200, 100, 200]);
+  const d = document.createElement('div'); d.className = 'vr'; d.style.background = col; d.innerHTML = `<h1>${res[1]}</h1><p>${res[2]}</p>${res[3] ? '<button class="btn" style="background:#fff;color:#111;margin-top:14px" id="vx">✔ AMELIPA SASA — RUHUSU</button>' : ''}<p style="font-size:14px;opacity:.8">gusa kuendelea</p>`; document.body.appendChild(d);
+  const close = () => d.remove(); d.onclick = ev => { if (ev.target.id === 'vx') { const t = res[3]; Object.assign(t, { sold: 1, pay: 'Taslimu (mlangoni)', used: Date.now() }); save(); } close(); }; setTimeout(close, res[0] === 'ok' ? 1600 : 4000); if (K.$('#gs')) gateStats(); }
+function gateStats() { const e = EV(), el = K.$('#gs'); if (!el) return; const R = e.tk.filter(t => t.used).sort((a, b) => b.used - a.used); el.innerHTML = `<div class="kp"><div><b>${R.length}</b><span>wameingia</span></div>${e.types.map(t => `<div><b>${R.filter(x => x.type === t.n).length}</b><span style="color:${t.color}">${HE(t.n)}</span></div>`).join('')}</div><div class="tw" style="max-height:40vh;overflow:auto"><table class="t">${R.slice(0, 60).map(t => `<tr><td>${new Date(t.used).toLocaleTimeString('sw-TZ', { hour: '2-digit', minute: '2-digit' })}</td><td><b>${HE(t.code)}</b></td><td>${HE(t.type)}</td><td>${HE(t.buyer || '')}</td></tr>`).join('') || '<tr><td class="nt">Bado hakuna aliyeingia</td></tr>'}</table></div>`; }
+function vMl() { const e = EV();
+  K.$('#bd').innerHTML = `<div class="card ac" style="text-align:center"><h2>🚪 Kuhakiki tiketi mlangoni — ${HE(e.name)}</h2><button class="btn g" id="sc" style="font-size:22px;padding:18px 34px">📷 ANZA KUSKANI</button><div class="rw" style="justify-content:center;margin-top:10px"><input class="i" id="mc" placeholder="au andika namba ya tiketi (mf. MWS-7K3P9Q)" style="max-width:320px;margin:0"><button class="btn k" id="mg">✔ HAKIKI</button></div><div class="rw" style="justify-content:center;margin-top:8px"><label class="chip"><input type="checkbox" id="au" ${e.allowUnsold ? 'checked' : ''}> Ruhusu tiketi zisizoandikwa kuuzwa (zilizouzwa kwa mkono)</label></div></div><div class="card" id="gs"></div>`;
+  K.$('#sc').onclick = () => scanQR(t => verify(t), '🚪 Skani tiketi'); K.$('#mg').onclick = () => { const v = K.$('#mc').value.trim(); if (v) { verify(v); K.$('#mc').value = ''; } }; K.$('#mc').onkeydown = ev => { if (ev.key === 'Enter') K.$('#mg').click(); };
+  K.$('#au').onchange = ev => { e.allowUnsold = ev.target.checked ? 1 : 0; save(); }; gateStats(); }
+(async () => { const s = await K.db.get('tiketi').catch(() => null); if (s) D = Object.assign(D, s); if (!D.cur && D.ev[0]) D.cur = D.ev[0].id; K.start(() => render()); })();
+</script>
+
+</body></html>
