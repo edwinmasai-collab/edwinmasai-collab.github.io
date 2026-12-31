@@ -628,7 +628,7 @@ let BPG = 0;
 function vBk() {
   normBank(); const bd = K.$('#bd'), L = bFilter(BF), PS = 150, pages = Math.ceil(L.length / PS); if (BPG >= pages) BPG = 0;
   bd.innerHTML = `<div class="kp"><div><b>${D.bank.length}</b><span>Maswali yote</span></div><div><b>${subjs().length}</b><span>Masomo</span></div><div><b>${D.bank.filter(b => b.ok).length}</b><span>✔ Yamehakikiwa</span></div><div><b>${D.bank.filter(b => b.noAns).length}</b><span>⚠ Bila jibu</span></div><div><b>${L.length}</b><span>Yaliyochujwa</span></div></div>
-    <div class="card ac"><div class="rw" style="margin-bottom:8px"><h2 style="margin:0;flex:1">🏦 Benki ya maswali</h2><button class="btn p" id="imp2">📥 PAKIA PEPA + MARKING GUIDE</button><button class="btn g" id="gen">🎲 TENGENEZA MTIHANI</button><button class="btn y" id="tst">🧪 MAJARIBIO MAFUPI</button><button class="btn k" id="b0">⬇ BENKI YA MWANZO</button><button class="btn k" id="bkX">⬆ HAMISHA</button><button class="btn k" id="bkI">📂 PAKIA BENKI</button></div>
+    <div class="card ac"><div class="rw" style="margin-bottom:8px"><h2 style="margin:0;flex:1">🏦 Benki ya maswali</h2><button class="btn p" id="imp2">📥 PAKIA PEPA + MARKING GUIDE</button><button class="btn g" id="gen">🎲 TENGENEZA MTIHANI</button><button class="btn y" id="tst">🧪 MAJARIBIO MAFUPI</button><button class="btn y" id="rvA">🤖 HAKIKI MAJIBU YA AI</button><button class="btn k" id="b0">⬇ BENKI YA MWANZO</button><button class="btn k" id="bkX">⬆ HAMISHA</button><button class="btn k" id="bkI">📂 PAKIA BENKI</button></div>
     <p class="nt">Pakia karatasi ya maswali na marking guide yake (Word/PDF): mfumo unapanga maswali kwa somo, kidato, mtaala na sehemu (A: kuchagua na kuoanisha, B: majibu mafupi). Masomo ya HTM, EDK na Kiswahili yanabaki Kiswahili tupu. Maswali yasiyohakikiwa (⏳) hayaingii kwenye mtihani rasmi mpaka uyahakiki (✔).</p>${bankFilters(BF, 'bf1')}
     <div class="rw" style="margin:6px 0"><label class="chip"><input type="checkbox" id="all"> chagua yote ukurasa huu</label><button class="btn g s" id="okA">✔ HAKIKI YALIYOCHAGULIWA</button><button class="btn k s" id="mk">＋ MTIHANI KWA YALIYOCHAGULIWA</button><button class="btn k s" id="tpS">🏷 MADA</button><button class="btn k s" id="fmS">🎓 KIDATO</button><button class="btn r s" id="del">✕ FUTA</button></div>
     <div>${L.slice(BPG * PS, BPG * PS + PS).map(bRow).join('') || '<div class="empty">Benki iko tupu (au hakuna yanayolingana). Bonyeza <b>📥 PAKIA PEPA</b> au <b>⬇ BENKI YA MWANZO</b>.</div>'}</div>
@@ -640,8 +640,8 @@ function vBk() {
   K.$$('[data-ok]').forEach(b => b.onclick = () => { const q = D.bank.find(x => x.id === b.dataset.ok); if (q.noAns && !q.ok && !confirm('Swali hili halina jibu kamili. Lihakiki hata hivyo?')) return; q.ok = q.ok ? 0 : 1; save(); const y = scrollY; vBk(); scrollTo(0, y); });
   K.$$('[data-ed]').forEach(b => b.onclick = () => editBQ(D.bank.find(x => x.id === b.dataset.ed), () => { const y = scrollY; vBk(); scrollTo(0, y); }));
   K.$('#okA').onclick = () => { const S = sel(); if (!S.length) return K.toast('Chagua maswali kwanza.'); D.bank.forEach(b => { if (S.includes(b.id) && !b.noAns) b.ok = 1; }); save(); vBk(); };
-  K.$('#imp2').onclick = impDlg; K.$('#gen').onclick = () => genDlg(); K.$('#tst').onclick = testDlg;
-  K.$('#b0').onclick = async () => { try { K.toast('⏳ Inapakia benki ya mwanzo…'); const o = await (await fetch('bank0.json', { cache: 'no-cache' })).json(); const n = importBankObj(o); await save(); vBk(); K.toast(`✔ Maswali mapya ${n} yameongezwa (jumla ${D.bank.length})`); } catch (x) { alert('⚠ Imeshindikana kupakia benki ya mwanzo: ' + (x.message || x)); } };
+  K.$('#rvA').onclick = () => reviewDlg(); K.$('#imp2').onclick = impDlg; K.$('#gen').onclick = () => genDlg(); K.$('#tst').onclick = testDlg;
+  K.$('#b0').onclick = async () => { try { K.toast('⏳ Inapakia benki ya mwanzo…'); const o = await (await fetch('bank0.json', { cache: 'no-cache' })).json(); const R = revData(), dl = new Set(R.del); o.qs = (o.qs || []).filter(b => !dl.has(b.id)); let u = 0; const byId = new Map(D.bank.map((b, i) => [b.id, i])); o.qs.forEach(b => { const i = byId.get(b.id); if (i == null) return; const x = D.bank[i]; if (!x.ok && !R.ed[b.id] && JSON.stringify(x) !== JSON.stringify(b)) { D.bank[i] = Object.assign({ used: x.used || 0 }, b); u++; } }); const n = importBankObj(o); await save(); vBk(); K.toast(`✔ Mapya ${n} • yaliyosasishwa ${u} (jumla ${D.bank.length})`); } catch (x) { alert('⚠ Imeshindikana kupakia benki ya mwanzo: ' + (x.message || x)); } };
   K.$('#mk').onclick = () => { const S = sel(); if (!S.length) return K.toast('Chagua maswali kwanza.'); const Q = D.bank.filter(b => S.includes(b.id)); EDIT = newExam(); EDIT.subj = subjName(Q[0].subj); EDIT.lang = Q[0].lang; EDIT.cls = 'FORM ' + (FORMW.en[Q[0].form] || 'ONE'); EDIT.qs = Q.map(fromBank); TAB = 'ed'; render(); };
   K.$('#del').onclick = () => { const S = sel(); if (!S.length) return; if (!confirm('Futa maswali ' + S.length + ' kwenye benki?')) return; D.bank = D.bank.filter(b => !S.includes(b.id)); save(); vBk(); };
   K.$('#tpS').onclick = () => { const S = sel(); if (!S.length) return K.toast('Chagua maswali kwanza.'); const t = prompt('Mada ya maswali ' + S.length + ':'); if (t == null) return; const sb = prompt('Mada ndogo (si lazima):', '') || ''; D.bank.forEach(b => { if (S.includes(b.id)) { b.topic = t.trim().toUpperCase(); b.sub = sb.trim().toUpperCase(); } }); save(); vBk(); };
@@ -764,6 +764,50 @@ function practiceDlg() {
     K.$('#xS', m).onchange = ev => { f.s = ev.target.value; f.T = []; draw(); }; K.$('#xF', m).onchange = ev => { f.fm = ev.target.value; draw(); }; K.$$('.xtp', m).forEach(x => x.onchange = () => { f.T = K.$$('.xtp:checked', m).map(y => y.value); draw(); }); K.$('#xX', m).onclick = () => m.close();
     K.$('#xGo', m).onclick = () => { if (!av.length) return; const n = +K.$('#xN', m).value || 10, lang = subjLang(f.s), e = newExam(); Object.assign(e, { id: 'P' + Date.now().toString(36), practice: 1, online: 0, subj: subjName(f.s), lang, mins: Math.max(10, n * 2), shuffle: 1, showRes: 1, review: 1, title: (lang === 'sw' ? 'MAZOEZI — ' : 'PRACTICE — ') + subjName(f.s), qs: pickFrom(av, n).map(fromBank) }); D.exams = D.exams.filter(x => !x.practice || x.id === e.id); D.exams.push(e); save(); m.close(); localStorage.setItem(lk(e, 0, 't0'), Date.now()); startStudent(e, false); }; };
   draw();
+}
+
+/* ======================= UHAKIKI WA MAJIBU YA AI (moja moja) ======================= */
+function revData() { if (!D.rev) D.rev = { ok: {}, ed: {}, del: [] }; return D.rev; }
+function reviewDlg() {
+  normBank(); const R = revData(); let RF = { s: BF.s || '', f: BF.f || '' }, Q = [], i = 0, done = 0;
+  const build = () => { Q = D.bank.filter(b => b.ai && !b.ok && (!RF.s || b.subj === RF.s) && (!RF.f || +b.form === +RF.f)); i = Math.min(i, Math.max(0, Q.length - 1)); };
+  const left = () => D.bank.filter(b => b.ai && !b.ok).length, tot = () => D.bank.filter(b => b.ai).length;
+  const aiSubj = () => [...new Set(D.bank.filter(b => b.ai).map(b => b.subj))].sort();
+  const m = K.modal('<div id="rvB"></div>', true);
+  const body = b => {
+    const q = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.5;margin:6px 0 10px">${K.esc(b.q)}</div>`;
+    if (b.t === 'mc') return q + `<div style="display:grid;gap:6px">${(b.opts || []).map((o, j) => `<button class="btn ${+b.ans === j ? 'g' : 'o'} b" data-pick="${j}" style="text-align:left;justify-content:flex-start;white-space:normal">${LET[j]}. ${K.esc(o)} ${+b.ans === j ? ' ✔ (jibu la AI)' : ''}</button>`).join('')}</div><p class="nt">Kama jibu si sahihi, bonyeza chaguo sahihi — litahifadhiwa na kuhakikiwa papo hapo.</p>`;
+    if (b.t === 'match') return q + `<div class="g2"><div>${(b.left || []).map((l, k) => `<div class="rv"><b>(${ROM[k]})</b> ${K.esc(l)} → <b style="color:#22d36b">${K.esc(b.ans[k] || '?')}</b></div>`).join('')}</div><div>${(b.right || []).map((r, k) => `<div class="rv"><b>${LETS[k]}.</b> ${K.esc(r)}</div>`).join('')}</div></div>`;
+    if (b.t === 'order') return q + (b.items || []).map((it, k) => `<div class="rv"><b>(${ROM[k]})</b> ${K.esc(it)} → <b style="color:#22d36b">${K.esc(String(b.ans[k] || '?'))}</b></div>`).join('') + (b.guide ? `<div class="rv ok" style="white-space:pre-wrap">📘 ${K.esc(b.guide)}</div>` : '');
+    if (b.t === 'open') return q + `<div class="rv ok" style="white-space:pre-wrap;line-height:1.5"><b>📘 Mwongozo wa AI:</b><br>${K.esc(b.guide || '—')}</div>`;
+    return q + `<div class="rv ok"><b>Jibu:</b> ${K.esc(ansTxt(b))}</div>`;
+  };
+  const act = (k, b) => {
+    if (k === 'ok') { b.ok = 1; R.ok[b.id] = 1; done++; save(); build(); draw(); }
+    else if (k === 'del') { if (!confirm('Futa swali hili kwenye benki?')) return; R.del.push(b.id); delete R.ok[b.id]; delete R.ed[b.id]; D.bank = D.bank.filter(x => x !== b); done++; save(); build(); draw(); }
+    else if (k === 'ed') editBQ(b, () => { if (D.bank.includes(b)) { b.ok = 1; R.ed[b.id] = 1; delete R.ok[b.id]; done++; } else { R.del.push(b.id); } save(); build(); draw(); });
+    else if (k === 'nx') { i = Math.min(i + 1, Q.length - 1); draw(); }
+    else if (k === 'pv') { i = Math.max(i - 1, 0); draw(); }
+  };
+  const draw = () => {
+    const b = Q[i], L = left(), T = tot(), pc = T ? Math.round((T - L) / T * 100) : 100;
+    K.$('#rvB', m).innerHTML = `<div class="rw" style="margin-bottom:6px"><h3 style="margin:0;flex:1">🤖 Uhakiki wa majibu ya AI</h3><button class="btn o s" data-close>FUNGA ✕</button></div>
+      <div class="g4"><label class="f">Somo<select class="i" id="rS"><option value="">Yote</option>${aiSubj().map(s => `<option value="${s}" ${RF.s === s ? 'selected' : ''}>${K.esc(subjName(s))}</option>`).join('')}</select></label><label class="f">Kidato<select class="i" id="rF"><option value="">Vyote</option>${[1, 2, 3, 4].map(f => `<option ${+RF.f === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label></div>
+      <div style="height:8px;background:#1f2a52;border-radius:6px;margin:8px 0"><div style="height:8px;width:${pc}%;background:#22d36b;border-radius:6px"></div></div>
+      <p class="nt">Yamebaki <b>${L}</b> kati ya ${T} (${pc}% yamehakikiwa) • kikao hiki: ${done} • kwenye uchujaji huu: ${Q.length ? i + 1 + ' / ' + Q.length : 0}</p>
+      ${b ? `<div class="card" style="margin:6px 0"><span class="bg b">${K.esc(subjName(b.subj))}</span> <span class="bg">K${b.form}</span> <span class="bg">${b.part || ''} ${TYP2[b.t] || b.t}</span> <span class="bg">${b.cur === '2005' ? 'mtaala wa zamani' : 'mtaala 2023'}</span>${b.src ? ` <small class="nt">• ${K.esc(b.src)}</small>` : ''}${body(b)}</div>
+      <div class="rw" style="gap:6px;flex-wrap:wrap"><button class="btn o" data-a="pv" ${i ? '' : 'disabled'}>◀</button><button class="btn g" data-a="ok" style="flex:1">✅ SAHIHI <small>(Enter)</small></button><button class="btn k" data-a="ed">✏️ REKEBISHA <small>(E)</small></button><button class="btn r" data-a="del">🗑 FUTA</button><button class="btn o" data-a="nx">RUKA ▶</button></div>`
+      : `<div class="empty">🎉 Hakuna swali la AI lililobaki kwenye uchujaji huu.</div>`}
+      <div class="rw" style="margin-top:10px"><button class="btn y s" id="rX">📤 HAMISHA MAREKEBISHO (${Object.keys(R.ok).length} ✔ • ${Object.keys(R.ed).length} ✏️ • ${R.del.length} 🗑)</button><small class="nt" style="flex:1">Tuma faili hili kwa msimamizi wa MASSAI ili marekebisho yako yaingie kwenye benki ya mwanzo ya shule zote.</small></div>`;
+    K.$('[data-close]', m).onclick = () => { document.removeEventListener('keydown', kb); m.remove(); vBk(); };
+    K.$('#rS', m).onchange = e => { RF.s = e.target.value; i = 0; build(); draw(); };
+    K.$('#rF', m).onchange = e => { RF.f = e.target.value; i = 0; build(); draw(); };
+    K.$$('[data-a]', m).forEach(x => x.onclick = () => act(x.dataset.a, Q[i]));
+    K.$$('[data-pick]', m).forEach(x => x.onclick = () => { const b = Q[i], j = +x.dataset.pick; if (j === +b.ans) return act('ok', b); b.ans = j; b.ok = 1; R.ed[b.id] = 1; delete R.ok[b.id]; done++; save(); K.toast('✔ Jibu limebadilishwa kuwa ' + LET[j]); build(); draw(); });
+    K.$('#rX', m).onclick = () => { const ed = D.bank.filter(x => R.ed[x.id]); K.download('marekebisho-ai-' + new Date().toISOString().slice(0, 10) + '.mrev', JSON.stringify({ app: 'massai-cbt-review', v: 1, by: D.cfg.school, at: new Date().toISOString(), ok: Object.keys(R.ok), ed, del: R.del })); K.toast('Faili la marekebisho limehifadhiwa.'); };
+  };
+  const kb = e => { if (!document.body.contains(m) || [...document.querySelectorAll('.kM')].pop() !== m || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const b = Q[i]; if (!b) return; if (e.key === 'Enter') { e.preventDefault(); act('ok', b); } else if (e.key === 'e' || e.key === 'E') act('ed', b); else if (e.key === 'ArrowRight') act('nx', b); else if (e.key === 'ArrowLeft') act('pv', b); };
+  document.addEventListener('keydown', kb); build(); draw(); try { document.activeElement.blur(); } catch (x) { }
 }
 /* ======================= MWANAFUNZI ======================= */
 /* ---------- lugha za mwanafunzi (sw, en, fr, ar, zh) ---------- */
