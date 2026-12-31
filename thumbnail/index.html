@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MASSAI THUMBNAIL MAKER</title><meta name="theme-color" content="#0b1230"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#070b1f;--bg2:#0d1433;--card:rgba(16,24,58,.82);--ln:rgba(255,255,255,.12);--tx:#e9f0ff;--mu:#9fb0d6;--pk:#ff4fa3;--bl:#1e90ff;--gr:#22d36b;--ye:#ffd400;--rd:#ff3b5c;--in:rgba(255,255,255,.06);--sh:0 18px 50px rgba(0,0,0,.35)}
+html.light{--bg:#eef2fb;--bg2:#ffffff;--card:rgba(255,255,255,.92);--ln:rgba(10,20,60,.12);--tx:#0d1530;--mu:#56618a;--in:#f4f6fc;--sh:0 10px 30px rgba(20,30,80,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.18),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(34,211,107,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html.light body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.10),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.10),transparent 60%),var(--bg)}
+a{color:var(--bl)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--pk),var(--bl));box-shadow:0 0 26px rgba(255,79,163,.4);flex:none}
+.top h1{margin:0;font-size:19px;letter-spacing:.04em;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .top h1{background:linear-gradient(90deg,#c2185b,#1e40af);-webkit-background-clip:text;background-clip:text}
+.top small{display:block;color:var(--mu);font-size:12px}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(90deg,#ff3b8d,#1e90ff);border-color:transparent;color:#fff}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:var(--sh);position:relative;margin-bottom:14px}
+.card.ac:before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--ye),var(--rd),var(--pk),var(--gr),var(--bl))}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:#2a3a78;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:inherit;line-height:1.2}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.p{background:linear-gradient(90deg,#ff3b8d,#1e90ff)}.btn.g{background:#16a34a}.btn.y{background:#c78a00}.btn.r{background:#d92643}.btn.k{background:#3a4566}.btn.t{background:#0d9488}.btn.o{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.s{padding:7px 10px;font-size:12px;border-radius:10px}.btn.b{width:100%;justify-content:center;padding:13px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:9px;letter-spacing:.02em}
+label.f input,label.f select,label.f textarea,input.i,select.i,textarea.i{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font-size:14.5px;font-family:inherit;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--pk)!important;box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+.nt{color:var(--mu);font-size:13px;line-height:1.55}.er{color:#ff8a9c;font-weight:800;font-size:13px;min-height:16px}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--ln)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background:rgba(30,144,255,.14);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}table.t td{padding:7px 8px;border-top:1px solid var(--ln);vertical-align:middle}
+.bg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(127,127,127,.18)}
+.bg.g{background:rgba(34,211,107,.2);color:#22c55e}.bg.r{background:rgba(255,59,92,.2);color:#ff6b84}.bg.y{background:rgba(255,212,0,.18);color:#d4a900}.bg.b{background:rgba(30,144,255,.2);color:#4ea8ff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kp>div{padding:12px;border-radius:16px;background:var(--in);border:1px solid var(--ln)}.kp b{display:block;font-size:24px}.kp span{font-size:12px;color:var(--mu)}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}
+#kToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#0b1530;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:9999;transition:.3s;border:1px solid var(--pk);max-width:92vw;pointer-events:none}#kToast.on{opacity:1;transform:translate(-50%,0)}
+.kM{position:fixed;inset:0;z-index:9000;background:rgba(3,6,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.kM>.bx{width:min(640px,100%);background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+.kM>.bx.w{width:min(1000px,100%)}
+.kM h3{margin:0 0 12px}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{width:min(420px,100%);text-align:center;padding:26px 22px}
+.lock .lg{width:70px;height:70px;font-size:36px;margin:0 auto 10px;border-radius:22px}
+.lock h1{margin:4px 0;font-size:22px;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:18px;line-height:1.7}
+.foot b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--in);border:1px solid var(--ln);font-size:12.5px;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important;color:#000}.noprint,.top,.tabs,#kToast{display:none!important}.card{box-shadow:none;border:0;background:#fff;padding:0}}
+
+.tw2{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}@media(max-width:1000px){.tw2{grid-template-columns:1fr}}
+.card h2{font-size:16px;margin:0 0 10px}.card h3{font-size:13px;margin:12px 0 6px;color:var(--mu)}
+.stg{background:repeating-conic-gradient(#cbd5e1 0 25%,#f1f5f9 0 50%) 0 0/20px 20px;border-radius:12px;padding:10px;display:flex;justify-content:center;position:relative}
+#cv{max-width:100%;max-height:72vh;box-shadow:0 10px 30px rgba(0,0,0,.4);touch-action:none;cursor:default;background:#fff}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tb button{background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px 11px;font-weight:800;cursor:pointer;font-family:inherit;font-size:13px}.tb button:hover{border-color:var(--pk)}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.tpls button{border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer;overflow:hidden;background:#000}.tpls button:hover{border-color:var(--pk)}.tpls canvas{width:100%;display:block}
+.ly{display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto}.ly div{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:8px;background:var(--in);font-size:12.5px;cursor:pointer}.ly div.on{outline:2px solid var(--pk)}.ly span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr label.f{margin-bottom:6px}.pr input[type=color]{height:36px;padding:2px}.pr .g2,.pr .g3{gap:6px}
+.emj{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.emj button{font-size:22px;background:var(--in);border:1px solid var(--ln);border-radius:8px;cursor:pointer;padding:4px}
+.feed{display:flex;gap:10px;align-items:flex-start;background:#0f0f0f;border-radius:12px;padding:10px;margin-top:10px}.feed img{width:240px;border-radius:10px}.feed b{color:#fff;font-size:14px;display:block}.feed small{color:#aaa}
+
+</style></head><body>
+<script>window.APPCFG={"id": "thumb", "name": "MASSAI THUMBNAIL MAKER", "icon": "🖼️", "tagline": "Picha za mbele za YouTube, TikTok, Reels na status: maandishi makubwa yenye mpaka, picha yako yenye mstari mweupe, mishale, emoji, violezo 12 na onyesho la jinsi itakavyoonekana"};</script>
+<script>
+/* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
+const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
+const K = (() => {
+  const C = window.APPCFG, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = { get(k, d) { try { const v = localStorage.getItem(C.id + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(C.id + '_' + k, JSON.stringify(v)); } catch (e) { } } };
+  /* IndexedDB: hifadhi kubwa (picha, video, miradi) */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('massai-' + C.id, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('kv', m), s = t.objectStore('kv'), q = f(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const db = { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  const toast = t => { let el = $('#kToast'); if (!el) { el = document.createElement('div'); el.id = 'kToast'; document.body.appendChild(el); } el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 3800); };
+  function modal(html, wide) { const m = document.createElement('div'); m.className = 'kM'; m.innerHTML = `<div class="bx ${wide ? 'w' : ''}">${html}</div>`; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) m.remove(); }); m.close = () => m.remove(); $$('[data-close]', m).forEach(b => b.onclick = () => m.remove()); return m; }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'h' + h; } }
+  const pwKey = () => C.id + '_pwh', DEF = 'Denisia';
+  async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
+  const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
+  function lockScreen(go) {
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+      <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
+      <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
+      ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
+      <p class="nt" style="font-size:12px;margin-top:12px">Nenosiri la mwanzo: <b>Denisia</b> — utaweza kulibadilisha ndani ya mfumo.</p></div>${footer()}</div>`;
+    const go2 = async () => { if (await pwOk($('#kPw').value)) { sessionStorage.setItem(C.id + '_in', '1'); go('admin'); } else $('#kEr').textContent = 'Nenosiri si sahihi. / Wrong password.'; };
+    $('#kGo').onclick = go2; $('#kPw').onkeydown = e => { if (e.key === 'Enter') go2(); }; $('#kPw').focus();
+    if (C.guest) $('#kGuest').onclick = () => go('guest');
+  }
+  function changePw() {
+    const m = modal(`<h3>🔑 Badili nenosiri / Change password</h3><label class="f">Nenosiri la sasa<input id="cp0" type="password"></label><label class="f">Nenosiri jipya (alama 1 au zaidi)<input id="cp1" type="password"></label><label class="f">Rudia nenosiri jipya<input id="cp2" type="password"></label><p class="er" id="cpE"></p><div class="rw"><button class="btn p" id="cpG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+    $('#cpG', m).onclick = async () => { const e = t => $('#cpE', m).textContent = t; if (!(await pwOk($('#cp0', m).value))) return e('Nenosiri la sasa si sahihi.'); const n = $('#cp1', m).value; if (n.length < 1) return e('Andika nenosiri jipya.'); if (n !== $('#cp2', m).value) return e('Manenosiri hayalingani.'); localStorage.setItem(pwKey(), await sha('MASSAI|' + n)); m.close(); toast('Nenosiri limebadilishwa ✔'); };
+  }
+  function theme(t) { if (t) LS.set('theme', t); document.documentElement.classList.toggle('light', LS.get('theme', 'dark') === 'light'); }
+  const lockNow = () => { sessionStorage.removeItem(C.id + '_in'); location.reload(); };
+  function download(name, data, type) { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const readFile = (f, as) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; as === 'text' ? r.readAsText(f) : as === 'buf' ? r.readAsArrayBuffer(f) : r.readAsDataURL(f); });
+  const pick = (accept, multi) => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  async function backup() { const ks = await db.keys(), o = { app: C.id, at: new Date().toISOString(), kv: {} }; for (const k of ks) o.kv[k] = await db.get(k); download(C.id + '-hifadhi-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o)); }
+  async function restore() { const [f] = await pick('.json'); if (!f) return; try { const o = JSON.parse(await readFile(f, 'text')); if (o.app !== C.id) throw new Error('Faili hili si la ' + C.name); if (!confirm('Rudisha data kutoka kwenye faili hili? Data za sasa zitaandikwa juu.')) return; for (const [k, v] of Object.entries(o.kv || {})) await db.set(k, v); toast('Data zimerudishwa ✔'); setTimeout(() => location.reload(), 700); } catch (e) { alert('⚠ ' + e.message); } }
+  const phone = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
+  const fd = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+  const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function start(main) {
+    theme();
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    const go = mode => { document.body.innerHTML = ''; main(mode || 'admin'); };
+    if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
+  }
+  function header(tabs, cur, onTab, extra) {
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+      <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
+      <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
+      ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  function menu() { const m = modal(`<h3>☰ ${esc(C.name)}</h3><div style="display:grid;gap:8px"><button class="btn k b" id="mPw">🔑 Badili nenosiri</button><button class="btn k b" id="mBk">💾 Hifadhi nakala (backup)</button><button class="btn k b" id="mRs">📂 Rudisha nakala (restore)</button><a class="btn k b" href="../">⌂ MASSAI HUB</a><button class="btn r b" id="mLk">🔒 Funga / Toka</button></div>${footer()}`); $('#mPw', m).onclick = () => { m.close(); changePw(); }; $('#mBk', m).onclick = backup; $('#mRs', m).onclick = restore; $('#mLk', m).onclick = lockNow; }
+  /* kusoma data ya programu nyingine ya MASSAI kwenye kifaa hiki (mf. MAHUDHURIO) */
+  async function peer(app, key) { try { const d = await new Promise((res, rej) => { const r = indexedDB.open('massai-' + app, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); return await new Promise((res, rej) => { const t = d.transaction('kv', 'readonly').objectStore('kv').get(key); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch (e) { return null; } }
+  async function students() { const d = await peer('mahud', 'mahud'); if (!d) return null; const out = { s: [], u: [] }; Object.keys(d).forEach(k => { const r = d[k]; if (!r || !r.name || r.del) return; if (k.startsWith('s:')) out.s.push(Object.assign({ id: k.slice(2) }, r)); else if (k.startsWith('u:')) out.u.push(Object.assign({ id: k.slice(2) }, r)); }); return out; }
+  return { peer, students, C, $, $$, esc, LS, db, toast, modal, sha, footer, changePw, theme, lockNow, download, readFile, pick, backup, restore, phone, today, fd, uid, start, header, menu, wa: (p, t) => 'https://wa.me/' + phone(p) + '?text=' + encodeURIComponent(t), sms: (p, t) => 'sms:+' + phone(p) + '?body=' + encodeURIComponent(t) };
+})();
+
+</script>
+<script>
+/* ===== MASSAI THUMBNAIL MAKER (c) Edwin Brown Massai 2027 ===== */
+const SIZES = { yt: [1280, 720, 'YouTube (1280×720)'], tt: [1080, 1920, 'TikTok / Reels / Status (1080×1920)'], ig: [1080, 1080, 'Instagram (1080×1080)'], fb: [1200, 630, 'Facebook (1200×630)'] };
+const FONTS = [['Impact', 'Impact,"Arial Black",sans-serif'], ['Arial Black', '"Arial Black",Arial,sans-serif'], ['Montserrat', 'Montserrat,Arial,sans-serif'], ['Georgia', 'Georgia,serif'], ['Comic', '"Comic Sans MS",cursive'], ['Trebuchet', '"Trebuchet MS",sans-serif'], ['Courier', '"Courier New",monospace'], ['Arial', 'Arial,sans-serif']];
+const EMO = ['🔥', '😱', '🤯', '😂', '😍', '👀', '💯', '✅', '❌', '⚠️', '❓', '❗', '⭐', '🏆', '🎓', '📚', '💰', '🎉', '👉', '👈', '👇', '👆', '💡', '🚀', '❤️', '👍', '🎯', '📢', '🆕', '⏰', '🇹🇿', '🎵'];
+let D = { pj: [], cur: null }, P = null, SEL = -1, cv, cx, IMG = {}, DRAG = null;
+const save = () => { P.at = Date.now(); clearTimeout(save.t); save.t = setTimeout(() => K.db.set('thumb', D), 400); };
+const uid = () => Math.random().toString(36).slice(2, 9);
+function img(src) { if (!src) return null; if (IMG[src]) return IMG[src]; const im = new Image(); im.onload = () => draw(); im.src = src; IMG[src] = im; return im; }
+/* ---------- violezo ---------- */
+const TX = (o) => Object.assign({ id: uid(), t: 'text', text: 'MAANDISHI', x: .5, y: .5, size: .12, font: FONTS[0][1], col: '#ffffff', stroke: '#000000', sw: .12, shadow: 1, bg: '', rot: 0, align: 'center', lh: 1.05, up: 1 }, o);
+const SH = (o) => Object.assign({ id: uid(), t: 'shape', k: 'arrow', x: .5, y: .5, w: .2, h: .12, col: '#ff2d2d', stroke: '#ffffff', sw: .08, rot: 0 }, o);
+const TPL = [
+  ['Swali kubwa', { bg: { k: 'grad', c1: '#ff0844', c2: '#ffb199', ang: 45 }, L: [TX({ text: 'JE, UNAJUA\nHILI?', x: .36, y: .45, size: .17, col: '#ffffff' }), SH({ k: 'circle', x: .78, y: .5, w: .3, h: .3 * 16 / 9, col: '#ffe600', stroke: '#000', sw: .03 }), TX({ text: '?', x: .78, y: .5, size: .3, col: '#000', stroke: '#fff', sw: .05 })] }],
+  ['Somo / darasa', { bg: { k: 'grad', c1: '#0b3d6e', c2: '#1e90ff', ang: 135 }, L: [TX({ text: 'HISTORIA', x: .5, y: .2, size: .07, col: '#ffd400', stroke: '#000', sw: .1, font: FONTS[1][1] }), TX({ text: 'UKOLONI\nAFRIKA MASHARIKI', x: .5, y: .55, size: .12 }), TX({ text: 'KIDATO CHA 4', x: .5, y: .88, size: .055, bg: '#ff2d2d', stroke: '', sw: 0, font: FONTS[1][1] })] }],
+  ['Matokeo NECTA', { bg: { k: 'grad', c1: '#065f46', c2: '#22c55e', ang: 120 }, L: [TX({ text: 'MATOKEO', x: .5, y: .3, size: .16, col: '#ffffff' }), TX({ text: 'NECTA 2026', x: .5, y: .6, size: .14, col: '#ffe600' }), SH({ k: 'badge', x: .85, y: .18, w: .2, h: .2 * 16 / 9, col: '#ff2d2d', stroke: '#fff', sw: .04 }), TX({ text: 'SASA!', x: .85, y: .18, size: .06, rot: -12 })] }],
+  ['Kabla na baada', { bg: { k: 'split', c1: '#111827', c2: '#dc2626' }, L: [TX({ text: 'KABLA', x: .25, y: .15, size: .08, bg: '#000', stroke: '', sw: 0 }), TX({ text: 'BAADA', x: .75, y: .15, size: .08, bg: '#000', stroke: '', sw: 0 }), SH({ k: 'arrow', x: .5, y: .55, w: .16, h: .12, col: '#ffe600', stroke: '#000', sw: .06 })] }],
+  ['Orodha (TOP 5)', { bg: { k: 'grad', c1: '#4c1d95', c2: '#db2777', ang: 30 }, L: [TX({ text: '5', x: .2, y: .5, size: .55, col: '#ffe600', stroke: '#000', sw: .05 }), TX({ text: 'MBINU ZA\nKUFAULU\nMTIHANI', x: .62, y: .5, size: .12, align: 'left' })] }],
+  ['Habari / tangazo', { bg: { k: 'solid', c1: '#111111' }, L: [SH({ k: 'rect', x: .5, y: .82, w: 1, h: .24, col: '#dc2626', stroke: '', sw: 0 }), TX({ text: 'TANGAZO MUHIMU', x: .5, y: .82, size: .1, stroke: '', sw: 0 }), TX({ text: 'KWA WAZAZI WOTE', x: .5, y: .4, size: .12, col: '#ffe600' })] }],
+  ['Muziki / wimbo mpya', { bg: { k: 'grad', c1: '#000000', c2: '#7c3aed', ang: 90 }, L: [TX({ text: 'WIMBO MPYA', x: .5, y: .2, size: .07, col: '#22d3ee', stroke: '', sw: 0, font: FONTS[2][1] }), TX({ text: 'JINA LA\nWIMBO', x: .5, y: .55, size: .15, col: '#ffffff', stroke: '#7c3aed', sw: .08 }), TX({ text: '🎵', x: .12, y: .8, size: .15, stroke: '', sw: 0, shadow: 0 })] }],
+  ['Mahafali', { bg: { k: 'grad', c1: '#78350f', c2: '#fbbf24', ang: 160 }, L: [TX({ text: '🎓', x: .5, y: .3, size: .25, stroke: '', sw: 0 }), TX({ text: 'MAHAFALI 2027', x: .5, y: .65, size: .12 }), TX({ text: 'SHULE YA SEKONDARI MWAMAGEMBE', x: .5, y: .85, size: .045, bg: '#000000', stroke: '', sw: 0, font: FONTS[1][1] })] }],
+  ['Jinsi ya…', { bg: { k: 'grad', c1: '#f59e0b', c2: '#ef4444', ang: 45 }, L: [TX({ text: 'JINSI YA', x: .32, y: .25, size: .08, bg: '#000', stroke: '', sw: 0 }), TX({ text: 'KUFANYA\nHIVI', x: .32, y: .6, size: .16 }), SH({ k: 'arrow', x: .72, y: .55, w: .18, h: .14, col: '#ffffff', stroke: '#000', sw: .06 })] }],
+  ['Michezo', { bg: { k: 'grad', c1: '#14532d', c2: '#16a34a', ang: 0 }, L: [TX({ text: 'MECHI KALI!', x: .5, y: .3, size: .13, col: '#ffe600' }), TX({ text: 'SIMBA 2 - 1 YANGA', x: .5, y: .62, size: .09, bg: '#000000cc', stroke: '', sw: 0 }), TX({ text: '⚽🔥', x: .5, y: .86, size: .1, stroke: '', sw: 0 })] }],
+  ['Dini / mahubiri', { bg: { k: 'grad', c1: '#0c4a6e', c2: '#38bdf8', ang: 200 }, L: [TX({ text: 'NENO LA LEO', x: .5, y: .22, size: .07, col: '#fde68a', font: FONTS[3][1], stroke: '', sw: 0 }), TX({ text: 'UPENDO\nNA AMANI', x: .5, y: .58, size: .15, font: FONTS[3][1] })] }],
+  ['Tupu', { bg: { k: 'solid', c1: '#1e293b' }, L: [TX({ text: 'ANDIKA HAPA', x: .5, y: .5, size: .12 })] }]
+];
+function newProj(t = 0, sz = 'yt') { const T = JSON.parse(JSON.stringify(TPL[t][1])); T.L.forEach(l => l.id = uid()); return { id: uid(), name: TPL[t][0], sz, bg: T.bg, L: T.L, at: Date.now() }; }
+/* ---------- kuchora ---------- */
+const W = () => SIZES[P.sz][0], H = () => SIZES[P.sz][1], U = () => Math.min(W(), H());
+function drawBg(x, p, w, h) { const b = p.bg || { k: 'solid', c1: '#111' };
+  if (b.k === 'grad') { const a = (b.ang || 0) * Math.PI / 180, r = Math.hypot(w, h) / 2, g = x.createLinearGradient(w / 2 - Math.cos(a) * r, h / 2 - Math.sin(a) * r, w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r); g.addColorStop(0, b.c1); g.addColorStop(1, b.c2); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+  else if (b.k === 'split') { x.fillStyle = b.c1; x.fillRect(0, 0, w / 2, h); x.fillStyle = b.c2; x.fillRect(w / 2, 0, w / 2, h); x.fillStyle = '#fff'; x.fillRect(w / 2 - 4, 0, 8, h); }
+  else { x.fillStyle = b.c1 || '#111'; x.fillRect(0, 0, w, h); }
+  if (b.img) { const im = img(b.img); if (im && im.complete && im.naturalWidth) { const s = Math.max(w / im.naturalWidth, h / im.naturalHeight) * (b.zoom || 1), dw = im.naturalWidth * s, dh = im.naturalHeight * s; x.save(); x.filter = `blur(${b.blur || 0}px) brightness(${b.bri ?? 100}%) saturate(${b.sat ?? 110}%)`; x.drawImage(im, (w - dw) / 2 + (b.ox || 0) * w, (h - dh) / 2 + (b.oy || 0) * h, dw, dh); x.restore(); } }
+  if (b.dark) { x.fillStyle = `rgba(0,0,0,${b.dark})`; x.fillRect(0, 0, w, h); }
+  if (b.vig) { const g = x.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .3, w / 2, h / 2, Math.hypot(w, h) * .6); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.7)'); x.fillStyle = g; x.fillRect(0, 0, w, h); } }
+function textBox(x, l, u) { const fs = l.size * u, lines = String(l.up ? l.text.toUpperCase() : l.text).split('\n'); x.font = `900 ${fs}px ${l.font}`; const w = Math.max(...lines.map(s => x.measureText(s).width), 10), lh = fs * (l.lh || 1.05); return { fs, lines, w, h: lh * lines.length, lh }; }
+function shapePath(x, k, w, h) { x.beginPath(); if (k === 'circle') x.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); else if (k === 'rect') x.rect(-w / 2, -h / 2, w, h); else if (k === 'round') { const r = Math.min(w, h) * .2; x.roundRect(-w / 2, -h / 2, w, h, r); } else if (k === 'arrow') { x.moveTo(-w / 2, -h * .18); x.lineTo(w * .1, -h * .18); x.lineTo(w * .1, -h / 2); x.lineTo(w / 2, 0); x.lineTo(w * .1, h / 2); x.lineTo(w * .1, h * .18); x.lineTo(-w / 2, h * .18); x.closePath(); } else if (k === 'badge') { const n = 16; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, r = i % 2 ? .78 : 1; x.lineTo(Math.cos(a) * w / 2 * r, Math.sin(a) * h / 2 * r); } x.closePath(); } else if (k === 'line') { x.rect(-w / 2, -h / 2, w, Math.max(h, 4)); } }
+function drawLayer(x, l, u, w, h) {
+  x.save(); x.translate(l.x * w, l.y * h); x.rotate((l.rot || 0) * Math.PI / 180); x.globalAlpha = l.op ?? 1;
+  if (l.t === 'text') { const b = textBox(x, l, u); x.font = `900 ${b.fs}px ${l.font}`; x.textBaseline = 'middle'; x.textAlign = l.align || 'center'; x.lineJoin = 'round';
+    const ox = l.align === 'left' ? -b.w / 2 : l.align === 'right' ? b.w / 2 : 0;
+    if (l.bg) { const pd = b.fs * .25; x.fillStyle = l.bg; x.beginPath(); x.roundRect(-b.w / 2 - pd, -b.h / 2 - pd * .6, b.w + pd * 2, b.h + pd * 1.2, pd * .6); x.fill(); }
+    b.lines.forEach((s, i) => { const yy = -b.h / 2 + b.lh * (i + .5); if (l.shadow) { x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = b.fs * .12; x.shadowOffsetY = b.fs * .06; } if (l.stroke && l.sw) { x.strokeStyle = l.stroke; x.lineWidth = b.fs * l.sw; x.strokeText(s, ox, yy); x.shadowColor = 'transparent'; } x.fillStyle = l.col; if (l.grad) { const g = x.createLinearGradient(0, yy - b.fs / 2, 0, yy + b.fs / 2); g.addColorStop(0, l.col); g.addColorStop(1, l.grad); x.fillStyle = g; } x.fillText(s, ox, yy); x.shadowColor = 'transparent'; });
+    l._w = b.w / w; l._h = b.h / h; }
+  else if (l.t === 'img') { const im = img(l.src), iw = l.w * w, ih = im && im.naturalWidth ? iw * im.naturalHeight / im.naturalWidth : iw; if (im && im.complete && im.naturalWidth) {
+      if (l.outline) { const o = u * .012 * l.outline; x.save(); const c2 = document.createElement('canvas'); c2.width = Math.ceil(iw + o * 4); c2.height = Math.ceil(ih + o * 4); const y2 = c2.getContext('2d'); for (let a = 0; a < 360; a += 20) { const r = a * Math.PI / 180; y2.drawImage(im, o * 2 + Math.cos(r) * o, o * 2 + Math.sin(r) * o, iw, ih); } y2.globalCompositeOperation = 'source-in'; y2.fillStyle = l.ocol || '#fff'; y2.fillRect(0, 0, c2.width, c2.height); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = o * 2; x.drawImage(c2, -iw / 2 - o * 2, -ih / 2 - o * 2); x.restore(); }
+      else if (l.shadow) { x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = u * .03; x.shadowOffsetY = u * .01; }
+      if (l.round) { x.save(); x.beginPath(); x.ellipse(0, 0, iw / 2, ih / 2, 0, 0, Math.PI * 2); x.clip(); x.drawImage(im, -iw / 2, -ih / 2, iw, ih); x.restore(); if (l.ring) { x.lineWidth = u * .012; x.strokeStyle = l.ocol || '#fff'; x.beginPath(); x.ellipse(0, 0, iw / 2, ih / 2, 0, 0, Math.PI * 2); x.stroke(); } } else x.drawImage(im, -iw / 2, -ih / 2, iw, ih); }
+    l._w = l.w; l._h = ih / h; }
+  else if (l.t === 'shape') { const sw2 = l.w * w, sh2 = l.h * h; shapePath(x, l.k, sw2, sh2); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = u * .02; x.fillStyle = l.col; x.fill(); x.shadowColor = 'transparent'; if (l.stroke && l.sw) { x.lineWidth = Math.min(sw2, sh2) * l.sw; x.strokeStyle = l.stroke; x.lineJoin = 'round'; x.stroke(); } l._w = l.w; l._h = l.h; }
+  x.restore();
+}
+function render2(x, p, w, h) { const pp = P; P = p; drawBg(x, p, w, h); const u = Math.min(w, h); p.L.forEach(l => drawLayer(x, l, u, w, h)); P = pp; }
+function draw() { if (!cv || !P) return; cv.width = W(); cv.height = H(); render2(cx, P, W(), H());
+  if (SEL >= 0 && P.L[SEL]) { const l = P.L[SEL], w = W(), h = H(); cx.save(); cx.translate(l.x * w, l.y * h); cx.rotate((l.rot || 0) * Math.PI / 180); const bw = (l._w || .1) * w, bh = (l._h || .1) * h, k = U() / 720; cx.strokeStyle = '#ff2d9b'; cx.lineWidth = 3 * k; cx.setLineDash([10 * k, 6 * k]); cx.strokeRect(-bw / 2 - 8 * k, -bh / 2 - 8 * k, bw + 16 * k, bh + 16 * k); cx.setLineDash([]); cx.fillStyle = '#ff2d9b'; cx.beginPath(); cx.arc(bw / 2 + 8 * k, bh / 2 + 8 * k, 14 * k, 0, 7); cx.fill(); cx.beginPath(); cx.arc(0, -bh / 2 - 40 * k, 12 * k, 0, 7); cx.fill(); cx.fillRect(-1.5 * k, -bh / 2 - 40 * k, 3 * k, 32 * k); cx.restore(); }
+  if (P.safe && P.sz === 'yt') { cx.fillStyle = 'rgba(0,0,0,.75)'; const k = W() / 1280; cx.fillRect(W() - 150 * k, H() - 70 * k, 120 * k, 44 * k); cx.fillStyle = '#fff'; cx.font = `700 ${28 * k}px Arial`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('12:34', W() - 90 * k, H() - 48 * k); }
+}
+/* ---------- kiolesura ---------- */
+function render() {
+  if (!P) { P = D.pj.find(p => p.id === D.cur) || D.pj[0]; }
+  document.body.innerHTML = `<div class="wrap">${K.header(null, null, null, `<select class="i" id="pjs" style="width:auto;margin:0;max-width:220px">${D.pj.map(p => `<option value="${p.id}" ${p === P ? 'selected' : ''}>${K.esc(p.name)}</option>`).join('')}</select><button class="btn g s" id="np">＋ MPYA</button>`)}
+  <div class="tw2"><div><div class="card ac"><div class="tb"><select class="i" id="sz" style="width:auto;margin:0">${Object.entries(SIZES).map(([k, v]) => `<option value="${k}" ${P.sz === k ? 'selected' : ''}>${v[2]}</option>`).join('')}</select><button id="aT">🅰 MAANDISHI</button><button id="aI">🖼 PICHA</button><button id="aF">🙂 PICHA YAKO (YENYE MSTARI)</button><button id="aS">⬛ UMBO</button><button id="aE">😀 EMOJI</button><button id="bgI">🌄 PICHA YA NYUMA</button><span style="flex:1"></span><button id="dP" style="background:#16a34a;color:#fff">⬇ PNG</button><button id="dJ">⬇ JPG</button></div>
+    <div class="stg"><canvas id="cv"></canvas></div><div class="rw" style="margin-top:8px"><label class="chip"><input type="checkbox" id="sf" ${P.safe ? 'checked' : ''}> onyesha muda wa video (YouTube)</label><button class="btn o s" id="du">⧉ nakala ya mradi</button><button class="btn o s" id="dl">✕ futa mradi</button><span class="nt">Buruta kusogeza • kitone cha chini kulia = ukubwa • kitone cha juu = kuzungusha • Delete = futa</span></div>
+    <div class="feed" id="feed"></div></div>
+    <div class="card"><h2>🎨 Violezo</h2><div class="tpls">${TPL.map((t, i) => `<button data-tp="${i}" title="${t[0]}"><canvas width="320" height="180" data-tc="${i}"></canvas></button>`).join('')}</div></div></div>
+  <div><div class="card ac pr" id="props"></div><div class="card"><h2>📚 Tabaka (layers)</h2><div class="ly" id="lys"></div></div></div></div>${K.footer()}</div>`;
+  cv = K.$('#cv'); cx = cv.getContext('2d');
+  K.$('#pjs').onchange = e => { P = D.pj.find(p => p.id === e.target.value); D.cur = P.id; SEL = -1; save(); render(); };
+  K.$('#np').onclick = () => { const n = newProj(TPL.length - 1, P.sz); D.pj.unshift(n); P = n; D.cur = n.id; SEL = -1; save(); render(); };
+  K.$('#sz').onchange = e => { P.sz = e.target.value; save(); draw(); feed(); drawTpls(); };
+  K.$('#aT').onclick = () => add(TX({ text: 'MAANDISHI MAPYA', y: .5 }));
+  K.$('#aI').onclick = async () => { const u = await pickImg(1600); if (u) add({ id: uid(), t: 'img', src: u, x: .5, y: .5, w: .4, rot: 0, shadow: 1 }); };
+  K.$('#aF').onclick = async () => { const u = await pickImg(1400, true); if (u) add({ id: uid(), t: 'img', src: u, x: .75, y: .55, w: .45, rot: 0, outline: 1, ocol: '#ffffff' }); };
+  K.$('#aS').onclick = () => add(SH({}));
+  K.$('#aE').onclick = () => { const m = K.modal(`<h3>😀 Emoji</h3><div class="emj">${EMO.map(e => `<button>${e}</button>`).join('')}</div>`); K.$$('.emj button', m).forEach(b => b.onclick = () => { add(TX({ text: b.textContent, size: .18, stroke: '', sw: 0, up: 0 })); m.close(); }); };
+  K.$('#bgI').onclick = async () => { const u = await pickImg(2000); if (u) { P.bg.img = u; P.bg.dark = P.bg.dark ?? .15; P.bg.vig = 1; SEL = -1; save(); draw(); props(); feed(); } };
+  K.$('#dP').onclick = () => exp('png'); K.$('#dJ').onclick = () => exp('jpg');
+  K.$('#sf').onchange = e => { P.safe = e.target.checked; save(); draw(); };
+  K.$('#du').onclick = () => { const n = JSON.parse(JSON.stringify(P)); n.id = uid(); n.name += ' (nakala)'; D.pj.unshift(n); P = n; D.cur = n.id; save(); render(); };
+  K.$('#dl').onclick = () => { if (D.pj.length < 2) return K.toast('Lazima kubaki na mradi mmoja'); if (!confirm('Futa mradi huu?')) return; D.pj = D.pj.filter(p => p !== P); P = D.pj[0]; D.cur = P.id; save(); render(); };
+  K.$$('[data-tp]').forEach(b => b.onclick = () => { if (P.L.length > 1 && !confirm('Weka kiolezo hiki? Tabaka za sasa zitabadilishwa (picha ya nyuma itabaki).')) return; const n = newProj(+b.dataset.tp, P.sz), im = P.bg.img; P.bg = n.bg; if (im) { P.bg.img = im; P.bg.dark = .25; } P.L = n.L.concat(P.L.filter(l => l.t === 'img')); P.name = n.name; SEL = -1; save(); render(); });
+  bindCanvas(); draw(); props(); layers(); feed(); drawTpls();
+}
+function drawTpls() { K.$$('[data-tc]').forEach(c => { const p = newProj(+c.dataset.tc, P.sz), [w, h] = SIZES[P.sz]; c.width = 320; c.height = Math.round(320 * h / w); const x = c.getContext('2d'); x.save(); x.scale(320 / w, 320 / w); render2(x, p, w, h); x.restore(); }); }
+function add(l) { P.L.push(l); SEL = P.L.length - 1; save(); draw(); props(); layers(); feed(); }
+async function pickImg(M, cut) { const [f] = await K.pick('image/*'); if (!f) return null; const u = await K.readFile(f), im = new Image(); await new Promise(r => { im.onload = r; im.src = u; }); const s = Math.min(1, M / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height);
+  if (cut && /jpe?g/i.test(f.type)) K.toast('Kidokezo: tumia picha ya PNG isiyo na mandhari (background) kupata mstari mzuri kuzunguka mwili. Au tumia "Ondoa rangi" kwenye sifa za picha.');
+  return c.toDataURL('image/png'); }
+function exp(fmt) { const s = SEL; SEL = -1; const sf = P.safe; P.safe = 0; draw(); cv.toBlob(b => K.download((P.name || 'thumbnail').replace(/\W+/g, '_') + '.' + fmt, b), fmt === 'jpg' ? 'image/jpeg' : 'image/png', .92); SEL = s; P.safe = sf; draw(); }
+function feed() { const c = document.createElement('canvas'), [w, h] = SIZES[P.sz]; c.width = 480; c.height = Math.round(480 * h / w); const x = c.getContext('2d'); x.scale(480 / w, 480 / w); render2(x, P, w, h); K.$('#feed').innerHTML = `<img src="${c.toDataURL('image/jpeg', .8)}" style="${P.sz === 'tt' ? 'width:120px' : ''}"><div><b>${K.esc(P.name)} — onyesho la ukubwa mdogo</b><small>Hivi ndivyo itakavyoonekana kwenye simu ya mtazamaji. Maandishi yanasomeka? Yawe makubwa na machache.</small></div>`; }
+function layers() { K.$('#lys').innerHTML = P.L.map((l, i) => ({ l, i })).reverse().map(({ l, i }) => `<div class="${i === SEL ? 'on' : ''}" data-ly="${i}">${l.t === 'text' ? '🅰' : l.t === 'img' ? '🖼' : '⬛'}<span>${K.esc(l.t === 'text' ? l.text.replace(/\n/g, ' ') : l.t === 'img' ? 'Picha' : 'Umbo: ' + l.k)}</span><button class="btn o s" data-up="${i}">↑</button><button class="btn o s" data-dn="${i}">↓</button></div>`).join('') || '<p class="nt">Hakuna tabaka</p>';
+  K.$$('[data-ly]').forEach(d => d.onclick = e => { if (e.target.closest('button')) return; SEL = +d.dataset.ly; draw(); props(); layers(); });
+  K.$$('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; if (i >= P.L.length - 1) return; [P.L[i], P.L[i + 1]] = [P.L[i + 1], P.L[i]]; SEL = i + 1; save(); draw(); layers(); feed(); });
+  K.$$('[data-dn]').forEach(b => b.onclick = () => { const i = +b.dataset.dn; if (i < 1) return; [P.L[i], P.L[i - 1]] = [P.L[i - 1], P.L[i]]; SEL = i - 1; save(); draw(); layers(); feed(); }); }
+function props() { const el = K.$('#props'), l = P.L[SEL];
+  const ch = () => { save(); draw(); clearTimeout(props.f); props.f = setTimeout(feed, 300); };
+  if (!l) { const b = P.bg; el.innerHTML = `<h2>🌄 Mandhari (background)</h2><label class="f">Aina<select data-b="k"><option value="solid" ${b.k === 'solid' ? 'selected' : ''}>Rangi moja</option><option value="grad" ${b.k === 'grad' ? 'selected' : ''}>Rangi mbili (gradient)</option><option value="split" ${b.k === 'split' ? 'selected' : ''}>Nusu kwa nusu</option></select></label><div class="g3"><label class="f">Rangi 1<input type="color" data-b="c1" value="${b.c1 || '#111111'}"></label><label class="f">Rangi 2<input type="color" data-b="c2" value="${b.c2 || '#333333'}"></label><label class="f">Pembe<input type="range" min="0" max="360" data-b="ang" value="${b.ang || 0}"></label></div>
+    ${b.img ? `<h3>Picha ya nyuma</h3><label class="f">Kukuza<input type="range" min="1" max="2.5" step=".05" data-b="zoom" value="${b.zoom || 1}"></label><div class="g2"><label class="f">Sogeza ↔<input type="range" min="-.5" max=".5" step=".01" data-b="ox" value="${b.ox || 0}"></label><label class="f">Sogeza ↕<input type="range" min="-.5" max=".5" step=".01" data-b="oy" value="${b.oy || 0}"></label></div><div class="g2"><label class="f">Giza<input type="range" min="0" max=".85" step=".05" data-b="dark" value="${b.dark || 0}"></label><label class="f">Ukungu<input type="range" min="0" max="20" data-b="blur" value="${b.blur || 0}"></label></div><div class="g2"><label class="f">Mwangaza<input type="range" min="50" max="160" data-b="bri" value="${b.bri ?? 100}"></label><label class="f">Rangi kali<input type="range" min="0" max="220" data-b="sat" value="${b.sat ?? 110}"></label></div><label class="chip"><input type="checkbox" data-b="vig" ${b.vig ? 'checked' : ''}> giza pembeni (vignette)</label> <button class="btn o s" id="bx">ondoa picha</button>` : '<p class="nt">Bonyeza 🌄 PICHA YA NYUMA kuweka picha.</p>'}<p class="nt" style="margin-top:10px">Bofya kitu chochote kwenye picha kukihariri.</p>`;
+    K.$$('[data-b]', el).forEach(i => i.oninput = i.onchange = () => { b[i.dataset.b] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : i.type === 'range' ? +i.value : i.value; ch(); }); if (K.$('#bx', el)) K.$('#bx', el).onclick = () => { delete b.img; b.dark = 0; save(); draw(); props(); feed(); }; return; }
+  const F = (k, lab, inp) => `<label class="f">${lab}${inp}</label>`, rg = (k, a, z, s) => `<input type="range" min="${a}" max="${z}" step="${s}" data-p="${k}" value="${l[k] ?? 0}">`, col = k => `<input type="color" data-p="${k}" value="${(l[k] || '#000000').slice(0, 7)}">`;
+  let h = `<div class="rw"><h2 style="margin:0;flex:1">${l.t === 'text' ? '🅰 Maandishi' : l.t === 'img' ? '🖼 Picha' : '⬛ Umbo'}</h2><button class="btn o s" id="pd">⧉</button><button class="btn r s" id="px">✕</button></div>`;
+  if (l.t === 'text') h += `<textarea class="i" rows="2" data-p="text">${K.esc(l.text)}</textarea><div class="g2">${F('font', 'Fonti', `<select data-p="font">${FONTS.map(f => `<option value='${f[1]}' ${f[1] === l.font ? 'selected' : ''}>${f[0]}</option>`).join('')}</select>`)}${F('size', 'Ukubwa', rg('size', .02, .5, .005))}</div><div class="g3">${F('col', 'Rangi', col('col'))}${F('grad', 'Rangi ya chini', `<input type="color" data-p="grad" value="${l.grad || l.col}">`)}${F('stroke', 'Mpaka', col('stroke'))}</div><div class="g2">${F('sw', 'Unene wa mpaka', rg('sw', 0, .3, .01))}${F('lh', 'Nafasi ya mistari', rg('lh', .8, 1.6, .05))}</div><div class="g2">${F('bg', 'Kisanduku nyuma', `<input type="color" data-p="bg" value="${(l.bg || '#000000').slice(0, 7)}">`)}<label class="f">&nbsp;<label class="chip"><input type="checkbox" data-c="hasbg" ${l.bg ? 'checked' : ''}> washa kisanduku</label></label></div><div class="rw"><label class="chip"><input type="checkbox" data-p="shadow" ${l.shadow ? 'checked' : ''}> kivuli</label><label class="chip"><input type="checkbox" data-p="up" ${l.up ? 'checked' : ''}> HERUFI KUBWA</label><select data-p="align" class="i" style="width:auto;margin:0">${['left', 'center', 'right'].map(a => `<option ${l.align === a ? 'selected' : ''}>${a}</option>`).join('')}</select></div>`;
+  if (l.t === 'img') h += `${F('w', 'Ukubwa', rg('w', .05, 1.5, .01))}<div class="rw"><label class="chip"><input type="checkbox" data-p="outline" ${l.outline ? 'checked' : ''}> mstari kuzunguka (picha PNG)</label><label class="chip"><input type="checkbox" data-p="round" ${l.round ? 'checked' : ''}> duara</label><label class="chip"><input type="checkbox" data-p="ring" ${l.ring ? 'checked' : ''}> pete</label><label class="chip"><input type="checkbox" data-p="shadow" ${l.shadow ? 'checked' : ''}> kivuli</label></div>${F('ocol', 'Rangi ya mstari', col('ocol'))}<button class="btn k s" id="ck">🪄 ONDOA RANGI YA NYUMA (bofya rangi kwenye picha)</button>`;
+  if (l.t === 'shape') h += `${F('k', 'Umbo', `<select data-p="k">${[['arrow', 'Mshale'], ['circle', 'Duara'], ['rect', 'Mstatili'], ['round', 'Mstatili wa pembe laini'], ['badge', 'Nyota/beji'], ['line', 'Mstari']].map(([v, t]) => `<option value="${v}" ${l.k === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`)}<div class="g2">${F('w', 'Upana', rg('w', .02, 1.2, .01))}${F('h', 'Urefu', rg('h', .01, 1.2, .01))}</div><div class="g3">${F('col', 'Rangi', col('col'))}${F('stroke', 'Mpaka', col('stroke'))}${F('sw', 'Unene', rg('sw', 0, .3, .01))}</div>`;
+  h += `<div class="g2">${F('rot', 'Kuzungusha', rg('rot', -180, 180, 1))}${F('op', 'Uwazi', `<input type="range" min=".1" max="1" step=".05" data-p="op" value="${l.op ?? 1}">`)}</div>`;
+  el.innerHTML = h;
+  K.$$('[data-p]', el).forEach(i => i.oninput = i.onchange = () => { const k = i.dataset.p; l[k] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : i.type === 'range' ? +i.value : i.value; if (k === 'bg' && !K.$('[data-c=hasbg]', el).checked) { K.$('[data-c=hasbg]', el).checked = true; } ch(); if (k === 'text') layers(); });
+  if (K.$('[data-c=hasbg]', el)) K.$('[data-c=hasbg]', el).onchange = e => { l.bg = e.target.checked ? K.$('[data-p=bg]', el).value : ''; ch(); };
+  K.$('#px', el).onclick = () => { P.L.splice(SEL, 1); SEL = -1; save(); draw(); props(); layers(); feed(); }; K.$('#pd', el).onclick = () => { const n = JSON.parse(JSON.stringify(l)); n.id = uid(); n.x += .03; n.y += .03; add(n); };
+  if (K.$('#ck', el)) K.$('#ck', el).onclick = () => chroma(l); }
+function chroma(l) { const im = img(l.src); const m = K.modal(`<h3>🪄 Bofya rangi ya mandhari unayotaka kuondoa</h3><canvas id="kc" style="max-width:100%;cursor:crosshair;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px"></canvas><label class="f">Uvumilivu<input type="range" id="kt" min="10" max="140" value="60"></label><div class="rw"><button class="btn p" id="kok">✔ SAWA</button><button class="btn o" id="kr">rudisha</button><button class="btn o" data-close>FUNGA</button></div>`, true);
+  const c = K.$('#kc', m), x = c.getContext('2d', { willReadFrequently: true }); c.width = im.naturalWidth; c.height = im.naturalHeight; x.drawImage(im, 0, 0); const orig = x.getImageData(0, 0, c.width, c.height);
+  c.onclick = e => { const r = c.getBoundingClientRect(), px = Math.floor((e.clientX - r.left) * c.width / r.width), py = Math.floor((e.clientY - r.top) * c.height / r.height), d = x.getImageData(0, 0, c.width, c.height), p = d.data, i0 = (py * c.width + px) * 4, R = p[i0], G = p[i0 + 1], B = p[i0 + 2], tol = +K.$('#kt', m).value; for (let i = 0; i < p.length; i += 4) { const dd = Math.abs(p[i] - R) + Math.abs(p[i + 1] - G) + Math.abs(p[i + 2] - B); if (dd < tol) p[i + 3] = 0; else if (dd < tol * 1.4) p[i + 3] = Math.min(p[i + 3], 255 * (dd - tol) / (tol * .4)); } x.putImageData(d, 0, 0); };
+  K.$('#kr', m).onclick = () => x.putImageData(orig, 0, 0); K.$('#kok', m).onclick = () => { l.src = c.toDataURL('image/png'); save(); m.close(); draw(); feed(); }; }
+function hit(px, py) { const w = W(), h = H(); for (let i = P.L.length - 1; i >= 0; i--) { const l = P.L[i], a = -(l.rot || 0) * Math.PI / 180, dx = px - l.x * w, dy = py - l.y * h, rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a); if (Math.abs(rx) <= (l._w || .1) * w / 2 + 10 && Math.abs(ry) <= (l._h || .1) * h / 2 + 10) return i; } return -1; }
+function bindCanvas() {
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = e => { const [x, y] = pt(e), w = W(), h = H(), k = U() / 720; if (SEL >= 0 && P.L[SEL]) { const l = P.L[SEL], a = -(l.rot || 0) * Math.PI / 180, dx = x - l.x * w, dy = y - l.y * h, rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a), bw = (l._w || .1) * w, bh = (l._h || .1) * h;
+      if (Math.hypot(rx - bw / 2 - 8 * k, ry - bh / 2 - 8 * k) < 30 * k) { DRAG = { m: 'scale', l, d0: Math.hypot(dx, dy), s0: l.t === 'text' ? l.size : l.w, h0: l.h }; cv.setPointerCapture(e.pointerId); return; }
+      if (Math.hypot(rx, ry + bh / 2 + 40 * k) < 28 * k) { DRAG = { m: 'rot', l }; cv.setPointerCapture(e.pointerId); return; } }
+    const i = hit(x, y); SEL = i; if (i >= 0) { const l = P.L[i]; DRAG = { m: 'move', l, ox: x - l.x * w, oy: y - l.y * h }; cv.setPointerCapture(e.pointerId); } draw(); props(); layers(); };
+  cv.onpointermove = e => { if (!DRAG) { const [x, y] = pt(e); cv.style.cursor = hit(x, y) >= 0 ? 'move' : 'default'; return; } const [x, y] = pt(e), w = W(), h = H(), l = DRAG.l;
+    if (DRAG.m === 'move') { l.x = (x - DRAG.ox) / w; l.y = (y - DRAG.oy) / h; const sn = .012; if (Math.abs(l.x - .5) < sn) l.x = .5; if (Math.abs(l.y - .5) < sn) l.y = .5; }
+    else if (DRAG.m === 'scale') { const r = Math.hypot(x - l.x * w, y - l.y * h) / DRAG.d0; if (l.t === 'text') l.size = Math.max(.01, DRAG.s0 * r); else { l.w = Math.max(.02, DRAG.s0 * r); if (l.t === 'shape') l.h = Math.max(.01, DRAG.h0 * r); } }
+    else if (DRAG.m === 'rot') { let a = Math.atan2(y - l.y * h, x - l.x * w) * 180 / Math.PI + 90; if (Math.abs(a % 90) < 4) a = Math.round(a / 90) * 90; l.rot = Math.round(((a + 540) % 360) - 180); } draw(); };
+  cv.onpointerup = () => { if (DRAG) { DRAG = null; save(); props(); feed(); } };
+  document.onkeydown = e => { if (SEL < 0 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; const l = P.L[SEL]; if (e.key === 'Delete' || e.key === 'Backspace') { P.L.splice(SEL, 1); SEL = -1; save(); draw(); props(); layers(); feed(); e.preventDefault(); } const st = e.shiftKey ? .02 : .004; if (e.key === 'ArrowLeft') l.x -= st; if (e.key === 'ArrowRight') l.x += st; if (e.key === 'ArrowUp') l.y -= st; if (e.key === 'ArrowDown') l.y += st; if (e.key.startsWith('Arrow')) { e.preventDefault(); save(); draw(); } };
+}
+(async () => { const s = await K.db.get('thumb').catch(() => null); if (s && s.pj && s.pj.length) D = s; else { const n = newProj(1); D = { pj: [n], cur: n.id }; } K.start(() => render()); })();
+</script>
+
+</body></html>
