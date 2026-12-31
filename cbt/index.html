@@ -603,7 +603,7 @@ const curOf = f => +f === 4 ? '2005' : '2023';
 const PARTS = { A1: 'Sehemu A — Kuchagua (MCQ)', A2: 'Sehemu A — Kuoanisha (Matching)', B: 'Sehemu B — Majibu mafupi', C: 'Sehemu C — Insha' };
 const TYP2 = { mc: 'Kuchagua', tf: 'Ndiyo/Hapana', sa: 'Jibu fupi / Jaza', match: 'Kuoanisha', order: 'Kupanga mfuatano', open: 'Maelezo (mwalimu anasahihisha)' };
 function normBank() { D.bank.forEach(b => { if (!b.form) b.form = formOfCls(b.cls); if (!b.part) b.part = b.t === 'match' ? 'A2' : (b.t === 'mc' || b.t === 'tf') ? 'A1' : 'B'; b.subj = subjCode(b.subj); if (!b.lang) b.lang = subjLang(b.subj); if (!b.cur) b.cur = curOf(b.form); if (b.ok == null) b.ok = 1; }); }
-function importBankObj(o) { if (!o || !(o.app === 'massai-cbt-bank' || Array.isArray(o.qs))) throw new Error('Faili si la benki ya MASSAI CBT.'); let n = 0; (o.qs || []).forEach(b => { if (!D.bank.some(x => x.id === b.id || (norm(x.q) === norm(b.q) && x.subj === b.subj && x.t === b.t))) { D.bank.push(b); n++; } }); normBank(); return n; }
+function importBankObj(o) { if (!o || !(o.app === 'massai-cbt-bank' || Array.isArray(o.qs))) throw new Error('Faili si la benki ya MASSAI CBT.'); let n = 0; const ids = new Set(D.bank.map(x => x.id)), ky = new Set(D.bank.map(x => x.subj + '|' + x.t + '|' + norm(x.q))); (o.qs || []).forEach(b => { const k = b.subj + '|' + b.t + '|' + norm(b.q); if (!ids.has(b.id) && !ky.has(k)) { D.bank.push(b); ids.add(b.id); ky.add(k); n++; } }); normBank(); return n; }
 function toBank(e) { // mtihani uliohifadhiwa → benki
   let n = 0; const sc = subjCode(e.subj), f = formOfCls(e.cls);
   e.qs.forEach(q => { const b = Object.assign({}, q, { subj: sc, form: f, cur: e.cur || curOf(f), lang: e.lang || subjLang(sc), topic: (q.topic || '').toUpperCase(), src: q.src || e.title, at: Date.now() }); delete b.bid; delete b.id;
@@ -641,7 +641,7 @@ function vBk() {
   K.$$('[data-ed]').forEach(b => b.onclick = () => editBQ(D.bank.find(x => x.id === b.dataset.ed), () => { const y = scrollY; vBk(); scrollTo(0, y); }));
   K.$('#okA').onclick = () => { const S = sel(); if (!S.length) return K.toast('Chagua maswali kwanza.'); D.bank.forEach(b => { if (S.includes(b.id) && !b.noAns) b.ok = 1; }); save(); vBk(); };
   K.$('#rvA').onclick = () => reviewDlg(); K.$('#imp2').onclick = impDlg; K.$('#gen').onclick = () => genDlg(); K.$('#tst').onclick = testDlg;
-  K.$('#b0').onclick = async () => { try { K.toast('⏳ Inapakia benki ya mwanzo…'); const o = await (await fetch('bank0.json', { cache: 'no-cache' })).json(); const R = revData(), dl = new Set(R.del); o.qs = (o.qs || []).filter(b => !dl.has(b.id)); let u = 0; const byId = new Map(D.bank.map((b, i) => [b.id, i])); o.qs.forEach(b => { const i = byId.get(b.id); if (i == null) return; const x = D.bank[i]; if (!x.ok && !R.ed[b.id] && JSON.stringify(x) !== JSON.stringify(b)) { D.bank[i] = Object.assign({ used: x.used || 0 }, b); u++; } }); const n = importBankObj(o); await save(); vBk(); K.toast(`✔ Mapya ${n} • yaliyosasishwa ${u} (jumla ${D.bank.length})`); } catch (x) { alert('⚠ Imeshindikana kupakia benki ya mwanzo: ' + (x.message || x)); } };
+  K.$('#b0').onclick = () => syncBank0(0);
   K.$('#mk').onclick = () => { const S = sel(); if (!S.length) return K.toast('Chagua maswali kwanza.'); const Q = D.bank.filter(b => S.includes(b.id)); EDIT = newExam(); EDIT.subj = subjName(Q[0].subj); EDIT.lang = Q[0].lang; EDIT.cls = 'FORM ' + (FORMW.en[Q[0].form] || 'ONE'); EDIT.qs = Q.map(fromBank); TAB = 'ed'; render(); };
   K.$('#del').onclick = () => { const S = sel(); if (!S.length) return; if (!confirm('Futa maswali ' + S.length + ' kwenye benki?')) return; D.bank = D.bank.filter(b => !S.includes(b.id)); save(); vBk(); };
   K.$('#tpS').onclick = () => { const S = sel(); if (!S.length) return K.toast('Chagua maswali kwanza.'); const t = prompt('Mada ya maswali ' + S.length + ':'); if (t == null) return; const sb = prompt('Mada ndogo (si lazima):', '') || ''; D.bank.forEach(b => { if (S.includes(b.id)) { b.topic = t.trim().toUpperCase(); b.sub = sb.trim().toUpperCase(); } }); save(); vBk(); };
@@ -809,6 +809,21 @@ function reviewDlg() {
   const kb = e => { if (!document.body.contains(m) || [...document.querySelectorAll('.kM')].pop() !== m || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const b = Q[i]; if (!b) return; if (e.key === 'Enter') { e.preventDefault(); act('ok', b); } else if (e.key === 'e' || e.key === 'E') act('ed', b); else if (e.key === 'ArrowRight') act('nx', b); else if (e.key === 'ArrowLeft') act('pv', b); };
   document.addEventListener('keydown', kb); build(); draw(); try { document.activeElement.blur(); } catch (x) { }
 }
+
+/* Benki ya mwanzo: hujipakia yenyewe benki ikiwa tupu au toleo jipya likitoka */
+async function syncBank0(silent) {
+  try {
+    if (!silent) K.toast('⏳ Inapakia benki ya mwanzo…');
+    const o = await (await fetch('bank0.json', { cache: 'no-cache' })).json();
+    if (silent && D.bank.length && D.b0at === o.at) return;
+    const R = revData(), dl = new Set(R.del); o.qs = (o.qs || []).filter(b => !dl.has(b.id)); let u = 0;
+    const byId = new Map(D.bank.map((b, i) => [b.id, i]));
+    o.qs.forEach(b => { const i = byId.get(b.id); if (i == null) return; const x = D.bank[i]; if (!x.ok && !R.ed[b.id] && JSON.stringify(x) !== JSON.stringify(b)) { D.bank[i] = Object.assign({ used: x.used || 0 }, b); u++; } });
+    const n = importBankObj(o); D.b0at = o.at; await save();
+    if (MODE === 'admin' && typeof TAB !== 'undefined' && TAB === 'bk' && K.$('#bd')) vBk(); else if (MODE === 'admin' && K.$('#bd') && typeof TAB !== 'undefined' && TAB === 'ex') render();
+    if (!silent || n || u) K.toast(`🏦 Benki ya maswali: mapya ${n} • yaliyosasishwa ${u} • jumla ${D.bank.length}`);
+  } catch (x) { if (!silent) alert('⚠ Imeshindikana kupakia benki ya mwanzo: ' + (x.message || x)); }
+}
 /* ======================= MWANAFUNZI ======================= */
 /* ---------- lugha za mwanafunzi (sw, en, fr, ar, zh) ---------- */
 const SL = {
@@ -960,7 +975,7 @@ function guestHome() {
 /* ======================= kuanza ======================= */
 (async () => {
   const s = (await K.db.get('cbt').catch(() => null)) || {}; D = Object.assign(D, s); D.cfg = Object.assign({ school: 'SHULE YA SEKONDARI MWAMAGEMBE', phone: '', srv: SRV0, auth: 'OFISI YA WAZIRI MKUU, TAWALA ZA MIKOA NA SERIKALI ZA MITAA', council: 'HALMASHAURI YA WILAYA YA ITIGI', addr: 'S.L.P 70, ITIGI – MANYONI, SINGIDA', logo: '', head: 'MKUU WA SHULE', certMin: 75, certTop: 10 }, s.cfg || {}); D.bank = D.bank || [];
-  flushOutbox();
+  flushOutbox(); syncBank0(1);
   const P = new URLSearchParams(location.search), q = P.get('mtihani');
   if (q) { try { const e = await unpack(q); addExam(e); await save(); history.replaceState(null, '', location.pathname + '?mt=' + e.id); K.theme(); return startStudent(D.exams.find(x => x.id === e.id), false); } catch (x) { alert('Kiungo cha mtihani si sahihi au kimekatika.'); } }
   const mt = P.get('mt'); if (mt) { const e = D.exams.find(x => x.id === mt); if (e) { K.theme(); return startStudent(e, false); } }
