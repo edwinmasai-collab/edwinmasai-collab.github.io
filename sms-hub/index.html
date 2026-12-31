@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PARENT SMS HUB</title><meta name="theme-color" content="#0b1230"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#070b1f;--bg2:#0d1433;--card:rgba(16,24,58,.82);--ln:rgba(255,255,255,.12);--tx:#e9f0ff;--mu:#9fb0d6;--pk:#ff4fa3;--bl:#1e90ff;--gr:#22d36b;--ye:#ffd400;--rd:#ff3b5c;--in:rgba(255,255,255,.06);--sh:0 18px 50px rgba(0,0,0,.35)}
+html.light{--bg:#eef2fb;--bg2:#ffffff;--card:rgba(255,255,255,.92);--ln:rgba(10,20,60,.12);--tx:#0d1530;--mu:#56618a;--in:#f4f6fc;--sh:0 10px 30px rgba(20,30,80,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.18),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(34,211,107,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html.light body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.10),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.10),transparent 60%),var(--bg)}
+a{color:var(--bl)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--pk),var(--bl));box-shadow:0 0 26px rgba(255,79,163,.4);flex:none}
+.top h1{margin:0;font-size:19px;letter-spacing:.04em;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .top h1{background:linear-gradient(90deg,#c2185b,#1e40af);-webkit-background-clip:text;background-clip:text}
+.top small{display:block;color:var(--mu);font-size:12px}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(90deg,#ff3b8d,#1e90ff);border-color:transparent;color:#fff}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:var(--sh);position:relative;margin-bottom:14px}
+.card.ac:before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--ye),var(--rd),var(--pk),var(--gr),var(--bl))}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:#2a3a78;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:inherit;line-height:1.2}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.p{background:linear-gradient(90deg,#ff3b8d,#1e90ff)}.btn.g{background:#16a34a}.btn.y{background:#c78a00}.btn.r{background:#d92643}.btn.k{background:#3a4566}.btn.t{background:#0d9488}.btn.o{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.s{padding:7px 10px;font-size:12px;border-radius:10px}.btn.b{width:100%;justify-content:center;padding:13px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:9px;letter-spacing:.02em}
+label.f input,label.f select,label.f textarea,input.i,select.i,textarea.i{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font-size:14.5px;font-family:inherit;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--pk)!important;box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+.nt{color:var(--mu);font-size:13px;line-height:1.55}.er{color:#ff8a9c;font-weight:800;font-size:13px;min-height:16px}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--ln)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background:rgba(30,144,255,.14);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}table.t td{padding:7px 8px;border-top:1px solid var(--ln);vertical-align:middle}
+.bg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(127,127,127,.18)}
+.bg.g{background:rgba(34,211,107,.2);color:#22c55e}.bg.r{background:rgba(255,59,92,.2);color:#ff6b84}.bg.y{background:rgba(255,212,0,.18);color:#d4a900}.bg.b{background:rgba(30,144,255,.2);color:#4ea8ff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kp>div{padding:12px;border-radius:16px;background:var(--in);border:1px solid var(--ln)}.kp b{display:block;font-size:24px}.kp span{font-size:12px;color:var(--mu)}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}
+#kToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#0b1530;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:9999;transition:.3s;border:1px solid var(--pk);max-width:92vw;pointer-events:none}#kToast.on{opacity:1;transform:translate(-50%,0)}
+.kM{position:fixed;inset:0;z-index:9000;background:rgba(3,6,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.kM>.bx{width:min(640px,100%);background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+.kM>.bx.w{width:min(1000px,100%)}
+.kM h3{margin:0 0 12px}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{width:min(420px,100%);text-align:center;padding:26px 22px}
+.lock .lg{width:70px;height:70px;font-size:36px;margin:0 auto 10px;border-radius:22px}
+.lock h1{margin:4px 0;font-size:22px;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:18px;line-height:1.7}
+.foot b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--in);border:1px solid var(--ln);font-size:12.5px;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important;color:#000}.noprint,.top,.tabs,#kToast{display:none!important}.card{box-shadow:none;border:0;background:#fff;padding:0}}
+
+.card h2{font-size:16px;margin:0 0 10px}.card h3{font-size:14px;margin:12px 0 6px}
+.sp2{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);gap:14px;align-items:start}@media(max-width:900px){.sp2{grid-template-columns:1fr}}
+.tpl{display:flex;flex-wrap:wrap;gap:6px}.tpl button{background:var(--in);color:var(--tx);border:1px solid var(--ln);border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}.tpl button.on{background:rgba(14,165,233,.25);border-color:#0ea5e9}
+.ph{display:inline-block;background:rgba(255,212,0,.15);color:var(--ye);border-radius:6px;padding:1px 6px;margin:2px;font-size:12px;font-weight:800;cursor:pointer}
+.bub{background:#dcf8c6;color:#111;border-radius:14px 14px 4px 14px;padding:10px 12px;white-space:pre-wrap;font-size:14px;max-width:420px;margin-left:auto;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.cnt{font-size:12px;color:var(--mu);text-align:right}.rcp{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:3px}.rc{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--in);font-size:13px}.rc b{flex:1}.rc.no{opacity:.45}
+.wz{text-align:center}.wz .bub{margin:12px auto;text-align:left}.prog{height:10px;border-radius:9px;background:var(--in);overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22d36b)}
+.grp{display:flex;flex-wrap:wrap;gap:6px}.grp label{background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer}
+
+</style></head><body>
+<script src="school.js"></script><script>window.APPCFG={"id": "smshub", "name": "PARENT SMS HUB", "icon": "📨", "tagline": "Ujumbe kwa wazazi wote au kwa kidato: matokeo, ada, vikao, likizo — violezo, majina ya kila mzazi, SMS/WhatsApp kwa mpangilio, vikundi na CSV ya bulk SMS"};</script>
+<script>
+/* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
+const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
+const K = (() => {
+  const C = window.APPCFG, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = { get(k, d) { try { const v = localStorage.getItem(C.id + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(C.id + '_' + k, JSON.stringify(v)); } catch (e) { } } };
+  /* IndexedDB: hifadhi kubwa (picha, video, miradi) */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('massai-' + C.id, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('kv', m), s = t.objectStore('kv'), q = f(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const db = { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  const toast = t => { let el = $('#kToast'); if (!el) { el = document.createElement('div'); el.id = 'kToast'; document.body.appendChild(el); } el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 3800); };
+  function modal(html, wide) { const m = document.createElement('div'); m.className = 'kM'; m.innerHTML = `<div class="bx ${wide ? 'w' : ''}">${html}</div>`; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) m.remove(); }); m.close = () => m.remove(); $$('[data-close]', m).forEach(b => b.onclick = () => m.remove()); return m; }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'h' + h; } }
+  const pwKey = () => C.id + '_pwh', DEF = 'Denisia';
+  async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
+  const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
+  function lockScreen(go) {
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+      <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
+      <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
+      ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
+      <p class="nt" style="font-size:12px;margin-top:12px">Nenosiri la mwanzo: <b>Denisia</b> — utaweza kulibadilisha ndani ya mfumo.</p></div>${footer()}</div>`;
+    const go2 = async () => { if (await pwOk($('#kPw').value)) { sessionStorage.setItem(C.id + '_in', '1'); go('admin'); } else $('#kEr').textContent = 'Nenosiri si sahihi. / Wrong password.'; };
+    $('#kGo').onclick = go2; $('#kPw').onkeydown = e => { if (e.key === 'Enter') go2(); }; $('#kPw').focus();
+    if (C.guest) $('#kGuest').onclick = () => go('guest');
+  }
+  function changePw() {
+    const m = modal(`<h3>🔑 Badili nenosiri / Change password</h3><label class="f">Nenosiri la sasa<input id="cp0" type="password"></label><label class="f">Nenosiri jipya (alama 1 au zaidi)<input id="cp1" type="password"></label><label class="f">Rudia nenosiri jipya<input id="cp2" type="password"></label><p class="er" id="cpE"></p><div class="rw"><button class="btn p" id="cpG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+    $('#cpG', m).onclick = async () => { const e = t => $('#cpE', m).textContent = t; if (!(await pwOk($('#cp0', m).value))) return e('Nenosiri la sasa si sahihi.'); const n = $('#cp1', m).value; if (n.length < 1) return e('Andika nenosiri jipya.'); if (n !== $('#cp2', m).value) return e('Manenosiri hayalingani.'); localStorage.setItem(pwKey(), await sha('MASSAI|' + n)); m.close(); toast('Nenosiri limebadilishwa ✔'); };
+  }
+  function theme(t) { if (t) LS.set('theme', t); document.documentElement.classList.toggle('light', LS.get('theme', 'dark') === 'light'); }
+  const lockNow = () => { sessionStorage.removeItem(C.id + '_in'); location.reload(); };
+  function download(name, data, type) { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const readFile = (f, as) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; as === 'text' ? r.readAsText(f) : as === 'buf' ? r.readAsArrayBuffer(f) : r.readAsDataURL(f); });
+  const pick = (accept, multi) => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  async function backup() { const ks = await db.keys(), o = { app: C.id, at: new Date().toISOString(), kv: {} }; for (const k of ks) o.kv[k] = await db.get(k); download(C.id + '-hifadhi-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o)); }
+  async function restore() { const [f] = await pick('.json'); if (!f) return; try { const o = JSON.parse(await readFile(f, 'text')); if (o.app !== C.id) throw new Error('Faili hili si la ' + C.name); if (!confirm('Rudisha data kutoka kwenye faili hili? Data za sasa zitaandikwa juu.')) return; for (const [k, v] of Object.entries(o.kv || {})) await db.set(k, v); toast('Data zimerudishwa ✔'); setTimeout(() => location.reload(), 700); } catch (e) { alert('⚠ ' + e.message); } }
+  const phone = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
+  const fd = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+  const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function start(main) {
+    theme();
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    const go = mode => { document.body.innerHTML = ''; main(mode || 'admin'); };
+    if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
+  }
+  function header(tabs, cur, onTab, extra) {
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+      <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
+      <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
+      ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  function menu() { const m = modal(`<h3>☰ ${esc(C.name)}</h3><div style="display:grid;gap:8px"><button class="btn k b" id="mPw">🔑 Badili nenosiri</button><button class="btn k b" id="mBk">💾 Hifadhi nakala (backup)</button><button class="btn k b" id="mRs">📂 Rudisha nakala (restore)</button><a class="btn k b" href="../">⌂ MASSAI HUB</a><button class="btn r b" id="mLk">🔒 Funga / Toka</button></div>${footer()}`); $('#mPw', m).onclick = () => { m.close(); changePw(); }; $('#mBk', m).onclick = backup; $('#mRs', m).onclick = restore; $('#mLk', m).onclick = lockNow; }
+  /* kusoma data ya programu nyingine ya MASSAI kwenye kifaa hiki (mf. MAHUDHURIO) */
+  async function peer(app, key) { try { const d = await new Promise((res, rej) => { const r = indexedDB.open('massai-' + app, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); return await new Promise((res, rej) => { const t = d.transaction('kv', 'readonly').objectStore('kv').get(key); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); } catch (e) { return null; } }
+  async function students() { const d = await peer('mahud', 'mahud'); if (!d) return null; const out = { s: [], u: [] }; Object.keys(d).forEach(k => { const r = d[k]; if (!r || !r.name || r.del) return; if (k.startsWith('s:')) out.s.push(Object.assign({ id: k.slice(2) }, r)); else if (k.startsWith('u:')) out.u.push(Object.assign({ id: k.slice(2) }, r)); }); return out; }
+  return { peer, students, C, $, $$, esc, LS, db, toast, modal, sha, footer, changePw, theme, lockNow, download, readFile, pick, backup, restore, phone, today, fd, uid, start, header, menu, wa: (p, t) => 'https://wa.me/' + phone(p) + '?text=' + encodeURIComponent(t), sms: (p, t) => 'sms:+' + phone(p) + '?body=' + encodeURIComponent(t) };
+})();
+
+</script>
+<script>
+/* ===== PARENT SMS HUB (c) Edwin Brown Massai 2027 ===== */
+const TPL0 = [
+  ['🗓 Kikao cha wazazi', 'Ndugu {MZAZI}, unaalikwa kwenye kikao cha wazazi tarehe {TAREHE} saa 3:00 asubuhi hapa {SHULE}. Ajenda: maendeleo ya wanafunzi. Karibu sana. - {MKUU}'],
+  ['💰 Ada / michango', 'Ndugu {MZAZI}, tunakukumbusha kulipa mchango wa {KIASI} kwa mwanafunzi {JINA} ({DARASA}) kabla ya tarehe {TAREHE}. Asante. - {SHULE}'],
+  ['📊 Matokeo', 'Ndugu {MZAZI}, matokeo ya {JINA} ({DARASA}): {MAELEZO}. Tafadhali endelea kumhimiza kusoma. - {SHULE}'],
+  ['🏖 Likizo / kufunga shule', 'Ndugu {MZAZI}, shule inafungwa tarehe {TAREHE}. Mwanafunzi {JINA} atarudi shuleni tarehe ............ Tunawatakia likizo njema. - {SHULE}'],
+  ['🚸 Utoro', 'Ndugu {MZAZI}, mwanafunzi {JINA} ({DARASA}) hakufika shuleni leo {LEO}. Tafadhali wasiliana na shule. - {SHULE}'],
+  ['🎓 Mahafali / sherehe', 'Ndugu {MZAZI}, unakaribishwa kwenye mahafali ya {SHULE} tarehe {TAREHE} saa 4:00 asubuhi. Karibu tusherehekee pamoja!'],
+  ['⚠ Taarifa ya dharura', 'TAARIFA: {MAELEZO} - {SHULE}. Kwa maelezo zaidi piga {SIMU}.'],
+  ['🎉 Sikukuu', 'Uongozi wa {SHULE} unakutakia wewe {MZAZI} na familia yako sikukuu njema na yenye baraka!']
+];
+let D = { ppl: [], tpl: TPL0.map(t => t.slice()), log: [], sch: null, sig: 1 }, TAB = 'tm', MSG = { text: TPL0[0][1], vals: { TAREHE: '', KIASI: '', MAELEZO: '' }, grp: ['ALL'], sel: null, csv: null }, Q = '', FC = '';
+const save = () => K.db.set('smshub', D);
+const norm = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '255' + d.slice(1); if (d.length === 9) d = '255' + d; return d.length >= 12 ? d : ''; };
+function render() {
+  document.body.innerHTML = `<div class="wrap">${K.header([['tm', '✉ TUMA UJUMBE'], ['wz', '👪 WAZAZI (' + D.ppl.length + ')'], ['vl', '📝 VIOLEZO'], ['hs', '📜 KUMBUKUMBU (' + D.log.length + ')']], TAB)}<div id="bd"></div>${K.footer()}</div>`;
+  K.$$('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; render(); });
+  ({ tm: vTm, wz: vWz, vl: vVl, hs: vHs })[TAB]();
+}
+const groups = () => { const g = {}; D.ppl.forEach(p => { const k = p.cls || 'BILA DARASA'; g[k] = (g[k] || 0) + 1; }); return g; };
+function recips() { if (MSG.csv) return MSG.csv.rows; let L = D.ppl.filter(p => MSG.grp.includes('ALL') || MSG.grp.includes(p.cls || 'BILA DARASA')); if (MSG.sel) L = L.filter(p => MSG.sel.has(p.id)); const seen = new Set(); if (MSG.one) L = L.filter(p => { const n = norm(p.phone); if (!n || seen.has(n)) return false; seen.add(n); return true; }); return L; }
+function fill(t, p) { const s = SCH(), v = Object.assign({}, MSG.vals, p.extra || {}); return String(t).replace(/\{(\w+)\}/g, (m, k) => { k = k.toUpperCase(); const map = { JINA: p.name, MZAZI: p.parent || 'mzazi', DARASA: p.cls, SHULE: s.name, MKUU: s.head + ', ' + s.title, SIMU: s.phone, LEO: fdt(todayISO()), TAREHE: v.TAREHE ? fdt(v.TAREHE) : '' }; const r = map[k] != null && map[k] !== '' ? map[k] : v[k]; return r != null && r !== '' ? r : m; }); }
+const parts = t => { const gsm = /^[\x20-\x7E\n\r£¥èéùìòÇØøÅå_ÆæßÉ¡ÄÖÑÜ§¿äöñüà€]*$/.test(t), n = t.length; return gsm ? (n <= 160 ? 1 : Math.ceil(n / 153)) : (n <= 70 ? 1 : Math.ceil(n / 67)); };
+/* ================= TUMA ================= */
+function vTm() {
+  const g = groups(), R = recips(), withPh = R.filter(p => norm(p.phone)), ex = R[0] || { name: 'NEEMA JOHN', parent: 'Bw. John', cls: 'FORM II' }, prev = fill(MSG.text, ex), phs = [...new Set((MSG.text.match(/\{(\w+)\}/g) || []).map(x => x.slice(1, -1).toUpperCase()))].filter(k => ['TAREHE', 'KIASI', 'MAELEZO'].includes(k) || (MSG.csv && MSG.csv.cols.includes(k)) || !['JINA', 'MZAZI', 'DARASA', 'SHULE', 'MKUU', 'SIMU', 'LEO'].includes(k));
+  K.$('#bd').innerHTML = `<div class="sp2"><div class="card ac"><h2>1️⃣ Ujumbe</h2><div class="tpl">${D.tpl.map((t, i) => `<button data-t="${i}" class="${MSG.text === t[1] ? 'on' : ''}">${HE(t[0])}</button>`).join('')}</div>
+    <textarea class="i" rows="6" id="mt" style="margin-top:10px">${HE(MSG.text)}</textarea><div class="cnt" id="mc"></div>
+    <div>Bofya kuweka: ${['JINA', 'MZAZI', 'DARASA', 'SHULE', 'TAREHE', 'KIASI', 'MAELEZO', 'MKUU', 'LEO'].concat(MSG.csv ? MSG.csv.cols.filter(c => !['JINA', 'MZAZI', 'DARASA', 'SIMU'].includes(c)) : []).map(k => `<span class="ph" data-ph="${k}">{${k}}</span>`).join('')}</div>
+    ${phs.length ? `<div class="g3" style="margin-top:8px">${phs.filter(k => !(MSG.csv && MSG.csv.cols.includes(k))).map(k => `<label class="f">${k}<input data-v="${k}" ${k === 'TAREHE' ? 'type="date"' : ''} value="${HE(MSG.vals[k] || '')}"></label>`).join('')}</div>` : ''}
+    <h3>Mfano (kwa ${HE(ex.name)})</h3><div class="bub" id="pv">${HE(prev)}</div></div>
+  <div class="card ac"><h2>2️⃣ Wapokeaji</h2>${MSG.csv ? `<p class="nt">📄 Unatumia orodha ya CSV: <b>${HE(MSG.csv.name)}</b> (${MSG.csv.rows.length}) — kila mstari na taarifa zake (mf. matokeo ya kila mwanafunzi).</p><button class="btn o s" id="cx">✕ acha CSV, tumia wazazi</button>` : `<div class="grp"><label><input type="checkbox" data-g="ALL" ${MSG.grp.includes('ALL') ? 'checked' : ''}> WOTE (${D.ppl.length})</label>${Object.entries(g).map(([k, v]) => `<label><input type="checkbox" data-g="${HE(k)}" ${MSG.grp.includes(k) ? 'checked' : ''}> ${HE(k)} (${v})</label>`).join('')}</div><label class="chip" style="margin-top:8px"><input type="checkbox" id="one" ${MSG.one ? 'checked' : ''}> Ujumbe mmoja kwa kila namba (wazazi wenye watoto wengi)</label>`}
+    <div class="rw" style="margin:8px 0"><button class="btn k s" id="mm">📄 MAIL-MERGE KUTOKA CSV</button><button class="btn k s" id="ch">☑ CHAGUA MMOJA MMOJA</button></div>
+    <p><b>${R.length}</b> wapokeaji • <b>${withPh.length}</b> wana simu sahihi • SMS ${withPh.length * parts(prev)} (sehemu ${parts(prev)} kila ujumbe)</p>
+    <h2 style="margin-top:12px">3️⃣ Tuma</h2><div class="rw"><button class="btn g" id="sS" ${withPh.length ? '' : 'disabled'}>📱 SMS MMOJA MMOJA</button><button class="btn t" id="sW" ${withPh.length ? '' : 'disabled'}>💬 WHATSAPP MMOJA MMOJA</button></div>
+    <div class="rw" style="margin-top:6px"><button class="btn k s" id="sG" ${withPh.length ? '' : 'disabled'}>👥 SMS YA KIKUNDI (namba 20 kwa mara)</button><button class="btn k s" id="sC" ${withPh.length ? '' : 'disabled'}>⬇ CSV YA BULK SMS</button><button class="btn k s" id="sN">📋 NAKILI NAMBA</button></div>
+    <p class="nt">📱/💬 hufungua programu ya SMS au WhatsApp ya simu yako kwa kila mzazi, ujumbe ukiwa tayari — wewe unabonyeza "Tuma". 👥 Kikundi kinatumia ujumbe mmoja bila majina binafsi. ⬇ CSV unaipakia kwa kampuni ya bulk SMS (mf. Beem, NextSMS) kutuma kwa wote mara moja.</p></div></div>`;
+  const ta = K.$('#mt'), upd = () => { MSG.text = ta.value; const p = fill(MSG.text, ex); K.$('#pv').textContent = p; K.$('#mc').textContent = `herufi ${p.length} • SMS ${parts(p)}` + (parts(p) > Math.ceil(p.length / 153) ? ' (herufi maalum kama — “ ” au emoji zinaongeza idadi ya SMS)' : ''); }; ta.oninput = upd; upd(); ta.onchange = () => vTm();
+  K.$$('[data-t]').forEach(b => b.onclick = () => { MSG.text = D.tpl[+b.dataset.t][1]; vTm(); });
+  K.$$('[data-ph]').forEach(b => b.onclick = () => { const s = ta.selectionStart || ta.value.length; ta.value = ta.value.slice(0, s) + '{' + b.dataset.ph + '}' + ta.value.slice(ta.selectionEnd || s); MSG.text = ta.value; vTm(); });
+  K.$$('[data-v]').forEach(i => i.oninput = () => { MSG.vals[i.dataset.v] = i.value; K.$('#pv').textContent = fill(MSG.text, ex); });
+  K.$$('[data-g]').forEach(c => c.onchange = () => { const k = c.dataset.g; if (k === 'ALL') MSG.grp = c.checked ? ['ALL'] : []; else { MSG.grp = MSG.grp.filter(x => x !== 'ALL' && x !== k); if (c.checked) MSG.grp.push(k); } MSG.sel = null; vTm(); });
+  if (K.$('#one')) K.$('#one').onchange = e => { MSG.one = e.target.checked; vTm(); };
+  if (K.$('#cx')) K.$('#cx').onclick = () => { MSG.csv = null; vTm(); };
+  K.$('#mm').onclick = mergeDlg; K.$('#ch').onclick = pickDlg;
+  K.$('#sS').onclick = () => wizard('sms'); K.$('#sW').onclick = () => wizard('wa');
+  K.$('#sG').onclick = groupSend; K.$('#sC').onclick = () => { const L = recips().filter(p => norm(p.phone)); csvDl('bulk_sms_' + todayISO() + '.csv', [['phone', 'message', 'name']].concat(L.map(p => ['+' + norm(p.phone), fill(MSG.text, p), p.name]))); logIt('csv', L.length); };
+  K.$('#sN').onclick = () => { const L = [...new Set(recips().map(p => norm(p.phone)).filter(Boolean))].map(n => '+' + n).join(', '); navigator.clipboard && navigator.clipboard.writeText(L); K.toast('Namba ' + L.split(',').length + ' zimenakiliwa'); };
+}
+function logIt(how, n, extra) { D.log.unshift({ at: Date.now(), how, n, text: MSG.text.slice(0, 400), grp: MSG.csv ? 'CSV: ' + MSG.csv.name : MSG.grp.join(', '), extra }); D.log = D.log.slice(0, 500); save(); }
+function wizard(how) {
+  const L = recips().filter(p => norm(p.phone)); let i = 0; const done = [];
+  const m = K.modal(`<div class="wz" id="wz"></div>`);
+  const show = () => { if (i >= L.length) { K.$('#wz', m).innerHTML = `<h3>✔ Umemaliza!</h3><p>Ujumbe umeandaliwa kwa wazazi <b>${done.length}</b> kati ya ${L.length}.</p><button class="btn p" data-close>FUNGA</button>`; logIt(how, done.length); return; }
+    const p = L[i], t = fill(MSG.text, p), url = how === 'wa' ? K.wa(p.phone, t) : K.sms(p.phone, t);
+    K.$('#wz', m).innerHTML = `<h3>${how === 'wa' ? '💬 WhatsApp' : '📱 SMS'} — ${i + 1} / ${L.length}</h3><div class="prog"><i style="width:${100 * i / L.length}%"></i></div><p style="margin:12px 0 0"><b>${HE(p.parent || p.name)}</b><br><small class="nt">${HE(p.name)} • ${HE(p.cls || '')} • +${norm(p.phone)}</small></p><div class="bub">${HE(t)}</div>
+      <div class="rw" style="justify-content:center"><a class="btn g" id="go" href="${url}" target="_blank">${how === 'wa' ? '💬 FUNGUA WHATSAPP' : '📱 FUNGUA SMS'}</a><button class="btn k" id="sk">RUKA ⟶</button><button class="btn o" id="st">SIMAMA</button></div><p class="nt">Baada ya kutuma, rudi hapa — inaenda kwa anayefuata yenyewe.</p>`;
+    K.$('#go', m).onclick = () => { done.push(p.id); setTimeout(() => { i++; show(); }, 700); }; K.$('#sk', m).onclick = () => { i++; show(); }; K.$('#st', m).onclick = () => { i = L.length; show(); }; };
+  show();
+}
+function groupSend() { const L = [...new Set(recips().map(p => norm(p.phone)).filter(Boolean))], t = fill(MSG.text, { name: '', parent: 'mzazi', cls: '' }).replace(/\{\w+\}/g, ''), G = []; for (let k = 0; k < L.length; k += 20) G.push(L.slice(k, k + 20));
+  const m = K.modal(`<h3>👥 SMS ya kikundi</h3><p class="nt">Ujumbe mmoja kwa wote (majina binafsi yameondolewa). Kila kitufe kinafungua SMS kwa namba hadi 20. Inafanya kazi vizuri kwenye simu za Android.</p><div class="bub" style="margin:0 0 10px">${HE(t)}</div><div class="rw">${G.map((g, k) => `<a class="btn g s" href="sms:${g.map(n => '+' + n).join(',')}?body=${encodeURIComponent(t)}" target="_blank">📱 KIKUNDI ${k + 1} (${g.length})</a>`).join('')}</div><div class="rw" style="margin-top:10px"><button class="btn o" data-close>FUNGA</button></div>`); K.$$('a', m).forEach(a => a.addEventListener('click', () => a.style.opacity = .5)); logIt('kikundi', L.length); }
+function pickDlg() { const L = D.ppl.filter(p => MSG.grp.includes('ALL') || MSG.grp.includes(p.cls || 'BILA DARASA')), sel = new Set(MSG.sel || L.map(p => p.id));
+  const m = K.modal(`<h3>☑ Chagua wapokeaji</h3><input class="i" id="pq" placeholder="🔍 tafuta"><div class="rw" style="margin:6px 0"><button class="btn o s" id="pa">wote</button><button class="btn o s" id="pn">hakuna</button></div><div class="rcp">${L.map(p => `<label class="rc ${norm(p.phone) ? '' : 'no'}" data-n="${HE((p.name + ' ' + p.parent).toUpperCase())}"><input type="checkbox" data-id="${p.id}" ${sel.has(p.id) ? 'checked' : ''}><b>${HE(p.name)}</b><span>${HE(p.cls || '')}</span><small>${HE(p.phone || 'hakuna simu')}</small></label>`).join('')}</div><div class="rw" style="margin-top:10px"><button class="btn p" id="pg">✔ SAWA</button></div>`, true);
+  K.$('#pq', m).oninput = e => { const q = e.target.value.toUpperCase(); K.$$('.rc', m).forEach(r => r.style.display = r.dataset.n.includes(q) ? '' : 'none'); };
+  K.$('#pa', m).onclick = () => K.$$('[data-id]', m).forEach(c => c.checked = true); K.$('#pn', m).onclick = () => K.$$('[data-id]', m).forEach(c => c.checked = false);
+  K.$('#pg', m).onclick = () => { MSG.sel = new Set(K.$$('[data-id]', m).filter(c => c.checked).map(c => c.dataset.id)); m.close(); vTm(); }; }
+async function mergeDlg() { const [f] = await K.pick('.csv,.txt'); if (!f) return; const R = parseCSV(await K.readFile(f, 'text')); if (R.length < 2) return K.toast('CSV haina data');
+  const H = R[0].map(h => h.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '')), ix = k => H.findIndex(h => k.some(x => h.includes(x)));
+  const iP = ix(['SIMU', 'PHONE', 'NAMBA_YA_SIMU', 'MOBILE']), iN = ix(['JINA', 'NAME', 'MWANAFUNZI']), iM = ix(['MZAZI', 'PARENT', 'MLEZI']), iC = ix(['DARASA', 'CLASS', 'KIDATO']);
+  if (iP < 0) return alert('CSV lazima iwe na safu ya SIMU (au PHONE). Safu nyingine (mf. WASTANI, DARAJA, NAFASI, DENI) zinakuwa {VISHIKA NAFASI} kwenye ujumbe.');
+  const rows = R.slice(1).map((r, k) => { const extra = {}; H.forEach((h, j) => extra[h] = r[j] || ''); return { id: 'c' + k, phone: r[iP], name: iN >= 0 ? r[iN] : '', parent: iM >= 0 ? r[iM] : '', cls: iC >= 0 ? r[iC] : '', extra }; });
+  MSG.csv = { name: f.name, rows, cols: H }; K.toast(`📄 Mistari ${rows.length} • safu: ${H.join(', ')}`); vTm(); }
+/* ================= WAZAZI ================= */
+function vWz() {
+  const L = D.ppl.filter(p => (!FC || p.cls === FC) && (!Q || (p.name + ' ' + p.parent + ' ' + p.phone).toUpperCase().includes(Q.toUpperCase()))).sort((a, b) => (a.cls || '').localeCompare(b.cls || '') || a.name.localeCompare(b.name));
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw" style="margin-bottom:10px"><button class="btn g s" id="ad">＋ MZAZI</button><button class="btn p s" id="mh">📥 KUTOKA MAHUDHURIO</button><button class="btn k s" id="ic">📂 CSV</button><button class="btn k s" id="xc">⬇ CSV</button><span style="flex:1"></span><input class="i" id="q" placeholder="🔍 tafuta" value="${HE(Q)}" style="width:200px;margin:0"><select class="i" id="fc" style="width:auto;margin:0"><option value="">Yote</option>${Object.keys(groups()).map(c => `<option ${c === FC ? 'selected' : ''}>${HE(c)}</option>`).join('')}</select></div>
+  <p class="nt">Wenye simu sahihi: <b>${D.ppl.filter(p => norm(p.phone)).length}</b> / ${D.ppl.length}. CSV: Jina la mwanafunzi, Darasa, Mzazi, Simu.</p>
+  ${L.length ? `<div class="tw"><table class="t"><thead><tr><th>Mwanafunzi</th><th>Darasa</th><th>Mzazi/Mlezi</th><th>Simu</th><th></th></tr></thead><tbody>${L.map(p => `<tr><td><b>${HE(p.name)}</b></td><td>${HE(p.cls || '')}</td><td>${HE(p.parent || '')}</td><td>${norm(p.phone) ? HE(p.phone) : `<span class="er">${HE(p.phone || 'hakuna')}</span>`}</td><td><button class="btn o s" data-e="${p.id}">✎</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Hakuna wazazi. Ingiza kutoka MAHUDHURIO au CSV.</div>'}</div>`;
+  K.$('#q').oninput = e => { Q = e.target.value; clearTimeout(vWz.t); vWz.t = setTimeout(() => { vWz(); const q = K.$('#q'); q.focus(); q.setSelectionRange(99, 99); }, 300); }; K.$('#fc').onchange = e => { FC = e.target.value; vWz(); };
+  K.$('#ad').onclick = () => pDlg(); K.$$('[data-e]').forEach(b => b.onclick = () => pDlg(D.ppl.find(p => p.id === b.dataset.e)));
+  K.$('#mh').onclick = () => fromMahud('s', rows => { let a = 0, u = 0; rows.forEach(r => { const ex = D.ppl.find(x => x.mid === r.id); const o = { name: String(r.name).toUpperCase(), cls: r.cls || '', parent: r.parent || '', phone: r.phone || '', mid: r.id }; if (ex) { Object.assign(ex, o); u++; } else { D.ppl.push(Object.assign({ id: K.uid('P') }, o)); a++; } }); save(); render(); K.toast(`📥 Wapya ${a} • waliosasishwa ${u}`); });
+  K.$('#ic').onclick = async () => { const [f] = await K.pick('.csv,.txt'); if (!f) return; let a = 0; parseCSV(await K.readFile(f, 'text')).forEach(r => { if (!r[0] || /^jina/i.test(r[0])) return; D.ppl.push({ id: K.uid('P'), name: r[0].toUpperCase(), cls: (r[1] || '').toUpperCase(), parent: r[2] || '', phone: r[3] || '' }); a++; }); save(); render(); K.toast(a + ' wameongezwa'); };
+  K.$('#xc').onclick = () => csvDl('wazazi.csv', [['Mwanafunzi', 'Darasa', 'Mzazi', 'Simu']].concat(D.ppl.map(p => [p.name, p.cls, p.parent, p.phone])));
+}
+function pDlg(p) { const n = !p; p = p || { id: K.uid('P'), name: '', cls: FC || CLASSES[0], parent: '', phone: '' };
+  const m = K.modal(`<h3>${n ? '＋ Mzazi' : '✎ Hariri'}</h3><label class="f">Jina la mwanafunzi<input id="a1" value="${HE(p.name)}"></label><label class="f">Darasa<input id="a2" value="${HE(p.cls)}" list="cl"><datalist id="cl">${CLASSES.map(c => `<option>${c}</option>`).join('')}</datalist></label><label class="f">Mzazi/Mlezi<input id="a3" value="${HE(p.parent)}"></label><label class="f">Simu<input id="a4" value="${HE(p.phone)}" placeholder="0755 123 456"></label><div class="rw"><button class="btn p" id="ag">💾 HIFADHI</button>${n ? '' : '<button class="btn r" id="ax">✕ FUTA</button>'}<button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#ag', m).onclick = () => { Object.assign(p, { name: K.$('#a1', m).value.trim().toUpperCase(), cls: K.$('#a2', m).value.trim().toUpperCase(), parent: K.$('#a3', m).value.trim(), phone: K.$('#a4', m).value.trim() }); if (!p.name) return; if (n) D.ppl.push(p); save(); m.close(); render(); };
+  if (K.$('#ax', m)) K.$('#ax', m).onclick = () => { D.ppl = D.ppl.filter(x => x !== p); save(); m.close(); render(); }; }
+/* ================= VIOLEZO ================= */
+function vVl() { K.$('#bd').innerHTML = `<div class="card ac"><div class="rw"><h2 style="margin:0;flex:1">📝 Violezo vya ujumbe</h2><button class="btn g s" id="ad">＋ KIOLEZO</button><button class="btn o s" id="rs">rudisha vya mwanzo</button><button class="btn k s" id="sc">🏫 TAARIFA ZA SHULE</button></div><p class="nt">Vishika nafasi: {JINA} {MZAZI} {DARASA} {SHULE} {TAREHE} {KIASI} {MAELEZO} {MKUU} {SIMU} {LEO} — vinabadilishwa kwa kila mzazi.</p>
+  ${D.tpl.map((t, i) => `<div class="card" style="margin:8px 0;padding:10px"><div class="rw"><input class="i" data-n="${i}" value="${HE(t[0])}" style="flex:1;margin:0;font-weight:800"><button class="btn o s" data-x="${i}">✕</button></div><textarea class="i" rows="3" data-b="${i}">${HE(t[1])}</textarea></div>`).join('')}</div>`;
+  K.$$('[data-n]').forEach(i => i.oninput = () => { D.tpl[+i.dataset.n][0] = i.value; save(); }); K.$$('[data-b]').forEach(i => i.oninput = () => { D.tpl[+i.dataset.b][1] = i.value; save(); });
+  K.$$('[data-x]').forEach(b => b.onclick = () => { D.tpl.splice(+b.dataset.x, 1); save(); vVl(); }); K.$('#ad').onclick = () => { D.tpl.push(['Kiolezo kipya', 'Ndugu {MZAZI}, ... — {SHULE}']); save(); vVl(); };
+  K.$('#rs').onclick = () => { if (confirm('Rudisha violezo vya mwanzo?')) { D.tpl = TPL0.map(t => t.slice()); save(); vVl(); } }; K.$('#sc').onclick = () => schoolDlg(vVl); }
+/* ================= KUMBUKUMBU ================= */
+function vHs() { const H = { sms: '📱 SMS', wa: '💬 WhatsApp', kikundi: '👥 Kikundi', csv: '⬇ CSV bulk' };
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw"><h2 style="margin:0;flex:1">📜 Ujumbe uliotumwa</h2>${D.log.length ? '<button class="btn k s" id="xc">⬇ CSV</button>' : ''}</div>${D.log.length ? `<div class="tw" style="margin-top:8px"><table class="t"><thead><tr><th>Tarehe</th><th>Njia</th><th>Wapokeaji</th><th>Kundi</th><th>Ujumbe</th></tr></thead><tbody>${D.log.map(l => `<tr><td>${new Date(l.at).toLocaleString('sw-TZ', { dateStyle: 'short', timeStyle: 'short' })}</td><td>${H[l.how] || l.how}</td><td><b>${l.n}</b></td><td>${HE(l.grp)}</td><td style="font-size:12px">${HE(l.text)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Bado hakuna ujumbe uliotumwa.</div>'}</div>`;
+  if (K.$('#xc')) K.$('#xc').onclick = () => csvDl('kumbukumbu_sms.csv', [['Tarehe', 'Njia', 'Wapokeaji', 'Kundi', 'Ujumbe']].concat(D.log.map(l => [new Date(l.at).toISOString(), l.how, l.n, l.grp, l.text]))); }
+(async () => { const s = await K.db.get('smshub').catch(() => null); if (s) D = Object.assign(D, s); MSG.text = D.tpl[0] ? D.tpl[0][1] : ''; K.start(() => render()); })();
+</script>
+
+</body></html>
