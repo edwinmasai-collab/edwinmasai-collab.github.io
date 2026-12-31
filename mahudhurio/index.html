@@ -62,9 +62,10 @@ table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background
 .bars{display:flex;align-items:flex-end;gap:8px;height:140px;padding:8px 4px}.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}.bars i{width:100%;max-width:44px;border-radius:8px 8px 0 0;background:linear-gradient(#22d36b,#16a34a)}.bars span{font-size:11px;color:var(--mu)}.bars b{font-size:11px}
 .reg{border-collapse:collapse;font-size:10.5px;width:100%}.reg th,.reg td{border:1px solid #888;padding:2px 3px;text-align:center}.reg td.n{text-align:left;white-space:nowrap}
 .rec{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--ln)}.rec.done{opacity:.5}
+.lock .card{text-align:center}.top .chip{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 </style></head><body>
-<script>window.APPCFG={"id": "mahud", "name": "MAHUDHURIO + SMS KWA WAZAZI", "icon": "🗓️", "tagline": "Mahudhurio ya wanafunzi kila siku, ripoti za utoro na ujumbe kwa wazazi"};</script>
+<script src="qrcode.js"></script><script>window.APPCFG={"id": "mahud", "name": "MAHUDHURIO + SMS KWA WAZAZI", "icon": "🗓️", "tagline": "Mahudhurio ya wanafunzi na walimu • vituo online • QR • takwimu za serikali • SMS kwa wazazi"};</script>
 <script>
 /* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
 const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
@@ -84,7 +85,7 @@ const K = (() => {
   async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
   const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
   function lockScreen(go) {
-    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg">${C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
       <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
       <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
       ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
@@ -115,7 +116,7 @@ const K = (() => {
     if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
   }
   function header(tabs, cur, onTab, extra) {
-    return `<div class="top noprint"><div class="lg">${C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
       <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
       <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
       ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
@@ -126,151 +127,534 @@ const K = (() => {
 
 </script>
 <script>
-/* ======================= MAHUDHURIO + SMS HUB ======================= */
-let D = { cfg: { school: 'SHULE YA SEKONDARI MWAMAGEMBE', head: 'EDWIN BROWN MASSAI', phone: '+255 762 083 408', chronic: 3 }, classes: [], students: [], att: {}, tpl: [], log: [] };
-let TAB = 'at', DAY = K.today(), CLS = '', R0 = '', R1 = '';
-const save = () => K.db.set('mahud', D);
-const ST = { P: ['Yupo', 'P', '#16a34a'], A: ['Hayupo', 'A', '#d92643'], L: ['Amechelewa', 'L', '#d97706'], E: ['Ruhusa', 'E', '#2563eb'] };
+/* ======================= MAHUDHURIO + SMS v2 (vituo, online, QR, walimu) ======================= */
+const SRV0 = 'https://massai-mahudhurio.edwinmasai.workers.dev';
+let R = {}, PEND = {}, VER = 0, S = {}, TAB = 'dash', DAY = K.today(), CLS = '', R0 = '', R1 = '', SYNCING = 0, SYNC_ERR = '';
+const DEFCFG = { school: 'SHULE YA SEKONDARI MWAMAGEMBE', head: 'EDWIN BROWN MASSAI', phone: '+255 762 083 408', chronic: 3, lateS: '07:30', lateT: '07:30', auth: 'OFISI YA WAZIRI MKUU, TAWALA ZA MIKOA NA SERIKALI ZA MITAA', council: 'HALMASHAURI YA WILAYA YA ITIGI', addr: 'S.L.P 70, ITIGI – MANYONI, SINGIDA', logo: '' };
+const ST = { P: ['Yupo', '#16a34a'], A: ['Hayupo', '#d92643'], L: ['Amechelewa', '#d97706'], E: ['Ruhusa', '#2563eb'] };
+const TS = { P: ['Amefika', '#16a34a'], L: ['Amechelewa', '#d97706'], A: ['Hayupo', '#d92643'], R: ['Ruhusa', '#2563eb'], S: ['Safari ya kikazi', '#7c3aed'], M: ['Mgonjwa', '#0891b2'] };
+const ROLES = { teacher: 'Mwalimu', admin: 'Msimamizi / Mkuu', staff: 'Mtumishi (si mwalimu)' };
 const DEFTPL = [
   ['Utoro wa leo', 'Habari {MZAZI}. Mwanafunzi {JINA} wa {DARASA} hajafika shuleni leo {TAREHE}. Tafadhali wasiliana na shule. — {SHULE}'],
   ['Utoro wa siku nyingi', 'Habari {MZAZI}. Mwanafunzi {JINA} wa {DARASA} hajafika shuleni kwa siku {SIKU} mfululizo. Tafadhali fika shuleni au wasiliana nasi haraka. — {SHULE}'],
+  ['Amechelewa', 'Habari {MZAZI}. Mwanafunzi {JINA} wa {DARASA} amechelewa kufika shuleni leo {TAREHE}. Tafadhali msaidie kuwahi. — {SHULE}'],
   ['Kikao cha wazazi', 'Habari {MZAZI}. Unakaribishwa kwenye kikao cha wazazi tarehe ____ saa ____ hapa shuleni. Kuhudhuria ni muhimu. — {SHULE}'],
   ['Matokeo', 'Habari {MZAZI}. Matokeo ya mtihani wa {JINA} ({DARASA}) yametoka. Karibu shuleni kuyaona na kuzungumza na walimu. — {SHULE}'],
   ['Ada / michango', 'Habari {MZAZI}. Tunakukumbusha kukamilisha michango ya {JINA} ({DARASA}) kabla ya tarehe ____. Ahsante. — {SHULE}'],
   ['Kufunga shule', 'Habari {MZAZI}. Shule itafungwa tarehe ____ na kufunguliwa tarehe ____. Mwanafunzi {JINA} arudi akiwa amejiandaa. — {SHULE}'],
   ['Pongezi', 'Habari {MZAZI}. Tunampongeza {JINA} ({DARASA}) kwa mahudhurio na nidhamu nzuri. Endelea kumtia moyo. — {SHULE}']];
-const cname = id => (D.classes.find(c => c.id === id) || {}).name || '—';
-const stuOf = cls => D.students.filter(s => s.cls === cls).sort((a, b) => a.name.localeCompare(b.name));
-const mk = (d, s) => ((D.att[d] || {})[s.cls] || {})[s.id] || '';
+/* ---------- hifadhi ya rekodi (kila kitu ni ufunguo: c:, s:, u:, a:DARASA:TAREHE, t:TAREHE, cfg, tpl) ---------- */
+const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
+function mergeIn(a, b) { const o = isObj(a) ? Object.assign({}, a) : {}; for (const [k, v] of Object.entries(b || {})) { if (v === null) delete o[k]; else if (isObj(v) && isObj(o[k])) o[k] = mergeIn(o[k], v); else o[k] = v; } return o; }
+function mergeKeep(a, b) { const o = isObj(a) ? Object.assign({}, a) : {}; for (const [k, v] of Object.entries(b || {})) o[k] = isObj(v) && isObj(o[k]) ? mergeKeep(o[k], v) : v; return o; }
+let svT, syT; const saveSoon = () => { clearTimeout(svT); svT = setTimeout(() => { K.db.set('R', R); K.db.set('PEND', PEND); }, 300); };
+const touch = () => { VER++; MEMO = {}; saveSoon(); if (S.mode === 'online') { clearTimeout(syT); syT = setTimeout(sync, 1500); } badge(); };
+function put(k, v) { R[k] = v; PEND[k] = { m: 0 }; touch(); }
+function patch(k, o) { R[k] = mergeIn(R[k], o); const p = PEND[k]; if (p && p.m) p.v = mergeKeep(p.v, o); else if (!p) PEND[k] = { m: 1, v: o }; touch(); }
+const del = k => put(k, { _del: 1, at: Date.now() });
+let MEMO = {};
+const memo = (k, f) => MEMO[k] || (MEMO[k] = f());
+const recs = pre => Object.keys(R).filter(k => k.startsWith(pre) && isObj(R[k]) && !R[k]._del).map(k => Object.assign({}, R[k], { id: k.slice(pre.length) }));
+const CFG = () => Object.assign({}, DEFCFG, R.cfg || {});
+const ORD = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, KWANZA: 1, PILI: 2, TATU: 3, NNE: 4, TANO: 5, SITA: 6, SABA: 7 };
+const ckey = n => { const w = String(n).toUpperCase().split(/\s+/), i = w.findIndex(x => ORD[x] || /^\d+$/.test(x)); return i < 0 ? [99, String(n)] : [ORD[w[i]] || +w[i], w.slice(0, i).join(' ') + ' ' + w.slice(i + 1).join(' ')]; };
+const classes = () => memo('c', () => recs('c:').sort((a, b) => { const x = ckey(a.name), y = ckey(b.name); return x[0] - y[0] || x[1].localeCompare(y[1]); }));
+const students = () => memo('s', () => recs('s:').sort((a, b) => String(a.name).localeCompare(String(b.name))));
+const users = () => memo('u', () => recs('u:').sort((a, b) => String(a.name).localeCompare(String(b.name))));
+const cname = id => (classes().find(c => c.id === id) || {}).name || '—';
+const ME = () => S.mode === 'online' && S.uid && S.uid !== 'ADMIN' ? (users().find(u => u.id === S.uid) || null) : null;
+const isAdmin = () => S.mode !== 'online' || S.role === 'admin';
+const myCls = () => { if (isAdmin()) return classes(); const m = ME(), L = (m && m.classes) || []; return L.includes('*') ? classes() : classes().filter(c => L.includes(c.id)); };
+const canGate = () => isAdmin() || !!(ME() || {}).gate;
+const stuOf = cls => students().filter(s => s.cls === cls);
+const myStu = () => { const C = new Set(myCls().map(c => c.id)); return students().filter(s => C.has(s.cls)); };
+const stv = x => typeof x === 'string' ? x : (x && x.s) || '';
+const attOf = (cls, d) => R['a:' + cls + ':' + d] || {};
+const mk = (d, s) => stv(attOf(s.cls, d)[s.id]);
+const tAtt = d => R['t:' + d] || {};
+const tmk = (d, u) => (tAtt(d)[u.id] || {}).s || '';
+const nowHM = () => new Date().toTimeString().slice(0, 5);
 const days = (a, b) => { const o = []; let d = new Date(a + 'T12:00:00'); const e = new Date(b + 'T12:00:00'); while (d <= e) { const w = d.getDay(); if (w && w !== 6) o.push(d.toISOString().slice(0, 10)); d.setDate(d.getDate() + 1); } return o; };
 const shift = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
 const dn = d => ['Jpi', 'Jtt', 'Jnn', 'Jtn', 'Alh', 'Iju', 'Jmo'][new Date(d + 'T12:00:00').getDay()];
-function streak(s, upto) { let n = 0, d = upto; for (let k = 0; k < 60; k++) { const w = new Date(d + 'T12:00:00').getDay(); if (w && w !== 6) { const v = mk(d, s); if (v === 'A') n++; else if (v) break; else if (k > 0 && !(D.att[d] && D.att[d][s.cls])) { /* siku bila rejista: ruka */ } else break; } d = shift(d, -1); } return n; }
-function render() {
-  document.body.innerHTML = `<div class="wrap">${K.header([['at', '📋 MAHUDHURIO'], ['st', '👥 WANAFUNZI'], ['rp', '📊 RIPOTI'], ['sms', '📨 SMS KWA WAZAZI'], ['set', '⚙ MIPANGILIO']], TAB)}<div id="bd"></div>${K.footer()}</div>`;
-  K.$$('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; render(); });
-  if (!D.classes.length && TAB !== 'set') TAB = 'st';
-  K.$$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB));
-  ({ at: vAt, st: vSt, rp: vRp, sms: vSms, set: vSet })[TAB]();
+const hadReg = (cls, d) => !!R['a:' + cls + ':' + d] && Object.keys(R['a:' + cls + ':' + d]).length > 0;
+function streak(s, upto) { let n = 0, d = upto; for (let k = 0; k < 60; k++) { const w = new Date(d + 'T12:00:00').getDay(); if (w && w !== 6) { const v = mk(d, s); if (v === 'A') n++; else if (v) break; else if (!hadReg(s.cls, d)) { if (k > 0) { d = shift(d, -1); continue; } } else break; } d = shift(d, -1); } return n; }
+function tstreak(u, upto) { let n = 0, d = upto; for (let k = 0; k < 60; k++) { const w = new Date(d + 'T12:00:00').getDay(); if (w && w !== 6) { const v = tmk(d, u); if (v === 'A') n++; else if (v) break; else if (k > 0 && !Object.keys(tAtt(d)).length) { d = shift(d, -1); continue; } else break; } d = shift(d, -1); } return n; }
+/* ---------- seva ---------- */
+const srv = () => (S.srv || LSg('mahud_srv') || SRV0).replace(/\/+$/, '');
+function LSg(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+const LSs = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const saveS = () => LSs('mahud_sess', S);
+async function api(path, body, base) { const r = await fetch((base || srv()) + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }); let j = {}; try { j = await r.json(); } catch (e) { j = { ok: 0, err: 'Seva imejibu ' + r.status }; } return j; }
+function badge() { const b = K.$('#syB'); if (!b) return; const n = Object.keys(PEND).length; if (S.mode !== 'online') { b.innerHTML = '📴 Kifaa hiki tu'; b.className = 'btn o s'; return; } b.className = 'btn s ' + (SYNC_ERR ? 'r' : n ? 'y' : 'g'); b.innerHTML = SYNCING ? '⏳ Inasawazisha…' : SYNC_ERR ? '⚠ ' + (navigator.onLine ? 'Seva' : 'Hakuna mtandao') + (n ? ' • ' + n : '') : n ? '🟡 Zinasubiri ' + n : '🟢 Zimesawazishwa'; b.title = SYNC_ERR || ('Mara ya mwisho: ' + (S.lastOk ? new Date(S.lastOk).toLocaleTimeString() : '—')); }
+async function sync() {
+  if (S.mode !== 'online' || SYNCING || !S.tok) return; if (!navigator.onLine) { SYNC_ERR = 'Hakuna mtandao'; badge(); return; }
+  SYNCING = 1; badge(); let changed = 0;
+  try {
+    const keys = Object.keys(PEND).slice(0, 1000), sent = {}, puts = keys.map(k => { const p = PEND[k]; sent[k] = p; return { k, v: p.m ? p.v : R[k], m: p.m ? 1 : 0 }; });
+    let since = S.since || 0, sk = '', first = true, j;
+    do {
+      j = await api('/sync', { tok: S.tok, since, sk, puts: first ? puts : [] });
+      if (!j.ok) { if (j.auth === 0) { SYNC_ERR = j.err; SYNCING = 0; badge(); if (confirm('⚠ ' + j.err + '\nIngia tena sasa?')) logout(true); return; } throw new Error(j.err || 'Hitilafu ya seva'); }
+      if (first) { keys.forEach(k => { if (PEND[k] === sent[k]) delete PEND[k]; }); if ((j.rej || []).length) { K.toast('⚠ Mabadiliko ' + j.rej.length + ' yamekataliwa na seva (huna ruhusa).'); j.rej.forEach(k => { delete R[k]; delete PEND[k]; }); since = 0; changed++; } if (j.cname) S.cname = j.cname; }
+      for (const r of j.rows || []) { const p = PEND[r.k]; if (p) R[r.k] = p.m ? mergeIn(r.v, p.v) : R[r.k]; else R[r.k] = r.v; changed++; }
+      if (j.more) { since = j.nts; sk = j.nk; } first = false;
+    } while (j.more);
+    S.since = j.now - 5000; S.lastOk = Date.now(); SYNC_ERR = ''; saveS();
+  } catch (e) { SYNC_ERR = String(e.message || e); }
+  SYNCING = 0; if (changed) { VER++; MEMO = {}; } saveSoon(); badge();
+  if (changed) softRefresh();
+  if (Object.keys(PEND).length && !SYNC_ERR) { clearTimeout(syT); syT = setTimeout(sync, 800); }
 }
-const clsSel = (id, all) => `<select class="i" id="${id}" style="width:auto;margin:0">${all ? '<option value="">Madarasa yote</option>' : ''}${D.classes.map(c => `<option value="${c.id}" ${CLS === c.id ? 'selected' : ''}>${K.esc(c.name)} (${stuOf(c.id).length})</option>`).join('')}</select>`;
-/* ---------- mahudhurio ---------- */
+setInterval(() => { if (S.mode === 'online' && !document.hidden) sync(); }, 20000);
+addEventListener('online', () => sync()); addEventListener('focus', () => sync());
+function softRefresh() { const a = document.activeElement; if (K.$('.kM') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || TAB === 'scan' || !K.$('#bd')) return; const y = scrollY; VIEW(); scrollTo(0, y); }
+/* ---------- kuanza: kuingia ---------- */
+function shell(html) { document.body.innerHTML = `<div class="lock"><div class="card ac" style="max-width:520px">${html}</div>${K.footer()}</div>`; }
+function startScreen() {
+  shell(`<div class="lg" style="margin:0 auto 6px">🗓️</div><h1>MAHUDHURIO + SMS</h1><p class="nt" style="margin:0 0 14px">Mahudhurio ya wanafunzi na walimu • QR • takwimu • SMS kwa wazazi</p>
+    <div style="display:grid;gap:9px"><button class="btn p b" id="o1">🌐 INGIA KWENYE KITUO (walimu na wasimamizi)</button><button class="btn g b" id="o2">🏫 FUNGUA KITUO KIPYA (msimbo wa uanzishaji)</button><button class="btn k b" id="o3">📴 TUMIA KIFAA HIKI TU (bila mtandao)</button></div>
+    <p class="nt" style="margin-top:14px;font-size:12px">Kituo = shule au taasisi yako. Msimamizi anawasajili walimu wake (simu + PIN); kila mmoja anajaza kwenye simu yake na Mkuu anaona kila kitu papo hapo.</p>
+    <div class="rw" style="justify-content:center;margin-top:4px"><a href="#" id="o4" class="nt" style="font-size:12px">👑 Mmiliki wa programu</a> <span class="nt">•</span> <a href="#" id="o5" class="nt" style="font-size:12px">⚙ Seva</a></div>`);
+  K.$('#o1').onclick = loginScreen; K.$('#o2').onclick = newCenterScreen; K.$('#o3').onclick = localLogin;
+  K.$('#o4').onclick = e => { e.preventDefault(); ownerLogin(); };
+  K.$('#o5').onclick = e => { e.preventDefault(); const v = prompt('Anwani ya seva ya mahudhurio:', srv()); if (v) LSs('mahud_srv', v.trim()); };
+}
+async function enterCenter(j, base) {
+  if (S.c && S.c !== j.c && (Object.keys(R).length)) { if (Object.keys(PEND).length && !confirm('Kifaa hiki kina data za kituo kingine ambazo hazijasawazishwa. Zifute na kuingia kituo hiki?')) return; R = {}; PEND = {}; }
+  else if (!S.c && S.mode !== 'online') { R = {}; PEND = {}; }
+  S = { mode: 'online', srv: base || srv(), c: j.c, cname: j.cname || j.name, tok: j.tok, role: j.role, uid: j.uid, name: j.name, since: 0 }; saveS(); await K.db.set('R', R); await K.db.set('PEND', PEND);
+  TAB = j.role === 'admin' ? 'dash' : 'at'; main(); sync();
+}
+function loginScreen() {
+  const last = LSg('mahud_lastc') || '';
+  shell(`<h2>🌐 Ingia kwenye kituo</h2><label class="f">Namba ya kituo (herufi 6)<input id="lc" value="${K.esc(last)}" placeholder="mf. K7M2QX" style="text-transform:uppercase"></label>
+    <div class="rw" style="margin:6px 0"><label class="chip"><input type="radio" name="lr" value="t" checked> 👨‍🏫 Mwalimu / mtumishi</label><label class="chip"><input type="radio" name="lr" value="a"> 🛡 Msimamizi wa kituo</label></div>
+    <div id="lt"><label class="f">Namba ya simu<input id="lp" inputmode="tel" placeholder="07XXXXXXXX"></label><label class="f">PIN<input id="lpin" type="password" inputmode="numeric"></label></div>
+    <div id="la" style="display:none"><label class="f">Nenosiri la msimamizi<input id="lpw" type="password"></label></div>
+    <p class="er" id="lE"></p><button class="btn p b" id="lGo">🔓 INGIA</button><button class="btn o b" id="lBk" style="margin-top:8px">⟵ RUDI</button>`);
+  K.$$('[name=lr]').forEach(r => r.onchange = () => { const a = K.$('[name=lr]:checked').value === 'a'; K.$('#lt').style.display = a ? 'none' : ''; K.$('#la').style.display = a ? '' : 'none'; });
+  K.$('#lBk').onclick = startScreen;
+  K.$('#lGo').onclick = async () => { const c = K.$('#lc').value.trim().toUpperCase(), a = K.$('[name=lr]:checked').value === 'a', E = t => K.$('#lE').textContent = t; if (!c) return E('Andika namba ya kituo.');
+    K.$('#lGo').disabled = true; try { const j = await api('/login', a ? { c, pw: K.$('#lpw').value } : { c, phone: K.$('#lp').value, pin: K.$('#lpin').value }); if (!j.ok) { E(j.err || 'Imeshindikana.'); K.$('#lGo').disabled = false; return; } LSs('mahud_lastc', c); await enterCenter(j); } catch (x) { E('Seva haipatikani. Hakikisha una mtandao (au seva imewekwa).'); K.$('#lGo').disabled = false; } };
+}
+function newCenterScreen() {
+  shell(`<h2>🏫 Fungua kituo kipya</h2><p class="nt">Unahitaji <b>msimbo wa uanzishaji</b> kutoka kwa mmiliki wa programu: Edwin Brown Massai — WhatsApp +255 762 083 408.</p>
+    <label class="f">Msimbo wa uanzishaji<input id="nc" placeholder="XXXX-XXXX" style="text-transform:uppercase"></label><label class="f">Jina la kituo / shule<input id="nn" placeholder="mf. SHULE YA SEKONDARI MWAMAGEMBE"></label>
+    <div class="g2"><label class="f">Nenosiri la msimamizi<input id="np" type="password"></label><label class="f">Rudia nenosiri<input id="np2" type="password"></label></div>
+    ${Object.keys(R).length ? '<label class="chip"><input type="checkbox" id="nup" checked> Hamishia kituoni data zilizopo kwenye kifaa hiki (madarasa, wanafunzi, mahudhurio)</label>' : ''}
+    <p class="er" id="nE"></p><button class="btn g b" id="nGo">✔ FUNGUA KITUO</button><a class="btn k b" style="margin-top:8px" target="_blank" href="${K.wa('+255762083408', 'Habari Mwl. Massai, naomba msimbo wa uanzishaji wa MAHUDHURIO + SMS kwa kituo/shule yangu: ')}">🟢 OMBA MSIMBO (WhatsApp)</a><button class="btn o b" id="nBk" style="margin-top:8px">⟵ RUDI</button>`);
+  K.$('#nBk').onclick = startScreen;
+  K.$('#nGo').onclick = async () => { const E = t => K.$('#nE').textContent = t, code = K.$('#nc').value.trim().toUpperCase(), name = K.$('#nn').value.trim().toUpperCase(), pw = K.$('#np').value; if (!code || !name || !pw) return E('Jaza sehemu zote.'); if (pw !== K.$('#np2').value) return E('Manenosiri hayalingani.');
+    const up = K.$('#nup') && K.$('#nup').checked; K.$('#nGo').disabled = true;
+    try { const j = await api('/center/new', { code, name, pw }); if (!j.ok) { E(j.err); K.$('#nGo').disabled = false; return; }
+      const keep = up ? R : {}; S = { mode: 'online', srv: srv(), c: j.c, cname: j.name, tok: j.tok, role: 'admin', uid: 'ADMIN', name: 'MSIMAMIZI', since: 0 }; R = keep; PEND = {}; Object.keys(R).forEach(k => PEND[k] = { m: 0 }); R.cfg = Object.assign({}, R.cfg || {}, { school: name }); PEND.cfg = { m: 0 }; saveS(); LSs('mahud_lastc', j.c); await K.db.set('R', R); await K.db.set('PEND', PEND);
+      const m0 = K.modal(`<h3>🎉 Kituo kimefunguliwa!</h3><p>Namba ya kituo: <b style="font-size:26px;letter-spacing:3px">${j.c}</b></p><p class="nt">Iandike mahali salama. Walimu wataingia kwa: <b>namba hii ya kituo + simu yao + PIN</b> utakayowawekea (WALIMU → SAJILI WATUMISHI).</p><button class="btn p" data-close>ENDELEA ➜</button>`);
+      K.$('[data-close]', m0).onclick = () => { m0.close(); TAB = 'dash'; main(); sync(); };
+    } catch (x) { E('Seva haipatikani. Hakikisha una mtandao (au seva imewekwa).'); K.$('#nGo').disabled = false; } };
+}
+function localLogin() {
+  shell(`<h2>📴 Kifaa hiki tu</h2><p class="nt">Data zinakaa kwenye kifaa hiki bila mtandao. Unaweza baadaye kufungua kituo na kuzihamisha mtandaoni.</p><label class="f">Nenosiri<input id="dp" type="password"></label><p class="er" id="dE"></p><button class="btn p b" id="dGo">🔓 INGIA</button><button class="btn o b" id="dBk" style="margin-top:8px">⟵ RUDI</button><p class="nt" style="font-size:12px;margin-top:10px">Nenosiri la mwanzo: <b>Denisia</b></p>`);
+  const go = async () => { const h = localStorage.getItem('mahud_pwh'), p = K.$('#dp').value; if (h ? h === await K.sha('MASSAI|' + p) : p === 'Denisia') { if (S.mode === 'online') { R = {}; PEND = {}; } S = { mode: 'local' }; saveS(); sessionStorage.setItem('mahud_in', '1'); TAB = 'dash'; main(); } else K.$('#dE').textContent = 'Nenosiri si sahihi.'; };
+  K.$('#dGo').onclick = go; K.$('#dp').onkeydown = e => { if (e.key === 'Enter') go(); }; K.$('#dBk').onclick = startScreen; K.$('#dp').focus();
+}
+function logout(keep) { if (S.mode === 'online' && Object.keys(PEND).length && !keep && !confirm('Kuna mabadiliko ' + Object.keys(PEND).length + ' ambayo bado hayajafika kwenye seva. Toka hata hivyo?')) return; const c = S.c; S = { c, srv: S.srv }; saveS(); sessionStorage.removeItem('mahud_in'); startScreen(); }
+/* ---------- MMILIKI WA PROGRAMU ---------- */
+let OWN = null;
+function ownerLogin() {
+  shell(`<h2>👑 Mmiliki wa programu</h2><p class="nt">Toa misimbo ya uanzishaji, simamia vituo vyote.</p><label class="f">Nenosiri la mmiliki<input id="op" type="password"></label><p class="er" id="oE"></p><button class="btn p b" id="oGo">🔓 INGIA</button><button class="btn o b" id="oBk" style="margin-top:8px">⟵ RUDI</button>`);
+  K.$('#oBk').onclick = startScreen;
+  K.$('#oGo').onclick = async () => { try { const j = await api('/own/login', { pw: K.$('#op').value }); if (!j.ok) return K.$('#oE').textContent = j.err; OWN = j.tok; ownerPanel('c'); } catch (x) { K.$('#oE').textContent = 'Seva haipatikani.'; } };
+}
+async function ownerPanel(tab) {
+  document.body.innerHTML = `<div class="wrap">${K.header([['c', '🏫 VITUO'], ['k', '🔑 MISIMBO'], ['n', '＋ FUNGUA KITUO'], ['p', '⚙ NENOSIRI']], tab, null, '<button class="btn o s" id="oX">⟵ TOKA</button>')}<div id="ob" class="card ac">⏳…</div>${K.footer()}</div>`;
+  K.$$('[data-tab]').forEach(b => b.onclick = () => ownerPanel(b.dataset.tab)); K.$('#oX').onclick = () => { OWN = null; startScreen(); };
+  const ob = K.$('#ob');
+  if (tab === 'c') { const j = await api('/own/centers', { tok: OWN }); if (!j.ok) return ob.innerHTML = K.esc(j.err);
+    ob.innerHTML = `<h2>🏫 Vituo (${j.centers.length})</h2><div class="tw"><table class="t"><thead><tr><th>Namba</th><th>Jina</th><th>Wanafunzi</th><th>Watumishi</th><th>Msimbo</th><th>Kilifunguliwa</th><th>Mwisho kutumika</th><th>Hali</th><th></th></tr></thead><tbody>${j.centers.map(c => `<tr><td><b>${c.id}</b></td><td>${K.esc(c.name)}</td><td>${c.stu}</td><td>${c.usr}</td><td><small>${K.esc(c.code || '')}</small></td><td>${new Date(c.at).toLocaleDateString('en-GB')}</td><td>${c.last ? new Date(c.last).toLocaleString('en-GB') : '—'}</td><td>${c.active ? '<span class="bg g">hai</span>' : '<span class="bg r">kimesimamishwa</span>'}</td><td style="white-space:nowrap"><button class="btn ${c.active ? 'r' : 'g'} s" data-tg="${c.id}" data-v="${c.active ? 0 : 1}">${c.active ? '⏸ SIMAMISHA' : '▶ WASHA'}</button> <button class="btn k s" data-rp="${c.id}">🔑 NENOSIRI JIPYA</button></td></tr>`).join('') || '<tr><td colspan="9" class="empty">Bado hakuna kituo.</td></tr>'}</tbody></table></div>`;
+    K.$$('[data-tg]', ob).forEach(b => b.onclick = async () => { await api('/own/centers', { tok: OWN, id: b.dataset.tg, toggle: +b.dataset.v }); ownerPanel('c'); });
+    K.$$('[data-rp]', ob).forEach(b => b.onclick = async () => { if (!confirm('Tengeneza nenosiri jipya la msimamizi wa kituo ' + b.dataset.rp + '?')) return; const r = await api('/own/centers', { tok: OWN, id: b.dataset.rp, resetpw: 1 }); if (r.ok) prompt('Nenosiri jipya la msimamizi (mpe mhusika):', r.newpw); }); }
+  if (tab === 'k') { const draw = async (j) => { j = j || await api('/own/codes', { tok: OWN }); if (!j.ok) return ob.innerHTML = K.esc(j.err);
+      ob.innerHTML = `<h2>🔑 Misimbo ya uanzishaji</h2><div class="g3"><label class="f">Idadi<input id="kn" type="number" min="1" max="50" value="1"></label><label class="f">Maelezo (mf. jina la mteja)<input id="kt"></label><div style="align-self:end"><button class="btn p" id="kg">＋ TENGENEZA</button></div></div>
+        ${j.made && j.made.length ? `<div class="card" style="background:var(--in)"><b>Misimbo mipya:</b> <span style="font-size:18px;letter-spacing:1px">${j.made.join(', ')}</span> <a class="btn g s" target="_blank" href="https://wa.me/?text=${encodeURIComponent('MAHUDHURIO + SMS — msimbo wako wa uanzishaji: ' + j.made.join(', ') + '\nFungua: https://edwinmasai-collab.github.io/mahudhurio/ → FUNGUA KITUO KIPYA')}">🟢 TUMA</a></div>` : ''}
+        <div class="tw"><table class="t"><thead><tr><th>Msimbo</th><th>Maelezo</th><th>Hali</th><th>Tarehe</th><th></th></tr></thead><tbody>${j.codes.map(c => `<tr><td><b>${c.code}</b></td><td>${K.esc(c.note || '')}</td><td>${c.used ? `<span class="bg g">umetumika → ${c.used}</span>` : '<span class="bg y">haujatumika</span>'}</td><td>${new Date(c.at).toLocaleDateString('en-GB')}</td><td>${c.used ? '' : `<button class="btn r s" data-kd="${c.code}">✕</button>`}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Bado.</td></tr>'}</tbody></table></div>`;
+      K.$('#kg').onclick = async () => draw(await api('/own/codes', { tok: OWN, n: +K.$('#kn').value || 1, note: K.$('#kt').value }));
+      K.$$('[data-kd]', ob).forEach(b => b.onclick = async () => draw(await api('/own/codes', { tok: OWN, del: b.dataset.kd }))); }; draw(); }
+  if (tab === 'n') { ob.innerHTML = `<h2>＋ Fungua kituo moja kwa moja</h2><label class="f">Jina la kituo<input id="cn"></label><label class="f">Nenosiri la msimamizi (acha tupu litengenezwe)<input id="cp"></label><button class="btn p" id="cg">✔ FUNGUA</button><div id="cr"></div>`;
+    K.$('#cg').onclick = async () => { const j = await api('/own/centers', { tok: OWN, create: 1, name: K.$('#cn').value.trim().toUpperCase(), pw: K.$('#cp').value.trim() }); K.$('#cr').innerHTML = j.ok ? `<div class="card" style="background:var(--in)">Namba ya kituo: <b style="font-size:22px">${j.c}</b><br>Nenosiri la msimamizi: <b>${K.esc(j.pw)}</b></div>` : `<p class="er">${K.esc(j.err)}</p>`; }; }
+  if (tab === 'p') { ob.innerHTML = `<h2>⚙ Badili nenosiri la mmiliki</h2><label class="f">La sasa<input id="p0" type="password"></label><label class="f">Jipya<input id="p1" type="password"></label><button class="btn p" id="pg">✔ HIFADHI</button>`;
+    K.$('#pg').onclick = async () => { const j = await api('/own/pw', { tok: OWN, old: K.$('#p0').value, new: K.$('#p1').value }); K.toast(j.ok ? 'Nenosiri limebadilishwa ✔' : '⚠ ' + j.err); }; }
+}
+/* ======================= SKRINI KUU ======================= */
+let VIEW = () => { };
+function tabsFor() {
+  if (isAdmin()) return [['dash', '📊 DASHIBODI'], ['at', '📋 MAHUDHURIO'], ['scan', '📷 SKANI QR'], ['staff', '👨‍🏫 WALIMU'], ['st', '👥 WANAFUNZI'], ['rp', '📈 RIPOTI'], ['sms', '📨 SMS'], ['set', '⚙ MIPANGILIO']];
+  return [['at', '📋 MAHUDHURIO'], ['staff', '🕘 MIMI (KUINGIA)'], ...(canGate() ? [['scan', '📷 SKANI QR']] : []), ['st', '👥 WANAFUNZI'], ['rp', '📈 RIPOTI'], ['sms', '📨 SMS'], ['set', '⚙ AKAUNTI']];
+}
+function main() {
+  stopCam(); const T = tabsFor(); if (!T.some(t => t[0] === TAB)) TAB = T[0][0];
+  const who = S.mode === 'online' ? `<span class="chip" title="Kituo ${K.esc(S.c)}">🏫 ${K.esc(S.cname || S.c)} • ${K.esc(S.role === 'admin' ? (S.uid === 'ADMIN' ? 'Msimamizi' : (ME() || {}).name || S.name) : (ME() || {}).name || S.name)}</span>` : '';
+  document.body.innerHTML = `<div class="wrap">${K.header(T, TAB, null, `${who}<button class="btn s" id="syB" onclick="sync()"></button>`)}<div id="bd"></div>${K.footer()}</div>`;
+  K.$$('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; main(); });
+  if (!classes().length && isAdmin() && !['set', 'staff', 'st'].includes(TAB)) TAB = 'st', K.$$('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === TAB));
+  VIEW = ({ dash: vDash, at: vAt, scan: vScan, staff: vStaff, st: vSt, rp: vRp, sms: vSms, set: vSet })[TAB]; VIEW(); badge();
+}
+const clsSel = (id, all, list) => `<select class="i" id="${id}" style="width:auto;margin:0">${all ? '<option value="">Madarasa yote</option>' : ''}${(list || myCls()).map(c => `<option value="${c.id}" ${CLS === c.id ? 'selected' : ''}>${K.esc(c.name)} (${stuOf(c.id).length})</option>`).join('')}</select>`;
+const sexN = (L, f) => { const m = L.filter(s => s.sex !== 'KE' && f(s)).length, k = L.filter(s => s.sex === 'KE' && f(s)).length; return [m, k, m + k]; };
+const pct = (a, b) => b ? Math.round(a * 1000 / b) / 10 : 0;
+const dayBar = () => `<button class="btn o s" id="dp">◀</button><input type="date" class="i" id="dd" value="${DAY}" style="width:auto;margin:0"><button class="btn o s" id="dnx">▶</button><b>${dn(DAY)}</b>${DAY === K.today() ? '<span class="bg g">leo</span>' : ''}`;
+const wireDay = f => { K.$('#dd').onchange = e => { DAY = e.target.value; f(); }; K.$('#dp').onclick = () => { DAY = shift(DAY, -1); f(); }; K.$('#dnx').onclick = () => { DAY = shift(DAY, 1); f(); }; };
+/* ---------- DASHIBODI ---------- */
+function vDash() {
+  const C = classes(), cf = CFG(), U = users().filter(u => u.active !== 0), all = students(), ta = tAtt(DAY);
+  let tot = [0, 0, 0], ok = [0, 0, 0], ab = [0, 0, 0], late = 0, marked = 0;
+  const rows = C.map(c => { const L = stuOf(c.id), A = attOf(c.id, DAY), has = Object.keys(A).length > 0; if (has) marked++; const st = s => stv(A[s.id]);
+    const r = { c, L, has, reg: sexN(L, () => 1), ok: sexN(L, s => ['P', 'L'].includes(st(s))), ab: sexN(L, s => st(s) === 'A'), e: L.filter(s => st(s) === 'E').length, l: L.filter(s => st(s) === 'L').length, un: L.filter(s => !st(s)).length, tch: U.filter(u => (u.classes || []).includes(c.id)).map(u => u) };
+    [0, 1, 2].forEach(i => { tot[i] += r.reg[i]; ok[i] += r.ok[i]; ab[i] += r.ab[i]; }); late += r.l; return r; });
+  const tP = U.filter(u => ['P', 'L'].includes((ta[u.id] || {}).s)), tA = U.filter(u => ['A'].includes((ta[u.id] || {}).s)), tO = U.filter(u => ['R', 'S', 'M'].includes((ta[u.id] || {}).s)), tN = U.filter(u => !(ta[u.id] || {}).s);
+  const chronic = all.map(s => [s, streak(s, DAY)]).filter(x => x[1] >= (+cf.chronic || 3)).sort((a, b) => b[1] - a[1]);
+  const markedTot = rows.filter(r => r.has).reduce((a, r) => a + r.reg[2], 0);
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw">${dayBar()}<div class="sp" style="flex:1"></div><button class="btn g" id="rep">📤 TAARIFA YA LEO (WhatsApp)</button><button class="btn k" id="gov">🏛 TAKWIMU ZA SERIKALI</button></div>
+    <div class="kp" style="margin-top:12px"><div><b>${tot[2]}</b><span>Wanafunzi (ME ${tot[0]} • KE ${tot[1]})</span></div><div><b style="color:#16a34a">${ok[2]}</b><span>Wamefika (ME ${ok[0]} • KE ${ok[1]})</span></div><div><b style="color:#d92643">${ab[2]}</b><span>Hawapo (ME ${ab[0]} • KE ${ab[1]})</span></div><div><b style="color:#d97706">${late}</b><span>Wamechelewa</span></div><div><b>${markedTot ? pct(ok[2], markedTot) + '%' : '—'}</b><span>Mahudhurio leo</span></div><div><b style="color:${marked < C.length ? '#d97706' : ''}">${marked}/${C.length}</b><span>Madarasa yamejazwa</span></div><div><b>${tP.length}/${U.length}</b><span>Walimu/watumishi wapo</span></div></div></div>
+    <div class="card"><h2>🏫 Madarasa — ${K.fd(DAY)}</h2><div class="tw"><table class="t"><thead><tr><th>Darasa</th><th>Waliosajiliwa<br><small>ME/KE/J</small></th><th>Wamefika<br><small>ME/KE/J</small></th><th>Hawapo<br><small>ME/KE/J</small></th><th>Wamechelewa</th><th>Ruhusa</th><th>%</th><th>Mwalimu</th></tr></thead><tbody>${rows.map(r => `<tr style="${r.has ? '' : 'opacity:.85'}"><td><b>${K.esc(r.c.name)}</b></td><td>${r.reg.join(' / ')}</td><td>${r.has ? r.ok.join(' / ') : '—'}</td><td>${r.has ? r.ab.join(' / ') : '—'}</td><td>${r.has ? r.l : '—'}</td><td>${r.has ? r.e : '—'}</td><td>${r.has ? `<span class="bg ${pct(r.ok[2], r.reg[2]) >= 90 ? 'g' : pct(r.ok[2], r.reg[2]) >= 75 ? 'b' : 'r'}">${pct(r.ok[2], r.reg[2])}%</span>${r.un ? `<br><small class="nt">${r.un} hawajawekwa</small>` : ''}` : '<span class="bg y">halijajazwa</span>'}</td><td>${r.tch.map(u => `<small>${K.esc(u.name)}</small>${!r.has && u.phone && DAY === K.today() ? ` <a class="btn g s" target="_blank" href="${K.wa(u.phone, `Habari Mwl. ${u.name}. Tafadhali jaza mahudhurio ya ${r.c.name} ya leo ${K.fd(DAY)} kwenye MAHUDHURIO. Ahsante. — ${cf.school}`)}" title="Mkumbushe">🔔</a>` : ''}`).join('<br>') || '<small class="nt">—</small>'}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Bado hakuna darasa.</td></tr>'}
+    <tr style="font-weight:900"><td>JUMLA</td><td>${tot.join(' / ')}</td><td>${ok.join(' / ')}</td><td>${ab.join(' / ')}</td><td>${late}</td><td></td><td>${markedTot ? pct(ok[2], markedTot) + '%' : '—'}</td><td></td></tr></tbody></table></div></div>
+    <div class="g2"><div class="card"><h2>👨‍🏫 Walimu / watumishi leo</h2><p class="nt">✅ Wapo ${tP.length} • ❌ Hawapo ${tA.length} • 📝 Ruhusa/safari/wagonjwa ${tO.length} • ⏳ Hawajajaza ${tN.length}</p>${U.map(u => { const x = ta[u.id] || {}; return `<div class="rec"><span class="sx ${u.sex === 'KE' ? 'F' : 'M'}">${u.sex === 'KE' ? 'KE' : 'ME'}</span><div style="flex:1"><b>${K.esc(u.name)}</b><br><small class="nt">${x.in ? '⏱ ' + x.in : ''}${x.out ? ' → ' + x.out : ''}${x.r ? ' • ' + K.esc(x.r) : ''}</small></div>${x.s ? `<span class="bg" style="background:${TS[x.s][1]};color:#fff">${TS[x.s][0]}</span>` : '<span class="bg">—</span>'}</div>`; }).join('') || '<p class="nt">Sajili walimu kwenye WALIMU → SAJILI WATUMISHI.</p>'}</div>
+    <div class="card"><h2>🚨 Utoro wa siku ${cf.chronic}+ mfululizo (${chronic.length})</h2>${chronic.slice(0, 25).map(([s, k]) => `<div class="rec"><div style="flex:1"><b>${K.esc(s.name)}</b><br><small class="nt">${K.esc(cname(s.cls))} • ${K.esc(s.parent || '')} ${K.esc(s.phone || '')}</small></div><span class="bg r">siku ${k}</span>${s.phone ? `<a class="btn g s" target="_blank" href="${K.wa(s.phone, fill(DEFTPL[1][1], s, k))}">🟢</a>` : ''}</div>`).join('') || '<p class="nt">Hakuna. 👍</p>'}</div></div>`;
+  wireDay(vDash);
+  K.$('#gov').onclick = () => { TAB = 'rp'; RPV = 'gov'; main(); };
+  K.$('#rep').onclick = () => { const t = `📋 *TAARIFA YA MAHUDHURIO — ${K.fd(DAY)}*\n${cf.school}\n\nWanafunzi waliosajiliwa: ME ${tot[0]}, KE ${tot[1]}, JUMLA ${tot[2]}\nWaliohudhuria: ME ${ok[0]}, KE ${ok[1]}, JUMLA ${ok[2]}\nHawakuhudhuria: ME ${ab[0]}, KE ${ab[1]}, JUMLA ${ab[2]}\nWamechelewa: ${late}\nAsilimia ya mahudhurio: ${markedTot ? pct(ok[2], markedTot) : 0}%\nMadarasa yaliyojazwa: ${marked}/${C.length}\n\nWalimu/watumishi: ${U.length} • Wapo ${tP.length} • Hawapo ${tA.length} • Ruhusa/safari/wagonjwa ${tO.length}\n${rows.map(r => `• ${r.c.name}: ${r.has ? r.ok[2] + '/' + r.reg[2] + ' (' + pct(r.ok[2], r.reg[2]) + '%)' : 'halijajazwa'}`).join('\n')}\n\n— ${cf.head}`; open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); };
+}
+/* ---------- MAHUDHURIO YA DARASA ---------- */
 function vAt() {
-  if (!CLS || !D.classes.some(c => c.id === CLS)) CLS = (D.classes[0] || {}).id || '';
-  const L = stuOf(CLS), A = ((D.att[DAY] || {})[CLS]) || {}, cnt = k => L.filter(s => A[s.id] === k).length, we = [0, 6].includes(new Date(DAY + 'T12:00:00').getDay());
-  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw"><button class="btn o s" id="dp">◀</button><input type="date" class="i" id="dd" value="${DAY}" style="width:auto;margin:0"><button class="btn o s" id="dnx">▶</button><b>${dn(DAY)}</b>${clsSel('cs')}<div class="sp" style="flex:1"></div><button class="btn g" id="all">✔ WALIOBAKI WOTE WAPO</button></div>
-    ${we ? '<p class="nt">⚠ Leo ni wikendi.</p>' : ''}
-    <div class="kp" style="margin-top:12px"><div><b>${L.length}</b><span>Wanafunzi</span></div><div><b style="color:#16a34a">${cnt('P')}</b><span>Wapo</span></div><div><b style="color:#d92643">${cnt('A')}</b><span>Hawapo</span></div><div><b style="color:#d97706">${cnt('L')}</b><span>Wamechelewa</span></div><div><b style="color:#2563eb">${cnt('E')}</b><span>Ruhusa</span></div><div><b>${L.length - cnt('P') - cnt('A') - cnt('L') - cnt('E')}</b><span>Hawajawekwa</span></div></div>
-    <div class="tw">${L.map(s => { const st = streak(s, DAY); return `<div class="stu"><span class="sx ${s.sex === 'KE' ? 'F' : 'M'}">${s.sex === 'KE' ? 'KE' : 'ME'}</span><div class="nm"><b>${K.esc(s.name)}</b><small>${K.esc(s.no || '')}${st >= 2 ? ` • <span style="color:#ff6b84">hayupo siku ${st} mfululizo</span>` : ''}</small></div><div class="pk">${Object.keys(ST).map(k => `<button class="${k} ${A[s.id] === k ? 'on' : ''}" data-s="${s.id}" data-k="${k}" title="${ST[k][0]}">${k}</button>`).join('')}</div></div>`; }).join('') || '<div class="empty">Darasa hili halina wanafunzi. Nenda <b>WANAFUNZI</b> kuwaongeza.</div>'}</div>
-    <p class="nt" style="margin-top:8px">P = Yupo • A = Hayupo • L = Amechelewa • E = Ruhusa. Kila kubonyeza kunahifadhiwa papo hapo.</p>
-    ${cnt('A') ? `<button class="btn r" id="smsA">📨 TUMA SMS KWA WAZAZI WA WALIOKOSA LEO (${cnt('A')})</button>` : ''}</div>`;
-  K.$('#dd').onchange = e => { DAY = e.target.value; render(); };
-  K.$('#dp').onclick = () => { DAY = shift(DAY, -1); render(); }; K.$('#dnx').onclick = () => { DAY = shift(DAY, 1); render(); };
-  K.$('#cs') && (K.$('#cs').onchange = e => { CLS = e.target.value; render(); });
-  K.$$('[data-k]').forEach(b => b.onclick = () => { const d = D.att[DAY] = D.att[DAY] || {}, c = d[CLS] = d[CLS] || {}; c[b.dataset.s] = c[b.dataset.s] === b.dataset.k ? '' : b.dataset.k; save(); const y = scrollY; vAt(); scrollTo(0, y); });
-  K.$('#all').onclick = () => { const d = D.att[DAY] = D.att[DAY] || {}, c = d[CLS] = d[CLS] || {}; L.forEach(s => { if (!c[s.id]) c[s.id] = 'P'; }); save(); vAt(); };
-  if (K.$('#smsA')) K.$('#smsA').onclick = () => { TAB = 'sms'; SMS = { tpl: 0, who: 'absent', cls: CLS }; render(); };
+  const MC = myCls(); if (!CLS || !MC.some(c => c.id === CLS)) CLS = (MC[0] || {}).id || '';
+  if (!CLS) { K.$('#bd').innerHTML = `<div class="card empty">${isAdmin() ? 'Ongeza darasa kwanza (WANAFUNZI).' : 'Bado hujapangiwa darasa. Mwombe msimamizi akupangie darasa kwenye WALIMU → SAJILI WATUMISHI.'}</div>`; return; }
+  const L = stuOf(CLS), A = attOf(CLS, DAY), cnt = k => L.filter(s => stv(A[s.id]) === k).length, we = [0, 6].includes(new Date(DAY + 'T12:00:00').getDay());
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw">${dayBar()}${clsSel('cs')}<div class="sp" style="flex:1"></div><button class="btn g" id="all">✔ WALIOBAKI WOTE WAPO</button></div>
+    ${we ? '<p class="nt">⚠ Siku hii ni wikendi.</p>' : ''}
+    <div class="kp" style="margin-top:12px"><div><b>${L.length}</b><span>Wanafunzi (ME ${L.filter(s => s.sex !== 'KE').length} • KE ${L.filter(s => s.sex === 'KE').length})</span></div><div><b style="color:#16a34a">${cnt('P')}</b><span>Wapo</span></div><div><b style="color:#d92643">${cnt('A')}</b><span>Hawapo</span></div><div><b style="color:#d97706">${cnt('L')}</b><span>Wamechelewa</span></div><div><b style="color:#2563eb">${cnt('E')}</b><span>Ruhusa</span></div><div><b>${L.length - cnt('P') - cnt('A') - cnt('L') - cnt('E')}</b><span>Hawajawekwa</span></div></div>
+    <div class="tw">${L.map(s => { const x = A[s.id], v = stv(x), st = streak(s, DAY); return `<div class="stu"><span class="sx ${s.sex === 'KE' ? 'F' : 'M'}">${s.sex === 'KE' ? 'KE' : 'ME'}</span><div class="nm"><b>${K.esc(s.name)}</b><small>${K.esc(s.no || '')}${x && x.t ? ' • ⏱ ' + x.t : ''}${st >= 2 ? ` • <span style="color:#ff6b84">hayupo siku ${st} mfululizo</span>` : ''}</small></div><div class="pk">${Object.keys(ST).map(k => `<button class="${k} ${v === k ? 'on' : ''}" data-s="${s.id}" data-k="${k}" title="${ST[k][0]}">${k}</button>`).join('')}</div></div>`; }).join('') || '<div class="empty">Darasa hili halina wanafunzi. Nenda <b>WANAFUNZI</b> kuwaongeza.</div>'}</div>
+    <p class="nt" style="margin-top:8px">P = Yupo • A = Hayupo • L = Amechelewa • E = Ruhusa. Kila kubonyeza kunahifadhiwa papo hapo${S.mode === 'online' ? ' na kutumwa kwa Mkuu' : ''}.</p>
+    ${cnt('A') + cnt('L') ? `<button class="btn r" id="smsA">📨 SMS KWA WAZAZI WA WALIOKOSA (${cnt('A')})${cnt('L') ? ' / WALIOCHELEWA (' + cnt('L') + ')' : ''}</button>` : ''}</div>`;
+  wireDay(vAt); K.$('#cs').onchange = e => { CLS = e.target.value; vAt(); };
+  K.$$('[data-k]').forEach(b => b.onclick = () => { const sid = b.dataset.s, cur = stv(A[sid]); patch('a:' + CLS + ':' + DAY, { [sid]: cur === b.dataset.k ? null : { s: b.dataset.k, t: DAY === K.today() ? nowHM() : '', b: S.uid || '' } }); const y = scrollY; vAt(); scrollTo(0, y); });
+  K.$('#all').onclick = () => { const o = {}; L.forEach(s => { if (!stv(A[s.id])) o[s.id] = { s: 'P', t: DAY === K.today() ? nowHM() : '', b: S.uid || '' }; }); if (Object.keys(o).length) patch('a:' + CLS + ':' + DAY, o); vAt(); };
+  if (K.$('#smsA')) K.$('#smsA').onclick = () => { TAB = 'sms'; SMS = { tpl: 0, who: 'absent', cls: CLS }; main(); };
 }
-/* ---------- wanafunzi ---------- */
+/* ---------- WANAFUNZI ---------- */
 function vSt() {
-  if (!CLS && D.classes[0]) CLS = D.classes[0].id;
-  const L = stuOf(CLS);
-  K.$('#bd').innerHTML = `<div class="card ac"><h2>🏫 Madarasa</h2><div class="rw">${D.classes.map(c => `<span class="chip" style="${c.id === CLS ? 'border-color:var(--pk)' : ''}"><a href="#" data-c="${c.id}" style="color:inherit;text-decoration:none">${K.esc(c.name)} • ${stuOf(c.id).length}</a> <a href="#" data-rc="${c.id}" title="Badili jina">✎</a> <a href="#" data-dc="${c.id}" style="color:#ff6b84">✕</a></span>`).join('')}
-    <button class="btn g s" id="ac">＋ DARASA</button><button class="btn k s" id="qc">⚡ FORM I–IV (A)</button></div></div>
-    ${CLS ? `<div class="card"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">👥 ${K.esc(cname(CLS))} — wanafunzi ${L.length} (ME ${L.filter(s => s.sex !== 'KE').length}, KE ${L.filter(s => s.sex === 'KE').length})</h2><button class="btn g s" id="as">＋ MWANAFUNZI</button><button class="btn y s" id="bk">📋 BANDIKA ORODHA / EXCEL</button></div>
-    <div class="tw"><table class="t"><thead><tr><th>#</th><th>Jina</th><th>Jinsi</th><th>Namba</th><th>Mzazi / Mlezi</th><th>Simu</th><th></th></tr></thead><tbody>${L.map((s, i) => `<tr><td>${i + 1}</td><td><b>${K.esc(s.name)}</b></td><td>${s.sex}</td><td>${K.esc(s.no || '')}</td><td>${K.esc(s.parent || '')}</td><td>${K.esc(s.phone || '')}</td><td><button class="btn o s" data-es="${s.id}">✎</button><button class="btn r s" data-ds="${s.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Bado hakuna wanafunzi.</td></tr>'}</tbody></table></div></div>` : '<div class="card empty">Anza kwa kuongeza darasa (mf. FORM ONE A) au bonyeza ⚡ FORM I–IV.</div>'}`;
+  const MC = myCls(); if (!CLS || !MC.some(c => c.id === CLS)) CLS = (MC[0] || {}).id || '';
+  const L = CLS ? stuOf(CLS) : [], ad = isAdmin();
+  K.$('#bd').innerHTML = `<div class="card ac"><h2>🏫 Madarasa</h2><div class="rw">${MC.map(c => `<span class="chip" style="${c.id === CLS ? 'border-color:var(--pk)' : ''}"><a href="#" data-c="${c.id}" style="color:inherit;text-decoration:none">${K.esc(c.name)} • ${stuOf(c.id).length}</a>${ad ? ` <a href="#" data-rc="${c.id}" title="Badili jina">✎</a> <a href="#" data-dc="${c.id}" style="color:#ff6b84">✕</a>` : ''}</span>`).join('')}
+    ${ad ? '<button class="btn g s" id="ac">＋ DARASA</button><button class="btn k s" id="qc">⚡ FORM I–IV (A)</button>' : ''}</div></div>
+    ${CLS ? `<div class="card"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">👥 ${K.esc(cname(CLS))} — wanafunzi ${L.length} (ME ${L.filter(s => s.sex !== 'KE').length}, KE ${L.filter(s => s.sex === 'KE').length})</h2><button class="btn g s" id="as">＋ MWANAFUNZI</button><button class="btn y s" id="bk">📋 BANDIKA ORODHA / EXCEL</button><button class="btn k s" id="qr">🔳 CHAPISHA QR</button></div>
+    <div class="tw"><table class="t"><thead><tr><th>#</th><th>Jina</th><th>Jinsi</th><th>Namba</th><th>Mzazi / Mlezi</th><th>Simu</th><th></th></tr></thead><tbody>${L.map((s, i) => `<tr><td>${i + 1}</td><td><b>${K.esc(s.name)}</b></td><td>${s.sex}</td><td>${K.esc(s.no || '')}</td><td>${K.esc(s.parent || '')}</td><td>${K.esc(s.phone || '')}</td><td><button class="btn o s" data-es="${s.id}">✎</button><button class="btn r s" data-ds="${s.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Bado hakuna wanafunzi.</td></tr>'}</tbody></table></div>
+    <p class="nt">🔳 QR ya mwanafunzi inasomwa na <b>SKANI QR</b>. Vitambulisho vya <b>MASSAI ID CARD MAKER</b> pia vinasomeka (vinatambuliwa kwa namba ya usajili au jina).</p></div>` : `<div class="card empty">${ad ? 'Anza kwa kuongeza darasa (mf. FORM ONE A) au bonyeza ⚡ FORM I–IV.' : 'Bado hujapangiwa darasa.'}</div>`}`;
   K.$$('[data-c]').forEach(a => a.onclick = e => { e.preventDefault(); CLS = a.dataset.c; vSt(); });
-  K.$$('[data-rc]').forEach(a => a.onclick = e => { e.preventDefault(); const c = D.classes.find(x => x.id === a.dataset.rc), n = prompt('Jina la darasa:', c.name); if (n) { c.name = n.trim().toUpperCase(); save(); vSt(); } });
-  K.$$('[data-dc]').forEach(a => a.onclick = e => { e.preventDefault(); const c = D.classes.find(x => x.id === a.dataset.dc); if (!confirm('Futa darasa ' + c.name + ' pamoja na wanafunzi wake?')) return; D.classes = D.classes.filter(x => x.id !== c.id); D.students = D.students.filter(s => s.cls !== c.id); CLS = ''; save(); vSt(); });
-  K.$('#ac').onclick = () => { const n = prompt('Jina la darasa (mf. FORM ONE A):'); if (!n) return; const c = { id: K.uid('C'), name: n.trim().toUpperCase() }; D.classes.push(c); CLS = c.id; save(); vSt(); };
-  K.$('#qc').onclick = () => { ['FORM ONE A', 'FORM TWO A', 'FORM THREE A', 'FORM FOUR A'].forEach(n => { if (!D.classes.some(c => c.name === n)) D.classes.push({ id: K.uid('C'), name: n }); }); CLS = D.classes[0].id; save(); vSt(); };
+  if (ad) {
+    K.$$('[data-rc]').forEach(a => a.onclick = e => { e.preventDefault(); const c = classes().find(x => x.id === a.dataset.rc), n = prompt('Jina la darasa:', c.name); if (n) { put('c:' + c.id, { name: n.trim().toUpperCase() }); vSt(); } });
+    K.$$('[data-dc]').forEach(a => a.onclick = e => { e.preventDefault(); const c = classes().find(x => x.id === a.dataset.dc); if (!confirm('Futa darasa ' + c.name + ' pamoja na wanafunzi wake?')) return; del('c:' + c.id); stuOf(c.id).forEach(s => del('s:' + s.id)); CLS = ''; vSt(); });
+    K.$('#ac').onclick = () => { const n = prompt('Jina la darasa (mf. FORM ONE A):'); if (!n) return; const id = K.uid('C'); put('c:' + id, { name: n.trim().toUpperCase() }); CLS = id; vSt(); };
+    K.$('#qc').onclick = () => { ['FORM ONE A', 'FORM TWO A', 'FORM THREE A', 'FORM FOUR A'].forEach(n => { if (!classes().some(c => c.name === n)) put('c:' + K.uid('C'), { name: n }); }); CLS = classes()[0].id; vSt(); };
+  }
   if (!CLS) return;
-  K.$('#as').onclick = () => stuDlg(); K.$('#bk').onclick = bulkDlg;
-  K.$$('[data-es]').forEach(b => b.onclick = () => stuDlg(D.students.find(s => s.id === b.dataset.es)));
-  K.$$('[data-ds]').forEach(b => b.onclick = () => { const s = D.students.find(x => x.id === b.dataset.ds); if (confirm('Futa ' + s.name + '?')) { D.students = D.students.filter(x => x.id !== s.id); save(); vSt(); } });
+  K.$('#as').onclick = () => stuDlg(); K.$('#bk').onclick = bulkDlg; K.$('#qr').onclick = () => qrSheet(L.map(s => ({ name: s.name, sub: cname(s.cls), txt: qrTxt(s, 'MWANAFUNZI') })), 'QR — ' + cname(CLS));
+  K.$$('[data-es]').forEach(b => b.onclick = () => stuDlg(students().find(s => s.id === b.dataset.es)));
+  K.$$('[data-ds]').forEach(b => b.onclick = () => { const s = students().find(x => x.id === b.dataset.ds); if (confirm('Futa ' + s.name + '?')) { del('s:' + s.id); vSt(); } });
 }
+const stRec = s => ({ cls: s.cls, name: s.name, sex: s.sex, no: s.no || '', parent: s.parent || '', phone: s.phone || '' });
 function stuDlg(s) {
   const n = !s; s = s || { id: K.uid('S'), cls: CLS, name: '', sex: 'ME', no: '', parent: '', phone: '' };
-  const m = K.modal(`<h3>${n ? '＋ Mwanafunzi mpya' : '✎ ' + K.esc(s.name)}</h3><label class="f">Jina kamili<input id="xN" value="${K.esc(s.name)}"></label><div class="g2"><label class="f">Jinsi<select id="xS"><option ${s.sex === 'ME' ? 'selected' : ''}>ME</option><option ${s.sex === 'KE' ? 'selected' : ''}>KE</option></select></label><label class="f">Namba ya usajili / PREM<input id="xR" value="${K.esc(s.no)}"></label></div><div class="g2"><label class="f">Jina la mzazi / mlezi<input id="xP" value="${K.esc(s.parent)}"></label><label class="f">Simu ya mzazi<input id="xT" inputmode="tel" value="${K.esc(s.phone)}"></label></div><label class="f">Darasa<select id="xC">${D.classes.map(c => `<option value="${c.id}" ${c.id === s.cls ? 'selected' : ''}>${K.esc(c.name)}</option>`).join('')}</select></label><div class="rw"><button class="btn p" id="xG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
-  K.$('#xG', m).onclick = () => { const nm = K.$('#xN', m).value.trim().toUpperCase(); if (!nm) return; Object.assign(s, { name: nm, sex: K.$('#xS', m).value, no: K.$('#xR', m).value.trim(), parent: K.$('#xP', m).value.trim().toUpperCase(), phone: K.$('#xT', m).value.trim(), cls: K.$('#xC', m).value }); if (n) D.students.push(s); save(); m.close(); vSt(); };
+  const m = K.modal(`<h3>${n ? '＋ Mwanafunzi mpya' : '✎ ' + K.esc(s.name)}</h3><label class="f">Jina kamili<input id="xN" value="${K.esc(s.name)}"></label><div class="g2"><label class="f">Jinsi<select id="xS"><option ${s.sex === 'ME' ? 'selected' : ''}>ME</option><option ${s.sex === 'KE' ? 'selected' : ''}>KE</option></select></label><label class="f">Namba ya usajili / PREM<input id="xR" value="${K.esc(s.no)}"></label></div><div class="g2"><label class="f">Jina la mzazi / mlezi<input id="xP" value="${K.esc(s.parent)}"></label><label class="f">Simu ya mzazi<input id="xT" inputmode="tel" value="${K.esc(s.phone)}"></label></div><label class="f">Darasa<select id="xC">${myCls().map(c => `<option value="${c.id}" ${c.id === s.cls ? 'selected' : ''}>${K.esc(c.name)}</option>`).join('')}</select></label><div class="rw"><button class="btn p" id="xG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#xG', m).onclick = () => { const nm = K.$('#xN', m).value.trim().toUpperCase(); if (!nm) return; Object.assign(s, { name: nm, sex: K.$('#xS', m).value, no: K.$('#xR', m).value.trim(), parent: K.$('#xP', m).value.trim().toUpperCase(), phone: K.$('#xT', m).value.trim(), cls: K.$('#xC', m).value }); put('s:' + s.id, stRec(s)); m.close(); vSt(); };
 }
 function bulkDlg() {
   const m = K.modal(`<h3>📋 Bandika orodha ya wanafunzi — ${K.esc(cname(CLS))}</h3><p class="nt">Nakili safu kutoka Excel au andika kila mwanafunzi mstari wake. Mpangilio: <b>Jina, Jinsi (ME/KE), Simu ya mzazi, Jina la mzazi, Namba</b> (tenganisha kwa koma au Tab). Jinsi na simu si lazima.</p><textarea class="i" rows="10" id="bT" placeholder="NEEMA JOHN MOLLEL, KE, 0755123456, JOHN MOLLEL&#10;JUMA ALI HAMISI, ME, 0712000111"></textarea><div class="rw" style="margin-top:8px"><button class="btn p" id="bG">✔ ONGEZA</button><button class="btn k" id="bF">📂 FAILI (CSV)</button><button class="btn o" data-close>FUNGA</button></div>`, true);
-  const add = t => { let n = 0; t.replace(/\r/g, '').split('\n').forEach(l => { const p = l.split(/\t|,|;/).map(x => x.trim()); if (!p[0] || /^jina$|^name$/i.test(p[0])) return; const sx = p.find(x => /^(ke|f|female|me|m|male)$/i.test(x)) || 'ME', ph = p.find(x => /^\+?\d[\d\s]{8,}$/.test(x)) || '', rest = p.slice(1).filter(x => x !== sx && x !== ph);
-    const nm = p[0].replace(/^\d+[.)]?\s*/, '').toUpperCase(); if (D.students.some(s => s.cls === CLS && s.name === nm)) return; D.students.push({ id: K.uid('S'), cls: CLS, name: nm, sex: /^(ke|f|female)$/i.test(sx) ? 'KE' : 'ME', phone: ph, parent: (rest[0] || '').toUpperCase(), no: rest[1] || '' }); n++; }); save(); m.close(); vSt(); K.toast(n + ' wameongezwa ✔'); };
+  const add = t => { let n = 0; const have = new Set(stuOf(CLS).map(s => s.name)); t.replace(/\r/g, '').split('\n').forEach(l => { const p = l.split(/\t|,|;/).map(x => x.trim()); if (!p[0] || /^jina$|^name$/i.test(p[0])) return; const sx = p.find(x => /^(ke|f|female|me|m|male)$/i.test(x)) || 'ME', ph = p.find(x => /^\+?\d[\d\s]{8,}$/.test(x)) || '', rest = p.slice(1).filter(x => x !== sx && x !== ph);
+    const nm = p[0].replace(/^\d+[.)]?\s*/, '').toUpperCase(); if (have.has(nm)) return; have.add(nm); put('s:' + K.uid('S'), { cls: CLS, name: nm, sex: /^(ke|f|female)$/i.test(sx) ? 'KE' : 'ME', phone: ph, parent: (rest[0] || '').toUpperCase(), no: rest[1] || '' }); n++; }); m.close(); vSt(); K.toast(n + ' wameongezwa ✔'); };
   K.$('#bG', m).onclick = () => add(K.$('#bT', m).value);
   K.$('#bF', m).onclick = async () => { const [f] = await K.pick('.csv,.txt'); if (f) add(await K.readFile(f, 'text')); };
 }
-/* ---------- ripoti ---------- */
+/* ---------- WALIMU / WATUMISHI ---------- */
+let SV = 'day';
+function selfCard() {
+  const me = ME(); if (!me) return ''; const x = tAtt(K.today())[me.id] || {}, cf = CFG();
+  return `<div class="card ac" style="text-align:center"><h2>🕘 ${K.esc(me.name)}</h2><p class="nt">${K.fd(K.today())} • saa ${nowHM()} • kuchelewa baada ya ${cf.lateT}</p>
+    ${x.s ? `<p style="font-size:18px">Hali ya leo: <b style="color:${TS[x.s][1]}">${TS[x.s][0]}</b>${x.in ? ' • umefika saa <b>' + x.in + '</b>' : ''}${x.out ? ' • umeondoka saa <b>' + x.out + '</b>' : ''}</p>` : '<p>Bado hujajiandikisha leo.</p>'}
+    <div class="rw" style="justify-content:center">${!x.in ? '<button class="btn g" id="iIn" style="font-size:18px;padding:14px 26px">✅ NIMEFIKA</button>' : ''}${x.in && !x.out ? '<button class="btn y" id="iOut" style="font-size:18px;padding:14px 26px">🚪 NAONDOKA</button>' : ''}<button class="btn k" id="iAb">📝 SITAKUWEPO / RUHUSA</button></div></div>
+    <div class="card"><h2>📅 Siku zangu 20 za mwisho</h2><div class="tw"><table class="t"><tbody>${days(shift(K.today(), -30), K.today()).slice(-20).reverse().map(d => { const y = tAtt(d)[me.id] || {}; return `<tr><td>${dn(d)} ${K.fd(d)}</td><td>${y.s ? `<span class="bg" style="background:${TS[y.s][1]};color:#fff">${TS[y.s][0]}</span>` : '—'}</td><td>${y.in || ''}${y.out ? ' → ' + y.out : ''}</td><td>${K.esc(y.r || '')}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+}
+function wireSelf() {
+  const me = ME(); if (!me) return; const cf = CFG(), d = K.today();
+  if (K.$('#iIn')) K.$('#iIn').onclick = () => { const t = nowHM(); patch('t:' + d, { [me.id]: { s: t > cf.lateT ? 'L' : 'P', in: t } }); K.toast('✔ Umejiandikisha saa ' + t); VIEW(); };
+  if (K.$('#iOut')) K.$('#iOut').onclick = () => { patch('t:' + d, { [me.id]: { out: nowHM() } }); K.toast('✔ Kwaheri!'); VIEW(); };
+  K.$('#iAb').onclick = () => { const m = K.modal(`<h3>📝 Taarifa ya kutokuwepo</h3><label class="f">Tarehe<input type="date" class="i" id="aD" value="${d}"></label><label class="f">Aina<select id="aS">${['R', 'S', 'M', 'A'].map(k => `<option value="${k}">${TS[k][0]}</option>`).join('')}</select></label><label class="f">Sababu / maelezo<input id="aR"></label><div class="rw"><button class="btn p" id="aG">✔ TUMA</button><button class="btn o" data-close>FUNGA</button></div>`);
+    K.$('#aG', m).onclick = () => { patch('t:' + K.$('#aD', m).value, { [me.id]: { s: K.$('#aS', m).value, r: K.$('#aR', m).value.trim() } }); m.close(); K.toast('✔ Taarifa imetumwa kwa msimamizi'); VIEW(); }; };
+}
+function vStaff() {
+  if (!isAdmin()) { K.$('#bd').innerHTML = selfCard() || '<div class="card empty">Akaunti hii haina rekodi ya mtumishi.</div>'; wireSelf(); return; }
+  const U = users(), act = U.filter(u => u.active !== 0), ta = tAtt(DAY), cf = CFG();
+  const sub = `<div class="tabs" style="margin:0 0 10px">${[['day', '📋 MAHUDHURIO YA LEO'], ['reg', '👥 SAJILI WATUMISHI (' + U.length + ')'], ['rep', '📈 RIPOTI YA WALIMU']].map(([k, l]) => `<button class="${SV === k ? 'on' : ''}" data-sv="${k}">${l}</button>`).join('')}</div>`;
+  let h = '';
+  if (SV === 'day') {
+    const c = k => act.filter(u => (ta[u.id] || {}).s === k).length;
+    h = `<div class="card ac"><div class="rw">${dayBar()}<div class="sp" style="flex:1"></div><button class="btn r s" id="restA">✖ WALIOBAKI: HAWAPO</button><button class="btn k s" id="tqr">🔳 QR ZA WATUMISHI</button></div>
+      <div class="kp" style="margin-top:10px"><div><b>${act.length}</b><span>Watumishi (ME ${act.filter(u => u.sex !== 'KE').length} • KE ${act.filter(u => u.sex === 'KE').length})</span></div>${Object.keys(TS).map(k => `<div><b style="color:${TS[k][1]}">${c(k)}</b><span>${TS[k][0]}</span></div>`).join('')}</div>
+      <div class="tw">${act.map(u => { const x = ta[u.id] || {}, sk = tstreak(u, DAY); return `<div class="stu" style="flex-wrap:wrap"><span class="sx ${u.sex === 'KE' ? 'F' : 'M'}">${u.sex === 'KE' ? 'KE' : 'ME'}</span><div class="nm" style="min-width:160px"><b>${K.esc(u.name)}</b><small>${ROLES[u.role] || 'Mwalimu'}${x.in ? ' • ⏱ ' + x.in : ''}${x.out ? ' → ' + x.out : ''}${sk >= 2 ? ` • <span style="color:#ff6b84">hayupo siku ${sk}</span>` : ''}</small></div>
+        <div class="pk">${Object.keys(TS).map(k => `<button data-u="${u.id}" data-t="${k}" title="${TS[k][0]}" style="${x.s === k ? `background:${TS[k][1]};color:#fff;border-color:${TS[k][1]}` : ''}">${k}</button>`).join('')}</div>
+        <input class="i" data-r="${u.id}" value="${K.esc(x.r || '')}" placeholder="sababu" style="width:150px;margin:0;padding:6px"><input class="i" type="time" data-in="${u.id}" value="${x.in || ''}" style="width:auto;margin:0;padding:5px" title="saa ya kufika"><input class="i" type="time" data-out="${u.id}" value="${x.out || ''}" style="width:auto;margin:0;padding:5px" title="saa ya kuondoka"></div>`; }).join('') || '<div class="empty">Sajili watumishi kwanza (SAJILI WATUMISHI).</div>'}</div>
+      <p class="nt">P Amefika • L Amechelewa (baada ya ${cf.lateT}) • A Hayupo • R Ruhusa • S Safari ya kikazi • M Mgonjwa. Walimu wenye akaunti wanaweza kujiandikisha wenyewe kwenye simu zao (NIMEFIKA / NAONDOKA) au kwa SKANI QR.</p></div>`;
+  }
+  if (SV === 'reg') {
+    h = `<div class="card ac"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">👥 Watumishi wa kituo</h2><button class="btn g s" id="uA">＋ MTUMISHI</button><button class="btn y s" id="uB">📋 BANDIKA ORODHA</button></div>
+      ${S.mode === 'online' ? `<p class="nt">Walimu wanaingia kwa: <b>namba ya kituo ${K.esc(S.c)}</b> + namba yao ya simu + PIN unayowawekea hapa (🔑). Mwalimu anaona na kujaza madarasa uliyompangia tu.</p>` : '<p class="nt">Uko kwenye "kifaa hiki tu". Ili walimu wajaze kwenye simu zao, fungua kituo (MIPANGILIO → HAMIA MTANDAONI).</p>'}
+      <div class="tw"><table class="t"><thead><tr><th>Jina</th><th>Jinsi</th><th>Simu</th><th>Wadhifa</th><th>Madarasa</th><th>Namba</th>${S.mode === 'online' ? '<th>PIN</th>' : ''}<th>Hali</th><th></th></tr></thead><tbody>${U.map(u => `<tr style="${u.active === 0 ? 'opacity:.5' : ''}"><td><b>${K.esc(u.name)}</b></td><td>${u.sex || ''}</td><td>${K.esc(u.phone || '')}</td><td>${ROLES[u.role] || 'Mwalimu'}${u.gate ? '<br><small class="nt">📷 anaskani wote</small>' : ''}</td><td><small>${(u.classes || []).includes('*') ? 'Yote' : (u.classes || []).map(cname).join(', ') || '—'}</small></td><td>${K.esc(u.no || '')}</td>${S.mode === 'online' ? `<td>${u.pin ? '<span class="bg g">✔</span>' : '<span class="bg y">bado</span>'}</td>` : ''}<td>${u.active === 0 ? 'amesimamishwa' : 'hai'}</td><td style="white-space:nowrap"><button class="btn o s" data-ue="${u.id}">✎</button>${S.mode === 'online' ? ` <button class="btn y s" data-up="${u.id}">🔑 PIN</button>` : ''} <button class="btn r s" data-ud="${u.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="9" class="empty">Bado hakuna mtumishi.</td></tr>'}</tbody></table></div></div>`;
+  }
+  if (SV === 'rep') {
+    if (!R1) R1 = DAY; if (!R0) R0 = shift(R1, -27); const D2 = days(R0, R1);
+    const per = act.map(u => { const c = {}; Object.keys(TS).forEach(k => c[k] = 0); D2.forEach(d => { const v = tmk(d, u); if (v) c[v]++; }); return [u, c, tstreak(u, R1)]; });
+    h = `<div class="card ac"><div class="rw"><label class="nt">Kuanzia <input type="date" class="i" id="r0" value="${R0}" style="width:auto;display:inline-block"></label><label class="nt">Hadi <input type="date" class="i" id="r1" value="${R1}" style="width:auto;display:inline-block"></label><button class="btn k" id="treg">🖨 REJISTA YA MWEZI</button><button class="btn k" id="tcsv">⬇ CSV</button></div>
+      <div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Jina</th>${Object.keys(TS).map(k => `<th>${TS[k][0]}</th>`).join('')}<th>% mahudhurio</th><th>Mfululizo</th><th></th></tr></thead><tbody>${per.map(([u, c, sk]) => { const t = Object.values(c).reduce((a, b) => a + b, 0); return `<tr><td><b>${K.esc(u.name)}</b></td>${Object.keys(TS).map(k => `<td>${c[k] || ''}</td>`).join('')}<td>${t ? pct(c.P + c.L + c.S, t - c.R - c.M || t) + '%' : '—'}</td><td>${sk ? `<span class="bg r">siku ${sk}</span>` : ''}</td><td>${sk >= 3 ? `<button class="btn k s" data-tl="${u.id}" data-k="${sk}">📄 BARUA</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
+      <p class="nt">Barua ya kujieleza inapatikana kwa mtumishi aliyekosa siku 3 au zaidi mfululizo bila taarifa.</p></div>`;
+  }
+  K.$('#bd').innerHTML = sub + h;
+  K.$$('[data-sv]').forEach(b => b.onclick = () => { SV = b.dataset.sv; vStaff(); });
+  if (SV === 'day') {
+    wireDay(vStaff);
+    K.$$('[data-t]').forEach(b => b.onclick = () => { const u = b.dataset.u, cur = (ta[u] || {}).s; patch('t:' + DAY, { [u]: { s: cur === b.dataset.t ? null : b.dataset.t, in: (ta[u] || {}).in || (['P', 'L'].includes(b.dataset.t) && DAY === K.today() ? nowHM() : null) } }); const y = scrollY; vStaff(); scrollTo(0, y); });
+    K.$$('[data-r]').forEach(i => i.onchange = () => patch('t:' + DAY, { [i.dataset.r]: { r: i.value.trim() } }));
+    K.$$('[data-in]').forEach(i => i.onchange = () => patch('t:' + DAY, { [i.dataset.in]: { in: i.value || null } }));
+    K.$$('[data-out]').forEach(i => i.onchange = () => patch('t:' + DAY, { [i.dataset.out]: { out: i.value || null } }));
+    K.$('#restA').onclick = () => { const o = {}; act.forEach(u => { if (!(ta[u.id] || {}).s) o[u.id] = { s: 'A' }; }); if (Object.keys(o).length) patch('t:' + DAY, o); vStaff(); };
+    K.$('#tqr').onclick = () => qrSheet(act.map(u => ({ name: u.name, sub: ROLES[u.role] || 'Mwalimu', txt: qrTxt(u, 'MTUMISHI') })), 'QR ZA WATUMISHI');
+  }
+  if (SV === 'reg') {
+    K.$('#uA').onclick = () => userDlg(); K.$('#uB').onclick = userBulk;
+    K.$$('[data-ue]').forEach(b => b.onclick = () => userDlg(users().find(u => u.id === b.dataset.ue)));
+    K.$$('[data-ud]').forEach(b => b.onclick = () => { const u = users().find(x => x.id === b.dataset.ud); if (confirm('Futa ' + u.name + '? (Unaweza pia kumsimamisha tu kwa ✎)')) { del('u:' + u.id); vStaff(); } });
+    K.$$('[data-up]').forEach(b => b.onclick = () => setPin(users().find(u => u.id === b.dataset.up)));
+  }
+  if (SV === 'rep') {
+    K.$('#r0').onchange = e => { R0 = e.target.value; vStaff(); }; K.$('#r1').onchange = e => { R1 = e.target.value; vStaff(); };
+    K.$('#treg').onclick = staffRegister; K.$('#tcsv').onclick = () => { const D2 = days(R0, R1), rows = [['Jina', 'Jinsi', 'Wadhifa'].concat(D2)]; users().forEach(u => rows.push([u.name, u.sex, ROLES[u.role] || ''].concat(D2.map(d => tmk(d, u))))); K.download('mahudhurio-walimu.csv', '\ufeff' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); };
+    K.$$('[data-tl]').forEach(b => b.onclick = () => staffLetter(users().find(u => u.id === b.dataset.tl), +b.dataset.k));
+  }
+}
+const uRec = u => ({ name: u.name, sex: u.sex, phone: u.phone || '', role: u.role || 'teacher', classes: u.classes || [], gate: u.gate ? 1 : 0, no: u.no || '', active: u.active === 0 ? 0 : 1 });
+function userDlg(u) {
+  const n = !u; u = u || { id: K.uid('U'), name: '', sex: 'ME', phone: '', role: 'teacher', classes: [], gate: 0, no: '', active: 1 };
+  const m = K.modal(`<h3>${n ? '＋ Mtumishi mpya' : '✎ ' + K.esc(u.name)}</h3><label class="f">Jina kamili<input id="uN" value="${K.esc(u.name)}"></label><div class="g3"><label class="f">Jinsi<select id="uS"><option ${u.sex !== 'KE' ? 'selected' : ''}>ME</option><option ${u.sex === 'KE' ? 'selected' : ''}>KE</option></select></label><label class="f">Simu (ya kuingilia)<input id="uP" inputmode="tel" value="${K.esc(u.phone)}"></label><label class="f">Namba ya utumishi / kitambulisho<input id="uX" value="${K.esc(u.no)}"></label></div>
+    <label class="f">Wadhifa<select id="uR">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${u.role === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+    <label class="f">Madarasa anayojaza mahudhurio</label><div class="rw"><label class="chip"><input type="checkbox" class="uc" value="*" ${(u.classes || []).includes('*') ? 'checked' : ''}> Madarasa yote</label>${classes().map(c => `<label class="chip"><input type="checkbox" class="uc" value="${c.id}" ${(u.classes || []).includes(c.id) ? 'checked' : ''}> ${K.esc(c.name)}</label>`).join('')}</div>
+    <div class="rw" style="margin-top:6px"><label class="chip"><input type="checkbox" id="uG" ${u.gate ? 'checked' : ''}> 📷 Zamu/getini: anaweza kuskani wanafunzi wote</label><label class="chip"><input type="checkbox" id="uA" ${u.active !== 0 ? 'checked' : ''}> Akaunti hai</label></div>
+    ${S.mode === 'online' && n ? '<label class="f">PIN ya kuingia (tarakimu 4+)<input id="uPin" inputmode="numeric"></label>' : ''}
+    <p class="er" id="uE"></p><div class="rw"><button class="btn p" id="uG2">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#uG2', m).onclick = async () => { const nm = K.$('#uN', m).value.trim().toUpperCase(); if (!nm) return; const ph = K.$('#uP', m).value.trim();
+    if (ph && users().some(x => x.id !== u.id && K.phone(x.phone) === K.phone(ph))) return K.$('#uE', m).textContent = 'Namba hii ya simu imeshasajiliwa kwa mtumishi mwingine.';
+    Object.assign(u, { name: nm, sex: K.$('#uS', m).value, phone: ph, no: K.$('#uX', m).value.trim(), role: K.$('#uR', m).value, classes: K.$$('.uc:checked', m).map(c => c.value), gate: K.$('#uG', m).checked ? 1 : 0, active: K.$('#uA', m).checked ? 1 : 0 });
+    put('u:' + u.id, uRec(u)); const pin = K.$('#uPin', m) && K.$('#uPin', m).value.trim(); m.close(); vStaff();
+    if (pin) { await sync(); await pinSend(u, pin); } };
+}
+async function pinSend(u, pin) { try { const j = await api('/center/pin', { tok: S.tok, uid: u.id, pin }); if (!j.ok) return K.toast('⚠ PIN: ' + j.err); K.toast('🔑 PIN ya ' + u.name + ' imewekwa ✔'); S.since = 0; await sync();
+    if (u.phone && confirm('Mtumie ' + u.name + ' maelekezo ya kuingia kwa WhatsApp?')) open(K.wa(u.phone, `Habari ${u.name}. Umesajiliwa kwenye MAHUDHURIO — ${S.cname}.\nFungua: https://edwinmasai-collab.github.io/mahudhurio/\nBonyeza "INGIA KWENYE KITUO"\nNamba ya kituo: ${S.c}\nSimu: ${u.phone}\nPIN: ${pin}\n(Usimpe mtu PIN yako.)`), '_blank'); } catch (x) { K.toast('⚠ Seva haipatikani — jaribu tena ukiwa na mtandao.'); } }
+function setPin(u) { if (!navigator.onLine) return K.toast('Unahitaji mtandao kuweka PIN.'); const pin = prompt('PIN mpya ya ' + u.name + ' (tarakimu 4 au zaidi):', String(Math.floor(1000 + Math.random() * 9000))); if (!pin) return; if (pin.length < 4) return K.toast('PIN iwe tarakimu 4+'); sync().then(() => pinSend(u, pin)); }
+function userBulk() {
+  const m = K.modal(`<h3>📋 Bandika orodha ya watumishi</h3><p class="nt">Kila mstari: <b>Jina, Jinsi (ME/KE), Simu, Namba ya utumishi</b>. Madarasa na PIN utaweka baadaye kwa ✎ / 🔑.</p><textarea class="i" rows="9" id="ubT"></textarea><div class="rw"><button class="btn p" id="ubG">✔ ONGEZA</button><button class="btn o" data-close>FUNGA</button></div>`, true);
+  K.$('#ubG', m).onclick = () => { let n = 0; K.$('#ubT', m).value.replace(/\r/g, '').split('\n').forEach(l => { const p = l.split(/\t|,|;/).map(x => x.trim()); if (!p[0] || /^jina$/i.test(p[0])) return; const sx = p.find(x => /^(ke|f|me|m)$/i.test(x)) || 'ME', ph = p.find(x => /^\+?\d[\d\s]{8,}$/.test(x)) || '', rest = p.slice(1).filter(x => x !== sx && x !== ph);
+    const nm = p[0].replace(/^\d+[.)]?\s*/, '').toUpperCase(); if (users().some(u => u.name === nm)) return; put('u:' + K.uid('U'), uRec({ name: nm, sex: /^(ke|f)$/i.test(sx) ? 'KE' : 'ME', phone: ph, no: rest[0] || '', role: 'teacher', classes: [] })); n++; }); m.close(); vStaff(); K.toast(n + ' wameongezwa ✔'); };
+}
+/* ======================= QR: kuchapisha na kuskani ======================= */
+const qrTxt = (p, type) => `${p.name}\n${type}: ${p.no || p.id}\n${type === 'MWANAFUNZI' ? cname(p.cls) : (ROLES[p.role] || 'MWALIMU').toUpperCase()}\n${CFG().school}\nMHD:${type === 'MWANAFUNZI' ? 'S' : 'U'}:${p.id}`;
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+function qrSVG(t) { try { const q = qrcode(0, 'M'); q.addData(t); q.make(); const n = q.getModuleCount(); let p = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c},${r}h1v1h-1z`; return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${p}" fill="#000"/></svg>`; } catch (e) { return ''; } }
+function qrSheet(L, title) {
+  if (!L.length) return K.toast('Hakuna wa kuchapisha.');
+  openDoc(title, `<div class="pg"><h3 style="text-align:center;margin:0 0 6px">${K.esc(CFG().school)} — ${K.esc(title)}</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm">${L.map(x => `<div style="border:1px dashed #999;border-radius:3mm;padding:2.5mm;text-align:center;page-break-inside:avoid"><div style="width:30mm;height:30mm;margin:0 auto">${qrSVG(x.txt)}</div><b style="font-size:9pt;display:block;margin-top:1mm">${K.esc(x.name)}</b><small style="font-size:8pt">${K.esc(x.sub || '')}</small></div>`).join('')}</div></div>`);
+}
+let CAM = null, LASTQ = {}, SCANS = [];
+function stopCam() { if (CAM) { CAM.stop = 1; try { CAM.stream.getTracks().forEach(t => t.stop()); } catch (e) { } CAM = null; } }
+const loadJS = src => new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Imeshindikana kupakia ' + src)); document.head.appendChild(s); });
+function beep(ok) { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = ok ? 880 : 220; g.gain.value = .15; o.connect(g); g.connect(a.destination); o.start(); setTimeout(() => { o.stop(); a.close(); }, ok ? 140 : 400); if (navigator.vibrate) navigator.vibrate(ok ? 80 : [80, 60, 80]); } catch (e) { } }
+function vScan() {
+  const cf = CFG();
+  K.$('#bd').innerHTML = `<div class="card ac"><div class="rw"><h2 style="margin:0;flex:1">📷 Skani QR — ${K.fd(K.today())}</h2><select class="i" id="sm" style="width:auto;margin:0"><option value="in">Kuingia (kufika)</option><option value="out">Kutoka (watumishi)</option></select><button class="btn g" id="sc">▶ WASHA KAMERA</button><button class="btn o" id="sx">⏹ ZIMA</button></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px" id="sg"><div><div style="position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:4/3"><video id="sv" playsinline muted style="width:100%;height:100%;object-fit:cover"></video><div style="position:absolute;inset:18%;border:3px solid rgba(34,211,107,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.25)"></div></div>
+      <div class="rw" style="margin-top:8px"><input class="i" id="sn" placeholder="au andika namba / jina, kisha Enter" style="margin:0;flex:1"><button class="btn k" id="sok">✔</button></div>
+      <p class="nt">Wanafunzi: baada ya saa <b>${cf.lateS}</b> → "amechelewa". Watumishi: baada ya <b>${cf.lateT}</b>. QR za mfumo huu na vitambulisho vya <b>MASSAI ID CARD MAKER</b> vinasomeka.</p></div>
+      <div><div id="sr" style="min-height:120px;border-radius:16px;padding:16px;text-align:center;background:var(--in);display:grid;place-items:center"><span class="nt">Elekeza QR kwenye kamera…</span></div><h3 style="margin:12px 0 6px">Walioskaniwa (${SCANS.length})</h3><div id="sl" style="max-height:46vh;overflow:auto">${SCANS.map(scanRow).join('')}</div></div></div></div>`;
+  if (innerWidth < 760) K.$('#sg').style.gridTemplateColumns = '1fr';
+  K.$('#sc').onclick = startCam; K.$('#sx').onclick = () => { stopCam(); K.toast('Kamera imezimwa'); };
+  const man = () => { const v = K.$('#sn').value.trim(); if (v) { onCode(v, 1); K.$('#sn').value = ''; } }; K.$('#sok').onclick = man; K.$('#sn').onkeydown = e => { if (e.key === 'Enter') man(); };
+}
+const scanRow = x => `<div class="rec"><span style="font-size:20px">${x.ok ? (x.st === 'L' ? '🟠' : '🟢') : '🔴'}</span><div style="flex:1"><b>${K.esc(x.name)}</b><br><small class="nt">${K.esc(x.sub)} • ${x.t}</small></div><span class="bg ${x.ok ? (x.st === 'L' ? 'y' : 'g') : 'r'}">${K.esc(x.msg)}</span></div>`;
+async function startCam() {
+  stopCam(); const v = K.$('#sv'); if (!v) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return K.toast('Kifaa/kivinjari hiki hakiruhusu kamera. Tumia namba kwa mkono.');
+  try { const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false }); CAM = { stream }; v.srcObject = stream; await v.play(); } catch (e) { return K.toast('⚠ Kamera haikufunguka: ' + (e.message || e) + ' — ruhusu kamera kwenye kivinjari.'); }
+  let det = null; if ('BarcodeDetector' in window) { try { const f = await BarcodeDetector.getSupportedFormats(); if (f.includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { } }
+  if (!det) { try { await loadJS('lib/jsQR.js'); } catch (e) { return K.toast('⚠ Kisomaji cha QR hakikupakia.'); } }
+  const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), me = CAM;
+  const loop = async () => { if (!CAM || CAM !== me || me.stop) return; try { if (v.readyState >= 2) { let txt = null;
+        if (det) { const r = await det.detect(v); if (r[0]) txt = r[0].rawValue; }
+        else { const w = Math.min(640, v.videoWidth), h = Math.round(w * v.videoHeight / v.videoWidth); c.width = w; c.height = h; x.drawImage(v, 0, 0, w, h); const r = jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (r) txt = r.data; }
+        if (txt) onCode(txt); } } catch (e) { } setTimeout(loop, 220); };
+  loop();
+}
+function findPerson(txt) {
+  const t = String(txt).trim(), m = t.match(/MHD:([SU]):([A-Za-z0-9_-]+)/);
+  if (m) { if (m[1] === 'S') { const s = students().find(x => x.id === m[2]); if (s) return { k: 'S', p: s }; } else { const u = users().find(x => x.id === m[2]); if (u) return { k: 'U', p: u }; } }
+  const L = t.split('\n').map(s => s.trim()).filter(Boolean), nm = (L[0] || '').toUpperCase(), noM = (L[1] || '').match(/:\s*(.+)$/), no = noM ? noM[1].trim().toUpperCase() : '', staffy = /MWALIMU|MTUMISHI|MFANYAKAZI|STAFF|TEACHER/i.test(L[1] || '');
+  const byNo = q => q && (staffy ? users().find(u => String(u.no || '').toUpperCase() === q) : null) || students().find(s => String(s.no || '').toUpperCase() === q) || users().find(u => String(u.no || '').toUpperCase() === q);
+  let p = byNo(no) || (L.length === 1 ? byNo(t.toUpperCase()) : null);
+  if (!p && nm) p = (staffy ? users().find(u => u.name === nm) : null) || students().find(s => s.name === nm) || users().find(u => u.name === nm);
+  if (!p && L.length === 1) { const q = t.toUpperCase(); const S2 = students().filter(s => s.name.includes(q)); if (S2.length === 1) p = S2[0]; }
+  return p ? { k: 'cls' in p ? 'S' : 'U', p } : null;
+}
+function onCode(txt, manual) {
+  const now = Date.now(); if (!manual && LASTQ[txt] && now - LASTQ[txt] < 6000) return; LASTQ[txt] = now;
+  const f = findPerson(txt), cf = CFG(), t = nowHM(), d = K.today(), mode = (K.$('#sm') || {}).value || 'in'; let x;
+  if (!f) x = { ok: 0, name: String(txt).split('\n')[0].slice(0, 40), sub: 'hajapatikana', msg: 'HAYUPO KWENYE ORODHA', t };
+  else if (f.k === 'S') { const s = f.p; if (!isAdmin() && !canGate() && !myCls().some(c => c.id === s.cls)) x = { ok: 0, name: s.name, sub: cname(s.cls), msg: 'SI DARASA LAKO', t };
+    else { const cur = attOf(s.cls, d)[s.id]; if (stv(cur) === 'P' || stv(cur) === 'L') x = { ok: 1, st: stv(cur), name: s.name, sub: cname(s.cls), msg: 'TAYARI ' + (cur.t || ''), t };
+      else { const st = t > cf.lateS ? 'L' : 'P'; patch('a:' + s.cls + ':' + d, { [s.id]: { s: st, t, b: S.uid || 'QR' } }); x = { ok: 1, st, name: s.name, sub: cname(s.cls), msg: st === 'L' ? 'AMECHELEWA ' + t : 'YUPO ' + t, t }; } } }
+  else { const u = f.p, cur = tAtt(d)[u.id] || {};
+    if (!isAdmin() && u.id !== S.uid && !canGate()) x = { ok: 0, name: u.name, sub: 'mtumishi', msg: 'HUNA RUHUSA', t };
+    else if (mode === 'out' || (cur.in && !cur.out && t > cur.in && (now - (LASTQ['o' + u.id] || 0) > 0) && timeDiff(cur.in, t) >= 60)) { patch('t:' + d, { [u.id]: { out: t, s: cur.s || 'P', in: cur.in || null } }); x = { ok: 1, st: 'P', name: u.name, sub: ROLES[u.role] || 'Mwalimu', msg: 'AMETOKA ' + t, t }; }
+    else if (cur.in) x = { ok: 1, st: cur.s, name: u.name, sub: ROLES[u.role] || 'Mwalimu', msg: 'TAYARI ' + cur.in, t };
+    else { const st = t > cf.lateT ? 'L' : 'P'; patch('t:' + d, { [u.id]: { s: st, in: t } }); x = { ok: 1, st, name: u.name, sub: ROLES[u.role] || 'Mwalimu', msg: (st === 'L' ? 'AMECHELEWA ' : 'AMEFIKA ') + t, t }; } }
+  beep(x.ok); SCANS.unshift(x); SCANS = SCANS.slice(0, 200);
+  const r = K.$('#sr'); if (r) { r.style.background = x.ok ? (x.st === 'L' ? 'rgba(217,119,6,.25)' : 'rgba(22,163,74,.25)') : 'rgba(217,38,67,.25)'; r.innerHTML = `<div><div style="font-size:44px">${x.ok ? (x.st === 'L' ? '🟠' : '✅') : '❌'}</div><b style="font-size:20px">${K.esc(x.name)}</b><br><span class="nt">${K.esc(x.sub)}</span><br><b style="font-size:16px">${K.esc(x.msg)}</b></div>`; }
+  const l = K.$('#sl'); if (l) l.innerHTML = SCANS.map(scanRow).join('');
+}
+const timeDiff = (a, b) => { const m = s => +s.slice(0, 2) * 60 + +s.slice(3, 5); return m(b) - m(a); };
+/* ======================= NYARAKA ======================= */
+const DOCCSS = `body{font-family:Cambria,'Times New Roman',Georgia,serif;font-size:11.5pt;color:#111;margin:0}.pg{padding:12mm 14mm;page-break-after:always}.pg:last-child{page-break-after:auto}.hd{text-align:center;line-height:1.35}.hd img{height:62px}.hd .a{font-weight:bold;font-size:10.5pt}.hd .s{font-weight:bold;font-size:13.5pt}.hd .t{font-weight:bold;font-size:12.5pt;margin-top:5px;text-decoration:underline}
+table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #333;padding:4px 5px;font-size:10pt;text-align:center}th{background:#e8eefc}td.n{text-align:left;white-space:nowrap}.reg td,.reg th{font-size:8.5pt;padding:2px}.sig{display:flex;justify-content:space-between;margin-top:26px}.sig div{width:42%;text-align:center;border-top:1px solid #111;padding-top:3px;font-size:10pt}@page{size:A4;margin:0}@media print{.np{display:none}}`;
+function docHead(title, sub) { const c = CFG(); return `<div class="hd">${c.logo ? `<img src="${c.logo}"><br>` : ''}<div class="a">JAMHURI YA MUUNGANO WA TANZANIA</div><div class="a">${K.esc(c.auth)}</div>${c.council ? `<div class="a">${K.esc(c.council)}</div>` : ''}<div class="s">${K.esc(c.school)}</div>${c.addr ? `<div style="font-size:9.5pt">${K.esc(c.addr)}</div>` : ''}<div class="t">${K.esc(title)}</div>${sub ? `<div style="font-size:10.5pt;margin-top:2px">${sub}</div>` : ''}</div><hr>`; }
+function openDoc(title, body, land) { const w = open('', '_blank'); if (!w) return K.toast('Ruhusu pop-up (madirisha mapya).'); w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${K.esc(title)}</title><style>${DOCCSS}${land ? '@page{size:A4 landscape;margin:0}' : ''}.bar{position:sticky;top:0;background:#0b1230;padding:8px;text-align:center}.bar button{font:700 14px Arial;padding:9px 16px;border-radius:10px;border:0;margin:0 4px;cursor:pointer}</style></head><body><div class="bar np"><button onclick="print()">🖨 CHAPISHA / PDF</button><button onclick="close()">✕ FUNGA</button></div>${body}<script>onload=()=>setTimeout(()=>print(),500)<\/script></body></html>`); w.document.close(); }
+function staffRegister() { const m0 = R1.slice(0, 7), D2 = days(m0 + '-01', shift(m0 + '-28', 4)).filter(d => d.slice(0, 7) === m0), U = users().filter(u => u.active !== 0);
+  openDoc('Rejista ya watumishi ' + m0, `<div class="pg">${docHead('REJISTA YA MAHUDHURIO YA WATUMISHI', new Date(m0 + '-01T12:00').toLocaleString('sw', { month: 'long', year: 'numeric' }).toUpperCase())}<table class="reg"><tr><th>#</th><th>JINA</th><th>J</th>${D2.map(d => `<th>${dn(d)}<br>${d.slice(8)}</th>`).join('')}${Object.keys(TS).map(k => `<th>${k}</th>`).join('')}</tr>${U.map((u, i) => `<tr><td>${i + 1}</td><td class="n">${K.esc(u.name)}</td><td>${u.sex}</td>${D2.map(d => `<td>${tmk(d, u)}</td>`).join('')}${Object.keys(TS).map(k => `<td>${D2.filter(d => tmk(d, u) === k).length || ''}</td>`).join('')}</tr>`).join('')}</table><p style="font-size:9pt">${Object.entries(TS).map(([k, v]) => k + ' = ' + v[0]).join(' • ')}</p><div class="sig"><div>Mwalimu wa zamu / Msajili</div><div>${K.esc(CFG().head)}<br>MKUU WA SHULE</div></div></div>`, true); }
+function staffLetter(u, k) { const c = CFG(); openDoc('Barua', `<div class="pg" style="font-size:12.5pt;line-height:1.6">${docHead('', '')}<p style="text-align:right">${K.fd(K.today())}</p><p>${K.esc(u.name)}<br>${K.esc(ROLES[u.role] || 'Mwalimu')}<br>${K.esc(c.school)}</p><p style="text-align:center"><b><u>YAH: KUTOKUWEPO KAZINI BILA TAARIFA</u></b></p><p>Husika na kichwa cha habari hapo juu. Kumbukumbu za mahudhurio zinaonyesha kuwa hukuwepo kazini kwa siku <b>${k}</b> mfululizo hadi tarehe ${K.fd(R1)} bila taarifa wala ruhusa kutoka kwa uongozi.</p><p>Kwa barua hii unatakiwa kuwasilisha maelezo ya maandishi kuhusu kutokuwepo kwako ndani ya siku tatu (3) tangu kupokea barua hii, ili hatua stahiki zichukuliwe kwa mujibu wa taratibu za utumishi wa umma.</p><p>Nakutakia kazi njema.</p><br><p>__________________________<br><b>${K.esc(c.head)}</b><br>MKUU WA SHULE</p></div>`); }
+function register(C) {
+  const m0 = R1.slice(0, 7), D2 = days(m0 + '-01', shift(m0 + '-28', 4)).filter(d => d.slice(0, 7) === m0);
+  openDoc('Rejista ' + m0, C.map(c => `<div class="pg">${docHead('REJISTA YA MAHUDHURIO — ' + cname(c), new Date(m0 + '-01T12:00').toLocaleString('sw', { month: 'long', year: 'numeric' }).toUpperCase())}<table class="reg"><tr><th>#</th><th>JINA</th><th>J</th>${D2.map(d => `<th>${dn(d)}<br>${d.slice(8)}</th>`).join('')}<th>P</th><th>A</th></tr>${stuOf(c).map((s, i) => `<tr><td>${i + 1}</td><td class="n">${K.esc(s.name)}</td><td>${s.sex}</td>${D2.map(d => `<td>${mk(d, s)}</td>`).join('')}<td>${D2.filter(d => ['P', 'L'].includes(mk(d, s))).length}</td><td>${D2.filter(d => mk(d, s) === 'A').length}</td></tr>`).join('')}</table><p style="font-size:9pt">P=Yupo A=Hayupo L=Amechelewa E=Ruhusa</p></div>`).join(''), true);
+}
+function letter(s, k) { const c = CFG(); openDoc('Barua', `<div class="pg" style="font-size:12.5pt;line-height:1.6">${docHead('', '')}<p style="text-align:right">${K.fd(K.today())}</p><p>Kwa: ${K.esc(s.parent || 'MZAZI / MLEZI')}<br>Mzazi/Mlezi wa ${K.esc(s.name)} (${K.esc(cname(s.cls))})</p><p style="text-align:center"><b><u>YAH: UTORO WA MWANAFUNZI ${K.esc(s.name)}</u></b></p><p>Husika na kichwa cha habari hapo juu. Mwanafunzi tajwa hajahudhuria masomo kwa siku <b>${k}</b> mfululizo bila taarifa yoyote kwa uongozi wa shule.</p><p>Kwa barua hii unaombwa kufika shuleni tarehe ______________ saa ________ ukiwa pamoja na mwanafunzi ili kujadili suala hili. Mahudhurio mazuri ni msingi wa ufaulu wa mwanafunzi.</p><p>Nakutakia kila la heri.</p><br><p>__________________________<br><b>${K.esc(c.head)}</b><br>MKUU WA SHULE</p></div>`); }
+/* ======================= RIPOTI ======================= */
+let RPV = 'sum', GP = 'month';
+function govRange() { const t = K.today(), d = new Date(t + 'T12:00:00'); if (GP === 'today') return [t, t]; if (GP === 'week') { const w = (d.getDay() + 6) % 7; return [shift(t, -w), t]; } if (GP === 'month') return [t.slice(0, 8) + '01', t]; return [R0 || shift(t, -27), R1 || t]; }
 function vRp() {
-  if (!R1) R1 = DAY; if (!R0) R0 = shift(R1, -27);
-  const D2 = days(R0, R1), C = CLS && D.classes.some(c => c.id === CLS) ? [CLS] : D.classes.map(c => c.id);
-  const stat = (cls, list) => { let p = 0, a = 0, l = 0, e = 0; list.forEach(d => stuOf(cls).forEach(s => { const v = mk(d, s); if (v === 'P') p++; else if (v === 'A') a++; else if (v === 'L') l++; else if (v === 'E') e++; })); const t = p + a + l + e; return { p, a, l, e, t, pct: t ? Math.round((p + l) * 1000 / t) / 10 : 0 }; };
-  const last = D2.slice(-10), chronic = []; D.students.filter(s => C.includes(s.cls)).forEach(s => { const k = streak(s, R1); if (k >= (+D.cfg.chronic || 3)) chronic.push([s, k]); });
-  const per = D.students.filter(s => C.includes(s.cls)).map(s => { let a = 0, t = 0; D2.forEach(d => { const v = mk(d, s); if (v) t++; if (v === 'A') a++; }); return [s, a, t]; }).filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 30);
-  K.$('#bd').innerHTML = `<div class="card ac noprint"><div class="rw"><label class="nt">Kuanzia <input type="date" class="i" id="r0" value="${R0}" style="width:auto;display:inline-block"></label><label class="nt">Hadi <input type="date" class="i" id="r1" value="${R1}" style="width:auto;display:inline-block"></label>${clsSel('rc', 1)}<button class="btn k" id="reg">🖨 REJISTA YA MWEZI</button><button class="btn k" id="csv">⬇ CSV</button></div></div>
+  const sub = `<div class="tabs noprint" style="margin:0 0 10px">${[['sum', '📈 MUHTASARI'], ['gov', '🏛 TAKWIMU ZA SERIKALI (ME/KE)']].map(([k, l]) => `<button class="${RPV === k ? 'on' : ''}" data-rv="${k}">${l}</button>`).join('')}</div>`;
+  if (RPV === 'gov') return vGov(sub);
+  if (!R1) R1 = DAY; if (!R0) R0 = shift(R1, -27); const cf = CFG(), MC = myCls();
+  const D2 = days(R0, R1), C = CLS && MC.some(c => c.id === CLS) ? [CLS] : MC.map(c => c.id);
+  const stat = (cls, list) => { let p = 0, a = 0, l = 0, e = 0; list.forEach(d => stuOf(cls).forEach(s => { const v = mk(d, s); if (v === 'P') p++; else if (v === 'A') a++; else if (v === 'L') l++; else if (v === 'E') e++; })); const t = p + a + l + e; return { p, a, l, e, t, pct: pct(p + l, t) }; };
+  const last = D2.slice(-10), SS = students().filter(s => C.includes(s.cls)), chronic = SS.map(s => [s, streak(s, R1)]).filter(x => x[1] >= (+cf.chronic || 3));
+  const per = SS.map(s => { let a = 0, t = 0; D2.forEach(d => { const v = mk(d, s); if (v) t++; if (v === 'A') a++; }); return [s, a, t]; }).filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 30);
+  K.$('#bd').innerHTML = sub + `<div class="card ac noprint"><div class="rw"><label class="nt">Kuanzia <input type="date" class="i" id="r0" value="${R0}" style="width:auto;display:inline-block"></label><label class="nt">Hadi <input type="date" class="i" id="r1" value="${R1}" style="width:auto;display:inline-block"></label>${clsSel('rc', 1)}<button class="btn k" id="reg">🖨 REJISTA YA MWEZI</button><button class="btn k" id="csv">⬇ CSV</button></div></div>
     <div class="card"><h2>📈 Asilimia ya mahudhurio — siku 10 za mwisho</h2><div class="bars">${last.map(d => { let s = { t: 0, ok: 0 }; C.forEach(c => { const x = stat(c, [d]); s.t += x.t; s.ok += x.p + x.l; }); const p = s.t ? Math.round(s.ok * 100 / s.t) : 0; return `<div><b>${s.t ? p + '%' : '—'}</b><i style="height:${p}%"></i><span>${dn(d)} ${d.slice(8)}</span></div>`; }).join('')}</div></div>
     <div class="card"><h2>🏫 Muhtasari kwa darasa (${K.fd(R0)} – ${K.fd(R1)}, siku za shule ${D2.length})</h2><div class="tw"><table class="t"><thead><tr><th>Darasa</th><th>Wanafunzi</th><th>Wapo</th><th>Hawapo</th><th>Wamechelewa</th><th>Ruhusa</th><th>% Mahudhurio</th></tr></thead><tbody>${C.map(c => { const x = stat(c, D2); return `<tr><td><b>${K.esc(cname(c))}</b></td><td>${stuOf(c).length}</td><td>${x.p}</td><td>${x.a}</td><td>${x.l}</td><td>${x.e}</td><td><span class="bg ${x.pct >= 90 ? 'g' : x.pct >= 75 ? 'b' : x.pct ? 'r' : ''}">${x.t ? x.pct + '%' : '—'}</span></td></tr>`; }).join('')}</tbody></table></div></div>
-    <div class="card"><h2>🚨 Utoro wa siku ${D.cfg.chronic || 3}+ mfululizo (${chronic.length})</h2>${chronic.length ? `<div class="tw"><table class="t"><tbody>${chronic.map(([s, k]) => `<tr><td><b>${K.esc(s.name)}</b><br><small class="nt">${K.esc(cname(s.cls))}</small></td><td><span class="bg r">siku ${k}</span></td><td>${K.esc(s.parent || '')} ${K.esc(s.phone || '')}</td><td>${s.phone ? `<a class="btn g s" target="_blank" href="${K.wa(s.phone, fill(DEFTPL[1][1], s, k))}">🟢 WA</a> <a class="btn t s" href="${K.sms(s.phone, fill(DEFTPL[1][1], s, k))}">✉ SMS</a>` : '<span class="nt">hakuna simu</span>'} <button class="btn k s" data-let="${s.id}" data-k="${k}">📄 BARUA</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="nt">Hakuna mwanafunzi mwenye utoro wa mfululizo. 👍</p>'}</div>
+    <div class="card"><h2>🚨 Utoro wa siku ${cf.chronic}+ mfululizo (${chronic.length})</h2>${chronic.length ? `<div class="tw"><table class="t"><tbody>${chronic.map(([s, k]) => `<tr><td><b>${K.esc(s.name)}</b><br><small class="nt">${K.esc(cname(s.cls))}</small></td><td><span class="bg r">siku ${k}</span></td><td>${K.esc(s.parent || '')} ${K.esc(s.phone || '')}</td><td>${s.phone ? `<a class="btn g s" target="_blank" href="${K.wa(s.phone, fill(DEFTPL[1][1], s, k))}">🟢 WA</a> <a class="btn t s" href="${K.sms(s.phone, fill(DEFTPL[1][1], s, k))}">✉ SMS</a>` : '<span class="nt">hakuna simu</span>'} <button class="btn k s" data-let="${s.id}" data-k="${k}">📄 BARUA</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="nt">Hakuna mwanafunzi mwenye utoro wa mfululizo. 👍</p>'}</div>
     <div class="card"><h2>📉 Waliokosa zaidi katika kipindi hiki</h2>${per.length ? `<div class="tw"><table class="t"><thead><tr><th>Jina</th><th>Darasa</th><th>Siku alizokosa</th><th>Siku zilizowekwa</th></tr></thead><tbody>${per.map(([s, a, t]) => `<tr><td>${K.esc(s.name)}</td><td>${K.esc(cname(s.cls))}</td><td><b>${a}</b></td><td>${t}</td></tr>`).join('')}</tbody></table></div>` : '<p class="nt">Hakuna utoro uliorekodiwa.</p>'}</div>`;
+  K.$$('[data-rv]').forEach(b => b.onclick = () => { RPV = b.dataset.rv; vRp(); });
   K.$('#r0').onchange = e => { R0 = e.target.value; vRp(); }; K.$('#r1').onchange = e => { R1 = e.target.value; vRp(); };
-  K.$('#rc').onchange = e => { CLS = e.target.value; vRp(); };
-  K.$('#reg').onclick = () => register(C);
+  K.$('#rc').onchange = e => { CLS = e.target.value; vRp(); }; K.$('#reg').onclick = () => register(C);
   K.$('#csv').onclick = () => { const rows = [['Darasa', 'Jina', 'Jinsi'].concat(D2)]; C.forEach(c => stuOf(c).forEach(s => rows.push([cname(c), s.name, s.sex].concat(D2.map(d => mk(d, s)))))); K.download('mahudhurio.csv', '\ufeff' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv'); };
-  K.$$('[data-let]').forEach(b => b.onclick = () => letter(D.students.find(s => s.id === b.dataset.let), +b.dataset.k));
+  K.$$('[data-let]').forEach(b => b.onclick = () => letter(students().find(s => s.id === b.dataset.let), +b.dataset.k));
 }
-function register(C) {
-  const m0 = R1.slice(0, 7), D2 = days(m0 + '-01', shift(m0 + '-28', 4)).filter(d => d.slice(0, 7) === m0), w = open('', '_blank'); if (!w) return K.toast('Ruhusu pop-up.');
-  w.document.write(`<html><head><title>Rejista ${m0}</title><style>body{font-family:Arial;margin:10mm}h2,h3{text-align:center;margin:3px}.reg{border-collapse:collapse;font-size:9.5px;width:100%;margin-bottom:12px;page-break-after:always}.reg th,.reg td{border:1px solid #444;padding:2px 3px;text-align:center}.reg td.n{text-align:left;white-space:nowrap}@page{size:A4 landscape}</style></head><body>${C.map(c => `<h2>${K.esc(D.cfg.school)}</h2><h3>REJISTA YA MAHUDHURIO — ${K.esc(cname(c))} — ${new Date(m0 + '-01T12:00').toLocaleString('sw', { month: 'long', year: 'numeric' }).toUpperCase()}</h3><table class="reg"><tr><th>#</th><th>JINA</th><th>JINSI</th>${D2.map(d => `<th>${dn(d)}<br>${d.slice(8)}</th>`).join('')}<th>P</th><th>A</th></tr>${stuOf(c).map((s, i) => `<tr><td>${i + 1}</td><td class="n">${K.esc(s.name)}</td><td>${s.sex}</td>${D2.map(d => `<td>${mk(d, s) || ''}</td>`).join('')}<td>${D2.filter(d => ['P', 'L'].includes(mk(d, s))).length}</td><td>${D2.filter(d => mk(d, s) === 'A').length}</td></tr>`).join('')}</table>`).join('')}<p>P=Yupo A=Hayupo L=Amechelewa E=Ruhusa</p><script>onload=()=>print()<\/script></body></html>`); w.document.close();
+function govData() {
+  const [a, b] = govRange(), D2 = days(a, b), MC = myCls();
+  const rows = MC.map(c => { const L = stuOf(c.id), reg = sexN(L, () => 1), dd = D2.filter(d => hadReg(c.id, d)), z = () => [0, 0, 0], pr = z(), ab = z(), lt = z(), ex = z();
+    dd.forEach(d => L.forEach(s => { const v = mk(d, s), i = s.sex === 'KE' ? 1 : 0; if (v === 'P' || v === 'L') { pr[i]++; pr[2]++; } if (v === 'A') { ab[i]++; ab[2]++; } if (v === 'L') { lt[i]++; lt[2]++; } if (v === 'E') { ex[i]++; ex[2]++; } }));
+    const n = dd.length || 1, avg = pr.map(x => Math.round(x * 10 / n) / 10), pc = [0, 1, 2].map(i => pct(pr[i], reg[i] * (dd.length))); return { c, reg, days: dd.length, pr, ab, lt, ex, avg, pc }; });
+  const T = { reg: [0, 0, 0], pr: [0, 0, 0], ab: [0, 0, 0], lt: [0, 0, 0], ex: [0, 0, 0], avg: [0, 0, 0], pos: [0, 0, 0] };
+  rows.forEach(r => [0, 1, 2].forEach(i => { T.reg[i] += r.reg[i]; T.pr[i] += r.pr[i]; T.ab[i] += r.ab[i]; T.lt[i] += r.lt[i]; T.ex[i] += r.ex[i]; T.avg[i] = Math.round((T.avg[i] + r.avg[i]) * 10) / 10; T.pos[i] += r.reg[i] * r.days; }));
+  T.pc = [0, 1, 2].map(i => pct(T.pr[i], T.pos[i]));
+  const U = users().filter(u => u.active !== 0), st = { reg: sexN(U, () => 1), pr: [0, 0, 0], ab: [0, 0, 0], ot: [0, 0, 0], pos: [0, 0, 0] };
+  D2.forEach(d => { if (!Object.keys(tAtt(d)).length) return; U.forEach(u => { const v = tmk(d, u), i = u.sex === 'KE' ? 1 : 0; st.pos[i]++; st.pos[2]++; if (v === 'P' || v === 'L' || v === 'S') { st.pr[i]++; st.pr[2]++; } else if (v === 'A') { st.ab[i]++; st.ab[2]++; } else if (v) { st.ot[i]++; st.ot[2]++; } }); });
+  st.pc = [0, 1, 2].map(i => pct(st.pr[i], st.pos[i]));
+  return { a, b, D2, rows, T, st };
 }
-function letter(s, k) {
-  const w = open('', '_blank'); if (!w) return;
-  w.document.write(`<html><head><title>Barua</title><style>body{font-family:Cambria,Georgia,serif;margin:22mm;font-size:12.5pt;line-height:1.6}.c{text-align:center}</style></head><body><div class="c"><b>${K.esc(D.cfg.school)}</b></div><p style="text-align:right">${K.fd(K.today())}</p><p>Kwa: ${K.esc(s.parent || 'MZAZI / MLEZI')}<br>Mzazi/Mlezi wa ${K.esc(s.name)} (${K.esc(cname(s.cls))})</p><p class="c"><b><u>YAH: UTORO WA MWANAFUNZI ${K.esc(s.name)}</u></b></p><p>Husika na kichwa cha habari hapo juu. Mwanafunzi tajwa hajahudhuria masomo kwa siku <b>${k}</b> mfululizo bila taarifa yoyote kwa uongozi wa shule.</p><p>Kwa barua hii unaombwa kufika shuleni tarehe ______________ saa ________ ukiwa pamoja na mwanafunzi ili kujadili suala hili. Mahudhurio mazuri ni msingi wa ufaulu wa mwanafunzi.</p><p>Nakutakia kila la heri.</p><br><p>__________________________<br><b>${K.esc(D.cfg.head)}</b><br>MKUU WA SHULE</p><script>onload=()=>print()<\/script></body></html>`); w.document.close();
+function vGov(sub) {
+  const g = govData(), tri = x => `<td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td>`, H3 = '<th>ME</th><th>KE</th><th>J</th>';
+  K.$('#bd').innerHTML = sub + `<div class="card ac noprint"><div class="rw">${[['today', 'Leo'], ['week', 'Wiki hii'], ['month', 'Mwezi huu'], ['custom', 'Kipindi (muhula)']].map(([k, l]) => `<button class="btn ${GP === k ? 'p' : 'o'} s" data-gp="${k}">${l}</button>`).join('')}${GP === 'custom' ? `<input type="date" class="i" id="g0" value="${g.a}" style="width:auto;margin:0"><input type="date" class="i" id="g1" value="${g.b}" style="width:auto;margin:0">` : ''}<div class="sp" style="flex:1"></div><button class="btn k" id="gpr">🖨 CHAPISHA</button><button class="btn k" id="gcsv">⬇ CSV</button><button class="btn g" id="gwa">🟢 WHATSAPP</button></div><p class="nt">${K.fd(g.a)} – ${K.fd(g.b)} • siku za shule ${g.D2.length}</p></div>
+    <div class="card"><h2>🏛 Mahudhurio ya wanafunzi kwa jinsi</h2><div class="tw"><table class="t" style="text-align:center"><thead><tr><th rowspan="2">Darasa</th><th colspan="3">Waliosajiliwa</th><th colspan="3">Wastani wa waliohudhuria kwa siku</th><th colspan="3">% ya mahudhurio</th><th colspan="3">Jumla ya siku za utoro</th><th colspan="3">Waliochelewa</th><th rowspan="2">Siku</th></tr><tr>${H3.repeat(5)}</tr></thead><tbody>${g.rows.map(r => `<tr><td><b>${K.esc(r.c.name)}</b></td>${tri(r.reg)}${tri(r.avg)}${tri(r.pc.map(x => x + '%'))}${tri(r.ab)}${tri(r.lt)}<td>${r.days}</td></tr>`).join('')}<tr style="font-weight:900"><td>JUMLA</td>${tri(g.T.reg)}${tri(g.T.avg)}${tri(g.T.pc.map(x => x + '%'))}${tri(g.T.ab)}${tri(g.T.lt)}<td></td></tr></tbody></table></div></div>
+    <div class="card"><h2>👨‍🏫 Mahudhurio ya watumishi kwa jinsi</h2><div class="tw"><table class="t"><thead><tr><th></th>${H3}</tr></thead><tbody><tr><td>Waliosajiliwa</td>${tri(g.st.reg)}</tr><tr><td>Siku za kuwepo (ikiwemo safari za kikazi)</td>${tri(g.st.pr)}</tr><tr><td>Siku za kutokuwepo bila ruhusa</td>${tri(g.st.ab)}</tr><tr><td>Ruhusa / ugonjwa</td>${tri(g.st.ot)}</tr><tr><td>% ya mahudhurio</td>${tri(g.st.pc.map(x => x + '%'))}</tr></tbody></table></div></div>`;
+  K.$$('[data-rv]').forEach(b => b.onclick = () => { RPV = b.dataset.rv; vRp(); });
+  K.$$('[data-gp]').forEach(b => b.onclick = () => { GP = b.dataset.gp; vRp(); });
+  if (K.$('#g0')) { K.$('#g0').onchange = e => { R0 = e.target.value; vRp(); }; K.$('#g1').onchange = e => { R1 = e.target.value; vRp(); }; }
+  K.$('#gpr').onclick = () => { const tri2 = x => `<td>${x[0]}</td><td>${x[1]}</td><td><b>${x[2]}</b></td>`; openDoc('Takwimu za mahudhurio', `<div class="pg">${docHead('TAARIFA YA MAHUDHURIO YA WANAFUNZI NA WATUMISHI', `Kipindi: ${K.fd(g.a)} – ${K.fd(g.b)} (siku za shule ${g.D2.length})`)}<table><thead><tr><th rowspan="2">DARASA</th><th colspan="3">WALIOSAJILIWA</th><th colspan="3">WASTANI WA WALIOHUDHURIA</th><th colspan="3">% MAHUDHURIO</th><th colspan="3">SIKU ZA UTORO</th><th colspan="3">WALIOCHELEWA</th></tr><tr>${H3.repeat(5)}</tr></thead><tbody>${g.rows.map(r => `<tr><td class="n">${K.esc(r.c.name)}</td>${tri2(r.reg)}${tri2(r.avg)}${tri2(r.pc.map(x => x + '%'))}${tri2(r.ab)}${tri2(r.lt)}</tr>`).join('')}<tr style="font-weight:bold"><td class="n">JUMLA</td>${tri2(g.T.reg)}${tri2(g.T.avg)}${tri2(g.T.pc.map(x => x + '%'))}${tri2(g.T.ab)}${tri2(g.T.lt)}</tr></tbody></table>
+    <h4 style="margin:12px 0 4px">WATUMISHI</h4><table><thead><tr><th></th>${H3}</tr></thead><tbody><tr><td class="n">Waliosajiliwa</td>${tri2(g.st.reg)}</tr><tr><td class="n">Siku za kuwepo</td>${tri2(g.st.pr)}</tr><tr><td class="n">Siku za kutokuwepo bila ruhusa</td>${tri2(g.st.ab)}</tr><tr><td class="n">Ruhusa / ugonjwa</td>${tri2(g.st.ot)}</tr><tr><td class="n">% ya mahudhurio</td>${tri2(g.st.pc.map(x => x + '%'))}</tr></tbody></table><div class="sig"><div>Mwalimu wa taaluma / Msajili</div><div>${K.esc(CFG().head)}<br>MKUU WA SHULE</div></div></div>`, true); };
+  K.$('#gcsv').onclick = () => { const rows = [['Darasa', 'Waliosajiliwa ME', 'KE', 'J', 'Wastani ME', 'KE', 'J', '% ME', '% KE', '% J', 'Utoro ME', 'KE', 'J', 'Waliochelewa ME', 'KE', 'J', 'Siku']].concat(g.rows.map(r => [r.c.name, ...r.reg, ...r.avg, ...r.pc, ...r.ab, ...r.lt, r.days])).concat([['JUMLA', ...g.T.reg, ...g.T.avg, ...g.T.pc, ...g.T.ab, ...g.T.lt, '']]); K.download('takwimu-mahudhurio.csv', '\ufeff' + rows.map(r => r.map(v => '"' + v + '"').join(',')).join('\n'), 'text/csv'); };
+  K.$('#gwa').onclick = () => { const t = `🏛 *TAKWIMU ZA MAHUDHURIO*\n${CFG().school}\nKipindi: ${K.fd(g.a)} – ${K.fd(g.b)} (siku ${g.D2.length})\n\nWANAFUNZI (ME / KE / J)\nWaliosajiliwa: ${g.T.reg.join(' / ')}\nWastani wa waliohudhuria: ${g.T.avg.join(' / ')}\nAsilimia: ${g.T.pc.map(x => x + '%').join(' / ')}\nSiku za utoro: ${g.T.ab.join(' / ')}\n\nWATUMISHI (ME / KE / J)\nWaliosajiliwa: ${g.st.reg.join(' / ')}\nAsilimia ya mahudhurio: ${g.st.pc.map(x => x + '%').join(' / ')}\n\n— ${CFG().head}`; open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); };
 }
-/* ---------- SMS kwa wazazi ---------- */
-let SMS = { tpl: 0, who: 'all', cls: '' };
-function fill(t, s, k) { return t.replace(/\{JINA\}/g, s.name).replace(/\{DARASA\}/g, cname(s.cls)).replace(/\{MZAZI\}/g, s.parent || 'Mzazi/Mlezi').replace(/\{SHULE\}/g, D.cfg.school).replace(/\{TAREHE\}/g, K.fd(DAY)).replace(/\{SIKU\}/g, k || streak(s, DAY)); }
+/* ======================= SMS ======================= */
+let SMS = { tpl: 0, who: 'all', cls: '' }, SLOG = [];
+function fill(t, s, k) { return t.replace(/\{JINA\}/g, s.name).replace(/\{DARASA\}/g, cname(s.cls)).replace(/\{MZAZI\}/g, s.parent || 'Mzazi/Mlezi').replace(/\{SHULE\}/g, CFG().school).replace(/\{TAREHE\}/g, K.fd(DAY)).replace(/\{SIKU\}/g, k || streak(s, DAY)); }
+const TPL = () => Array.isArray(R.tpl) && R.tpl.length ? R.tpl : DEFTPL.map(([n, t]) => ({ n, t }));
 function recips() {
-  let L = D.students.filter(s => s.phone);
-  if (SMS.cls) L = L.filter(s => s.cls === SMS.cls);
-  if (SMS.who === 'absent') L = L.filter(s => mk(DAY, s) === 'A');
-  if (SMS.who === 'chronic') L = L.filter(s => streak(s, DAY) >= (+D.cfg.chronic || 3));
-  if (SMS.who === 'late') L = L.filter(s => mk(DAY, s) === 'L');
-  const seen = new Set(); return SMS.one ? L : L.filter(s => { const p = K.phone(s.phone); if (seen.has(p + '|' + SMS.tplText)) return true; seen.add(p + '|' + SMS.tplText); return true; });
+  let L = myStu().filter(s => s.phone); if (SMS.cls) L = L.filter(s => s.cls === SMS.cls);
+  if (SMS.who === 'absent') L = L.filter(s => mk(DAY, s) === 'A'); if (SMS.who === 'chronic') L = L.filter(s => streak(s, DAY) >= (+CFG().chronic || 3)); if (SMS.who === 'late') L = L.filter(s => mk(DAY, s) === 'L');
+  return L;
 }
 function vSms() {
-  const T = D.tpl.length ? D.tpl : DEFTPL.map(([n, t]) => ({ id: K.uid('T'), n, t })); if (!D.tpl.length) { D.tpl = T; save(); }
-  if (SMS.tplText == null) SMS.tplText = T[SMS.tpl || 0].t;
-  const L = recips(), noPh = D.students.filter(s => !s.phone).length;
-  K.$('#bd').innerHTML = `<div class="card ac"><h2>📨 Ujumbe kwa wazazi</h2><div class="g3"><label class="f">Kiolezo<select id="tp">${T.map((t, i) => `<option value="${i}" ${+SMS.tpl === i ? 'selected' : ''}>${K.esc(t.n)}</option>`).join('')}</select></label><label class="f">Wapokeaji<select id="wh"><option value="all" ${SMS.who === 'all' ? 'selected' : ''}>Wazazi wote</option><option value="absent" ${SMS.who === 'absent' ? 'selected' : ''}>Walioakosa leo (${K.fd(DAY)})</option><option value="late" ${SMS.who === 'late' ? 'selected' : ''}>Waliochelewa leo</option><option value="chronic" ${SMS.who === 'chronic' ? 'selected' : ''}>Utoro wa siku ${D.cfg.chronic || 3}+</option></select></label><label class="f">Darasa<select id="wc"><option value="">Madarasa yote</option>${D.classes.map(c => `<option value="${c.id}" ${SMS.cls === c.id ? 'selected' : ''}>${K.esc(c.name)}</option>`).join('')}</select></label></div>
-    <label class="f">Ujumbe — tumia {JINA} {DARASA} {MZAZI} {SHULE} {TAREHE} {SIKU}<textarea class="i" rows="4" id="tx">${K.esc(SMS.tplText)}</textarea></label><div class="rw"><span class="nt">Herufi ${SMS.tplText.length} • SMS ${Math.max(1, Math.ceil(SMS.tplText.length / 153))}</span><div class="sp" style="flex:1"></div><button class="btn o s" id="svT">💾 HIFADHI KIOLEZO</button><button class="btn o s" id="nwT">＋ KIOLEZO KIPYA</button></div></div>
-    <div class="card"><div class="rw" style="margin-bottom:8px"><h2 style="margin:0;flex:1">Wapokeaji ${L.length}${noPh ? ` <small class="nt">(${noPh} hawana namba)</small>` : ''}</h2><button class="btn p" id="wiz" ${L.length ? '' : 'disabled'}>▶ TUMA MMOJA BAADA YA MWINGINE</button><button class="btn k" id="cpN">⧉ NAKILI NAMBA ZOTE</button><button class="btn k" id="csvN">⬇ CSV (kwa app ya bulk SMS)</button></div>
-    <div class="tw" id="rl">${L.map((s, i) => `<div class="rec" data-r="${i}"><b style="width:26px">${i + 1}</b><div style="flex:1;min-width:0"><b>${K.esc(s.parent || 'MZAZI')}</b> <small class="nt">${K.esc(s.phone)}</small><br><small class="nt">${K.esc(fill(SMS.tplText, s).slice(0, 120))}…</small></div><a class="btn g s" target="_blank" data-sent="${i}" href="${K.wa(s.phone, fill(SMS.tplText, s))}">🟢 WA</a><a class="btn t s" data-sent="${i}" href="${K.sms(s.phone, fill(SMS.tplText, s))}">✉ SMS</a></div>`).join('') || '<div class="empty">Hakuna mpokeaji (au hawana namba za simu).</div>'}</div></div>
-    <div class="card"><h2>🕘 Kumbukumbu za ujumbe</h2>${D.log.slice(0, 15).map(l => `<div class="nt">• ${new Date(l.at).toLocaleString('en-GB')} — ${K.esc(l.n)} kwa wapokeaji ${l.c}</div>`).join('') || '<p class="nt">Bado.</p>'}</div>`;
+  const T = TPL(); if (SMS.tplText == null) SMS.tplText = (T[SMS.tpl || 0] || T[0]).t;
+  const L = recips(), noPh = myStu().filter(s => !s.phone).length;
+  K.$('#bd').innerHTML = `<div class="card ac"><h2>📨 Ujumbe kwa wazazi</h2><div class="g3"><label class="f">Kiolezo<select id="tp">${T.map((t, i) => `<option value="${i}" ${+SMS.tpl === i ? 'selected' : ''}>${K.esc(t.n)}</option>`).join('')}</select></label><label class="f">Wapokeaji<select id="wh"><option value="all" ${SMS.who === 'all' ? 'selected' : ''}>Wazazi wote</option><option value="absent" ${SMS.who === 'absent' ? 'selected' : ''}>Waliokosa (${K.fd(DAY)})</option><option value="late" ${SMS.who === 'late' ? 'selected' : ''}>Waliochelewa (${K.fd(DAY)})</option><option value="chronic" ${SMS.who === 'chronic' ? 'selected' : ''}>Utoro wa siku ${CFG().chronic}+</option></select></label><label class="f">Darasa<select id="wc"><option value="">Madarasa yote</option>${myCls().map(c => `<option value="${c.id}" ${SMS.cls === c.id ? 'selected' : ''}>${K.esc(c.name)}</option>`).join('')}</select></label></div>
+    <label class="f">Ujumbe — tumia {JINA} {DARASA} {MZAZI} {SHULE} {TAREHE} {SIKU}<textarea class="i" rows="4" id="tx">${K.esc(SMS.tplText)}</textarea></label><div class="rw"><span class="nt">Herufi ${SMS.tplText.length} • SMS ${Math.max(1, Math.ceil(SMS.tplText.length / 153))}</span><div class="sp" style="flex:1"></div>${isAdmin() ? '<button class="btn o s" id="svT">💾 HIFADHI KIOLEZO</button><button class="btn o s" id="nwT">＋ KIOLEZO KIPYA</button>' : ''}</div></div>
+    <div class="card"><div class="rw" style="margin-bottom:8px"><h2 style="margin:0;flex:1">Wapokeaji ${L.length}${noPh ? ` <small class="nt">(${noPh} hawana namba)</small>` : ''}</h2><button class="btn p" id="wiz" ${L.length ? '' : 'disabled'}>▶ TUMA MMOJA BAADA YA MWINGINE</button><button class="btn k" id="cpN">⧉ NAKILI NAMBA ZOTE</button><button class="btn k" id="csvN">⬇ CSV (bulk SMS)</button></div>
+    <div class="tw">${L.map((s, i) => `<div class="rec"><b style="width:26px">${i + 1}</b><div style="flex:1;min-width:0"><b>${K.esc(s.parent || 'MZAZI')}</b> <small class="nt">${K.esc(s.phone)}</small><br><small class="nt">${K.esc(fill(SMS.tplText, s).slice(0, 120))}…</small></div><a class="btn g s" target="_blank" data-sent href="${K.wa(s.phone, fill(SMS.tplText, s))}">🟢 WA</a><a class="btn t s" data-sent href="${K.sms(s.phone, fill(SMS.tplText, s))}">✉ SMS</a></div>`).join('') || '<div class="empty">Hakuna mpokeaji (au hawana namba za simu).</div>'}</div></div>`;
   K.$('#tp').onchange = e => { SMS.tpl = +e.target.value; SMS.tplText = T[SMS.tpl].t; vSms(); };
   K.$('#wh').onchange = e => { SMS.who = e.target.value; vSms(); }; K.$('#wc').onchange = e => { SMS.cls = e.target.value; vSms(); };
-  K.$('#tx').oninput = e => { SMS.tplText = e.target.value; clearTimeout(vSms.t); vSms.t = setTimeout(() => { const p = e.target.selectionStart; vSms(); const t = K.$('#tx'); t.focus(); t.setSelectionRange(p, p); }, 700); };
-  K.$('#svT').onclick = () => { T[SMS.tpl].t = SMS.tplText; D.tpl = T; save(); K.toast('Kiolezo kimehifadhiwa ✔'); };
-  K.$('#nwT').onclick = () => { const n = prompt('Jina la kiolezo:'); if (!n) return; T.push({ id: K.uid('T'), n, t: SMS.tplText }); D.tpl = T; SMS.tpl = T.length - 1; save(); vSms(); };
+  K.$('#tx').oninput = e => { SMS.tplText = e.target.value; };
+  K.$('#tx').onchange = () => vSms();
+  if (K.$('#svT')) { K.$('#svT').onclick = () => { const T2 = TPL().map(x => Object.assign({}, x)); T2[SMS.tpl].t = SMS.tplText; put('tpl', T2); K.toast('Kiolezo kimehifadhiwa ✔'); };
+    K.$('#nwT').onclick = () => { const n = prompt('Jina la kiolezo:'); if (!n) return; const T2 = TPL().concat([{ n, t: SMS.tplText }]); put('tpl', T2); SMS.tpl = T2.length - 1; vSms(); }; }
   K.$$('[data-sent]').forEach(a => a.addEventListener('click', () => a.closest('.rec').classList.add('done')));
   K.$('#cpN').onclick = () => navigator.clipboard.writeText([...new Set(L.map(s => '+' + K.phone(s.phone)))].join(', ')).then(() => K.toast('Namba ' + L.length + ' zimenakiliwa ✔'));
   K.$('#csvN').onclick = () => K.download('wazazi-sms.csv', '\ufeffSimu,Mzazi,Mwanafunzi,Darasa,Ujumbe\n' + L.map(s => ['+' + K.phone(s.phone), s.parent, s.name, cname(s.cls), fill(SMS.tplText, s)].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n'), 'text/csv');
   K.$('#wiz').onclick = () => wizard(L);
 }
 function wizard(L) {
-  let i = 0; D.log.unshift({ at: Date.now(), n: (D.tpl[SMS.tpl] || {}).n || 'Ujumbe', c: L.length }); save();
-  const m = K.modal('<div id="wz"></div>');
+  let i = 0; const m = K.modal('<div id="wz"></div>');
   const draw = () => { if (i >= L.length) { m.close(); K.toast('✔ Umemaliza wapokeaji wote'); return; } const s = L[i], t = fill(SMS.tplText, s);
-    K.$('#wz', m).innerHTML = `<h3>▶ Mpokeaji ${i + 1} / ${L.length}</h3><div class="bar" style="height:8px;border-radius:6px;background:var(--in);margin-bottom:10px"><i style="display:block;height:100%;width:${i * 100 / L.length}%;background:linear-gradient(90deg,#16a34a,#22d36b);border-radius:6px"></i></div><p><b>${K.esc(s.parent || 'MZAZI')}</b> • ${K.esc(s.phone)}<br><span class="nt">${K.esc(s.name)} • ${K.esc(cname(s.cls))}</span></p><div style="background:var(--in);padding:10px;border-radius:12px;margin-bottom:10px">${K.esc(t)}</div><div class="rw"><a class="btn g" target="_blank" id="wa" href="${K.wa(s.phone, t)}">🟢 WHATSAPP</a><a class="btn t" id="sm" href="${K.sms(s.phone, t)}">✉ SMS</a><button class="btn k" id="sk">RUKA ⟶</button><button class="btn o" data-close>SIMAMISHA</button></div><p class="nt">Baada ya kutuma, rudi hapa — mpokeaji anayefuata atatokea.</p>`;
-    K.$('#wa', m).onclick = K.$('#sm', m).onclick = () => setTimeout(() => { i++; draw(); }, 600); K.$('#sk', m).onclick = () => { i++; draw(); }; K.$$('[data-close]', m).forEach(b => b.onclick = () => m.close()); };
+    K.$('#wz', m).innerHTML = `<h3>▶ Mpokeaji ${i + 1} / ${L.length}</h3><div style="height:8px;border-radius:6px;background:var(--in);margin-bottom:10px"><i style="display:block;height:100%;width:${i * 100 / L.length}%;background:linear-gradient(90deg,#16a34a,#22d36b);border-radius:6px"></i></div><p><b>${K.esc(s.parent || 'MZAZI')}</b> • ${K.esc(s.phone)}<br><span class="nt">${K.esc(s.name)} • ${K.esc(cname(s.cls))}</span></p><div style="background:var(--in);padding:10px;border-radius:12px;margin-bottom:10px">${K.esc(t)}</div><div class="rw"><a class="btn g" target="_blank" id="wa" href="${K.wa(s.phone, t)}">🟢 WHATSAPP</a><a class="btn t" id="smx" href="${K.sms(s.phone, t)}">✉ SMS</a><button class="btn k" id="sk">RUKA ⟶</button><button class="btn o" id="wzx">SIMAMISHA</button></div><p class="nt">Baada ya kutuma, rudi hapa — mpokeaji anayefuata atatokea.</p>`;
+    K.$('#wa', m).onclick = K.$('#smx', m).onclick = () => setTimeout(() => { i++; draw(); }, 600); K.$('#sk', m).onclick = () => { i++; draw(); }; K.$('#wzx', m).onclick = () => m.close(); };
   draw();
 }
+/* ======================= MIPANGILIO ======================= */
 function vSet() {
-  K.$('#bd').innerHTML = `<div class="card ac"><h2>⚙ Mipangilio</h2><div class="g2"><label class="f">Jina la shule<input id="s1" value="${K.esc(D.cfg.school)}"></label><label class="f">Mkuu wa shule<input id="s2" value="${K.esc(D.cfg.head)}"></label></div><div class="g2"><label class="f">Simu ya shule<input id="s3" value="${K.esc(D.cfg.phone)}"></label><label class="f">Utoro wa mfululizo unaoonyeshwa kama tahadhari (siku)<input id="s4" type="number" min="2" value="${D.cfg.chronic || 3}"></label></div><button class="btn p" id="sv">💾 HIFADHI</button></div>
-    <div class="card"><h2>Hifadhi</h2><div class="rw"><button class="btn k" onclick="K.changePw()">🔑 BADILI NENOSIRI</button><button class="btn k" onclick="K.backup()">💾 BACKUP</button><button class="btn k" onclick="K.restore()">📂 RESTORE</button></div><p class="nt">Data zinahifadhiwa kwenye kifaa hiki. Chukua BACKUP mara kwa mara.</p></div>`;
-  K.$('#sv').onclick = () => { Object.assign(D.cfg, { school: K.$('#s1').value.trim(), head: K.$('#s2').value.trim(), phone: K.$('#s3').value.trim(), chronic: +K.$('#s4').value || 3 }); save(); K.toast('Imehifadhiwa ✔'); };
+  const c = CFG(), ad = isAdmin(), on = S.mode === 'online';
+  K.$('#bd').innerHTML = `${on ? `<div class="card ac"><h2>🌐 Kituo</h2><p>Kituo: <b>${K.esc(S.cname || '')}</b> • Namba: <b style="font-size:20px;letter-spacing:2px">${K.esc(S.c)}</b><br>Umeingia kama: <b>${S.uid === 'ADMIN' ? 'Msimamizi wa kituo' : K.esc((ME() || {}).name || S.name)}</b> (${S.role === 'admin' ? 'msimamizi' : 'mwalimu'})</p><p class="nt">Mabadiliko yanayosubiri: ${Object.keys(PEND).length} • Usawazishaji wa mwisho: ${S.lastOk ? new Date(S.lastOk).toLocaleString('en-GB') : '—'}${SYNC_ERR ? ' • ⚠ ' + K.esc(SYNC_ERR) : ''}</p>
+    <div class="rw"><button class="btn g" id="sy">🔄 SAWAZISHA SASA</button>${ad ? '<button class="btn k" id="full">⬆ PAKIA DATA ZOTE ZA KIFAA HIKI TENA</button>' : ''}${S.uid === 'ADMIN' ? '<button class="btn k" id="apw">🔑 BADILI NENOSIRI LA MSIMAMIZI</button>' : ''}<button class="btn r" id="lo">🚪 TOKA</button></div></div>` : `<div class="card ac"><h2>📴 Kifaa hiki tu</h2><p class="nt">Data ziko kwenye kifaa hiki pekee. Hamia mtandaoni ili walimu wajaze kwenye simu zao na Mkuu aone papo hapo.</p><div class="rw"><button class="btn g" id="mv">🌐 HAMIA MTANDAONI (FUNGUA / INGIA KITUO)</button><button class="btn k" onclick="K.changePw()">🔑 BADILI NENOSIRI LA KIFAA</button><button class="btn r" id="lo">🚪 TOKA</button></div></div>`}
+    ${ad ? `<div class="card"><h2>⚙ Taarifa za shule (zinatumika kwenye ripoti, barua na SMS)</h2><div class="g2"><label class="f">Jina la shule<input id="s1" value="${K.esc(c.school)}"></label><label class="f">Mkuu wa shule<input id="s2" value="${K.esc(c.head)}"></label><label class="f">Wizara / Ofisi<input id="s5" value="${K.esc(c.auth)}"></label><label class="f">Halmashauri<input id="s6" value="${K.esc(c.council)}"></label><label class="f">Anwani<input id="s7" value="${K.esc(c.addr)}"></label><label class="f">Simu ya shule<input id="s3" value="${K.esc(c.phone)}"></label></div>
+      <div class="g3"><label class="f">Wanafunzi wanachelewa baada ya<input id="s8" type="time" value="${c.lateS}"></label><label class="f">Watumishi wanachelewa baada ya<input id="s9" type="time" value="${c.lateT}"></label><label class="f">Tahadhari ya utoro wa mfululizo (siku)<input id="s4" type="number" min="2" value="${c.chronic}"></label></div>
+      <div class="rw"><div style="width:64px;height:64px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden">${c.logo ? `<img src="${c.logo}" style="max-width:100%;max-height:100%">` : '<span style="color:#888;font-size:11px">nembo</span>'}</div><button class="btn k s" id="lg">🖼 NEMBO</button><div class="sp" style="flex:1"></div><button class="btn p" id="sv">💾 HIFADHI</button></div></div>
+    <div class="card"><h2>Hifadhi nakala</h2><div class="rw"><button class="btn k" id="bk">💾 BACKUP (faili)</button><button class="btn k" id="rs">📂 RESTORE</button></div><p class="nt">${on ? 'Data ziko salama kwenye seva; backup ni ya ziada.' : 'Chukua BACKUP mara kwa mara.'}</p></div>` : ''}`;
+  if (K.$('#sy')) K.$('#sy').onclick = async () => { await sync(); vSet(); };
+  if (K.$('#full')) K.$('#full').onclick = () => { if (!confirm('Pakia rekodi zote (' + Object.keys(R).length + ') za kifaa hiki kwenda kwenye seva?')) return; Object.keys(R).forEach(k => PEND[k] = { m: 0 }); touch(); sync(); };
+  if (K.$('#apw')) K.$('#apw').onclick = async () => { const o = prompt('Nenosiri la sasa:'); if (o == null) return; const n = prompt('Nenosiri jipya:'); if (!n) return; const j = await api('/center/pw', { tok: S.tok, old: o, new: n }); K.toast(j.ok ? 'Nenosiri limebadilishwa ✔' : '⚠ ' + j.err); };
+  if (K.$('#mv')) K.$('#mv').onclick = () => { const m = K.modal(`<h3>🌐 Hamia mtandaoni</h3><div style="display:grid;gap:8px"><button class="btn g b" id="m1">🏫 FUNGUA KITUO KIPYA (na hamisha data hizi)</button><button class="btn p b" id="m2">🔓 INGIA KITUO KILICHOPO</button><button class="btn o b" data-close>FUNGA</button></div>`); K.$('#m1', m).onclick = () => { m.close(); newCenterScreen(); }; K.$('#m2', m).onclick = () => { m.close(); loginScreen(); }; };
+  K.$('#lo').onclick = () => logout();
+  if (!ad) return;
+  K.$('#sv').onclick = () => { put('cfg', Object.assign({}, R.cfg || {}, { school: K.$('#s1').value.trim(), head: K.$('#s2').value.trim(), auth: K.$('#s5').value.trim(), council: K.$('#s6').value.trim(), addr: K.$('#s7').value.trim(), phone: K.$('#s3').value.trim(), lateS: K.$('#s8').value || '07:30', lateT: K.$('#s9').value || '07:30', chronic: +K.$('#s4').value || 3 })); K.toast('Imehifadhiwa ✔'); };
+  K.$('#lg').onclick = async () => { const [f] = await K.pick('image/*'); if (!f) return; const u = await K.readFile(f), im = new Image(); await new Promise(r => { im.onload = r; im.src = u; }); const s = Math.min(1, 260 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = im.width * s; cv.height = im.height * s; cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); put('cfg', Object.assign({}, R.cfg || {}, { logo: cv.toDataURL('image/png') })); vSet(); };
+  K.$('#bk').onclick = () => K.download('mahudhurio-' + (S.c || 'kifaa') + '-' + K.today() + '.json', JSON.stringify({ app: 'mahud2', R }));
+  K.$('#rs').onclick = async () => { const [f] = await K.pick('.json'); if (!f) return; try { const o = JSON.parse(await K.readFile(f, 'text')); if (o.app !== 'mahud2' || !o.R) throw 0; if (!confirm('Rudisha rekodi ' + Object.keys(o.R).length + '? Zitaungana na zilizopo.')) return; Object.entries(o.R).forEach(([k, v]) => { R[k] = v; PEND[k] = { m: 0 }; }); touch(); main(); K.toast('Imerudishwa ✔'); } catch (x) { alert('Faili si sahihi.'); } };
 }
-(async () => { D = Object.assign(D, (await K.db.get('mahud').catch(() => null)) || {}); K.start(() => render()); })();
+/* ======================= KUANZA ======================= */
+function migrate(D) { // toleo la 1 → rekodi
+  const o = {}; if (D.cfg) o.cfg = D.cfg; (D.classes || []).forEach(c => o['c:' + c.id] = { name: c.name }); (D.students || []).forEach(s => o['s:' + s.id] = stRec(s));
+  Object.entries(D.att || {}).forEach(([d, C]) => Object.entries(C || {}).forEach(([c, A]) => { const x = {}; Object.entries(A || {}).forEach(([sid, v]) => { if (v) x[sid] = { s: v }; }); if (Object.keys(x).length) o['a:' + c + ':' + d] = x; }));
+  if (D.tpl && D.tpl.length) o.tpl = D.tpl.map(t => ({ n: t.n, t: t.t })); return o;
+}
+(async () => {
+  K.theme(); if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
+  R = (await K.db.get('R').catch(() => null)) || {}; PEND = (await K.db.get('PEND').catch(() => null)) || {}; S = LSg('mahud_sess') || {};
+  if (!Object.keys(R).length) { const old = await K.db.get('mahud').catch(() => null); if (old && (old.classes || []).length) { R = migrate(old); await K.db.set('R', R); if (!S.mode) { S = { mode: 'local' }; saveS(); } } }
+  if (S.mode === 'online' && S.tok) { main(); sync(); }
+  else if (S.mode === 'local' && sessionStorage.getItem('mahud_in') === '1') main();
+  else startScreen();
+})();
 </script>
 
 </body></html>
