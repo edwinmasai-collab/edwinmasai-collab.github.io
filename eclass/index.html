@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MASSAI E-CLASS</title><meta name="theme-color" content="#0b1230"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#070b1f;--bg2:#0d1433;--card:rgba(16,24,58,.82);--ln:rgba(255,255,255,.12);--tx:#e9f0ff;--mu:#9fb0d6;--pk:#ff4fa3;--bl:#1e90ff;--gr:#22d36b;--ye:#ffd400;--rd:#ff3b5c;--in:rgba(255,255,255,.06);--sh:0 18px 50px rgba(0,0,0,.35)}
+html.light{--bg:#eef2fb;--bg2:#ffffff;--card:rgba(255,255,255,.92);--ln:rgba(10,20,60,.12);--tx:#0d1530;--mu:#56618a;--in:#f4f6fc;--sh:0 10px 30px rgba(20,30,80,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.18),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(34,211,107,.12),transparent 60%),var(--bg);background-attachment:fixed}
+html.light body{background:radial-gradient(1100px 600px at 0% 0%,rgba(255,79,163,.10),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(30,144,255,.10),transparent 60%),var(--bg)}
+a{color:var(--bl)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lg{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--pk),var(--bl));box-shadow:0 0 26px rgba(255,79,163,.4);flex:none}
+.top h1{margin:0;font-size:19px;letter-spacing:.04em;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .top h1{background:linear-gradient(90deg,#c2185b,#1e40af);-webkit-background-clip:text;background-clip:text}
+.top small{display:block;color:var(--mu);font-size:12px}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--ln);background:var(--in);color:var(--tx);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:linear-gradient(90deg,#ff3b8d,#1e90ff);border-color:transparent;color:#fff}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:var(--sh);position:relative;margin-bottom:14px}
+.card.ac:before{content:'';position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--ye),var(--rd),var(--pk),var(--gr),var(--bl))}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#fff;background:#2a3a78;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:inherit;line-height:1.2}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.p{background:linear-gradient(90deg,#ff3b8d,#1e90ff)}.btn.g{background:#16a34a}.btn.y{background:#c78a00}.btn.r{background:#d92643}.btn.k{background:#3a4566}.btn.t{background:#0d9488}.btn.o{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+.btn.s{padding:7px 10px;font-size:12px;border-radius:10px}.btn.b{width:100%;justify-content:center;padding:13px}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mu);margin-bottom:9px;letter-spacing:.02em}
+label.f input,label.f select,label.f textarea,input.i,select.i,textarea.i{display:block;width:100%;margin-top:5px;padding:10px 11px;border-radius:11px;border:1px solid var(--ln);background:var(--in);color:var(--tx);font-size:14.5px;font-family:inherit;outline:none}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--pk)!important;box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+.nt{color:var(--mu);font-size:13px;line-height:1.55}.er{color:#ff8a9c;font-weight:800;font-size:13px;min-height:16px}
+.tw{overflow:auto;border-radius:12px;border:1px solid var(--ln)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th{background:rgba(30,144,255,.14);text-align:left;padding:8px;white-space:nowrap;position:sticky;top:0}table.t td{padding:7px 8px;border-top:1px solid var(--ln);vertical-align:middle}
+.bg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(127,127,127,.18)}
+.bg.g{background:rgba(34,211,107,.2);color:#22c55e}.bg.r{background:rgba(255,59,92,.2);color:#ff6b84}.bg.y{background:rgba(255,212,0,.18);color:#d4a900}.bg.b{background:rgba(30,144,255,.2);color:#4ea8ff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}.kp>div{padding:12px;border-radius:16px;background:var(--in);border:1px solid var(--ln)}.kp b{display:block;font-size:24px}.kp span{font-size:12px;color:var(--mu)}
+.empty{text-align:center;padding:30px 10px;color:var(--mu)}
+#kToast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:#0b1530;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:9999;transition:.3s;border:1px solid var(--pk);max-width:92vw;pointer-events:none}#kToast.on{opacity:1;transform:translate(-50%,0)}
+.kM{position:fixed;inset:0;z-index:9000;background:rgba(3,6,20,.7);display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.kM>.bx{width:min(640px,100%);background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+.kM>.bx.w{width:min(1000px,100%)}
+.kM h3{margin:0 0 12px}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{width:min(420px,100%);text-align:center;padding:26px 22px}
+.lock .lg{width:70px;height:70px;font-size:36px;margin:0 auto 10px;border-radius:22px}
+.lock h1{margin:4px 0;font-size:22px;background:linear-gradient(90deg,var(--ye),#ff8fc8,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot{text-align:center;color:var(--mu);font-size:11.5px;margin-top:18px;line-height:1.7}
+.foot b{color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--in);border:1px solid var(--ln);font-size:12.5px;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important;color:#000}.noprint,.top,.tabs,#kToast{display:none!important}.card{box-shadow:none;border:0;background:#fff;padding:0}}
+
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cc{padding:14px;border-radius:18px;background:var(--in);border:1px solid var(--ln);cursor:pointer;position:relative;overflow:hidden;transition:.2s}
+.cc:hover{transform:translateY(-2px);border-color:var(--pk)}
+.cc:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--c1,#ff3b8d),#1e90ff)}
+.ch b{display:block;font-size:16px}.ch small{color:var(--mu)}
+.pc{padding:12px 14px}.pc .pi{font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--in);flex:none}
+.t-note{border-left:4px solid #ff3b8d}.t-video{border-left:4px solid #0d9488}.t-asg{border-left:4px solid #c78a00}.t-quiz{border-left:4px solid #16a34a}
+.vid{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:8px 0}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vv{width:100%;max-height:70vh;border-radius:14px;background:#000;margin:8px 0}
+.tb{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.ed{min-height:220px;max-height:55vh;overflow:auto;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--in);outline:none;line-height:1.6;font-size:15px}
+.ed:focus{border-color:var(--pk)}
+.ed img,.nb img{max-width:100%;border-radius:8px}
+.ed table,.nb table{border-collapse:collapse;margin:6px 0}.ed td,.ed th,.nb td,.nb th{border:1px solid var(--ln);padding:5px 9px}.nb th,.ed th{background:rgba(30,144,255,.14)}
+.nb{line-height:1.7;font-size:15.5px;overflow-x:auto}.nb h2{font-size:19px}.nb h3{font-size:16.5px}
+.qq{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--in);border:1px solid var(--ln)}
+.qq>b{display:block;margin-bottom:6px;white-space:pre-wrap;line-height:1.45}
+.op{display:block;padding:7px 9px;margin:4px 0;border-radius:9px;cursor:pointer;border:1px solid transparent}.op:hover{border-color:var(--ln)}
+.op.ok{background:rgba(34,211,107,.16);border-color:#16a34a}
+.ans{padding:10px;border-radius:10px;background:var(--in);border:1px dashed var(--ln);margin:6px 0}
+.qe{padding:10px;border-radius:12px;border:1px solid var(--ln);margin:8px 0;background:var(--in)}.qe textarea,.qe select,.qe input{margin:5px 0}
+.ig{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ig img{height:130px;border-radius:10px;cursor:pointer;border:1px solid var(--ln);object-fit:cover}
+.qr{background:#fff;padding:8px;border-radius:12px}.qr svg{width:100%;display:block}
+.rv{padding:8px 10px;border-radius:10px;border:1px solid var(--ln);margin:5px 0;background:var(--in)}
+.hl li{margin:5px 0;line-height:1.55}
+@media(max-width:600px){.sh{grid-template-columns:1fr!important}.ig img{height:100px}}
+
+</style></head><body>
+<script src="qrcode.js"></script><script>window.APPCFG={"id": "eclass", "name": "MASSAI E-CLASS", "icon": "🏫", "tagline": "Darasa la mtandaoni — notes, video, kazi za nyumbani, majaribio, kusahihisha na daftari la alama", "guest": ["🎓 MWANAFUNZI: INGIA DARASANI", "guest"]};</script>
+<script>
+/* ===== MASSAI KIT — msingi wa programu za MASSAI (c) Edwin Brown Massai 2026 ===== */
+const OWNER = { n: 'EDWIN BROWN MASSAI', wa: '+255 762 083 408', call: '+255 711 509 830', extra: '+255 502 256', mail: 'edwinmasai@gmail.com', tag: 'HATERS MAKE US PERFECT' };
+const K = (() => {
+  const C = window.APPCFG, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LS = { get(k, d) { try { const v = localStorage.getItem(C.id + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(C.id + '_' + k, JSON.stringify(v)); } catch (e) { } } };
+  /* IndexedDB: hifadhi kubwa (picha, video, miradi) */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('massai-' + C.id, 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (m, f) => { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('kv', m), s = t.objectStore('kv'), q = f(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  const db = { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), keys: () => tx('readonly', s => s.getAllKeys()) };
+  const toast = t => { let el = $('#kToast'); if (!el) { el = document.createElement('div'); el.id = 'kToast'; document.body.appendChild(el); } el.textContent = t; el.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 3800); };
+  function modal(html, wide) { const m = document.createElement('div'); m.className = 'kM'; m.innerHTML = `<div class="bx ${wide ? 'w' : ''}">${html}</div>`; document.body.appendChild(m); m.addEventListener('mousedown', e => { if (e.target === m) m.remove(); }); m.close = () => m.remove(); $$('[data-close]', m).forEach(b => b.onclick = () => m.remove()); return m; }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'h' + h; } }
+  const pwKey = () => C.id + '_pwh', DEF = 'Denisia';
+  async function pwOk(p) { const h = localStorage.getItem(pwKey()); return h ? h === await sha('MASSAI|' + p) : p === DEF; }
+  const footer = () => `<div class="foot">${esc(C.name)} • <b>${OWNER.n}</b> © 2026 • B.A. Education (Hons)<br>WhatsApp ${OWNER.wa} • Call/SMS ${OWNER.call} • ${OWNER.extra} • ${OWNER.mail}<br><i>${OWNER.tag}</i></div>`;
+  function lockScreen(go) {
+    document.body.innerHTML = `<div class="lock"><div class="card ac"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><h1>${esc(C.name)}</h1><p class="nt" style="margin:0 0 16px">${esc(C.tagline)}</p>
+      <label class="f" style="text-align:left">NENOSIRI / PASSWORD<input id="kPw" type="password" autocomplete="current-password"></label>
+      <button class="btn p b" id="kGo">🔓 INGIA / SIGN IN</button><p class="er" id="kEr"></p>
+      ${C.guest ? `<button class="btn o b" id="kGuest" style="margin-top:4px">${C.guest[0]}</button>` : ''}
+      <p class="nt" style="font-size:12px;margin-top:12px">Nenosiri la mwanzo: <b>Denisia</b> — utaweza kulibadilisha ndani ya mfumo.</p></div>${footer()}</div>`;
+    const go2 = async () => { if (await pwOk($('#kPw').value)) { sessionStorage.setItem(C.id + '_in', '1'); go('admin'); } else $('#kEr').textContent = 'Nenosiri si sahihi. / Wrong password.'; };
+    $('#kGo').onclick = go2; $('#kPw').onkeydown = e => { if (e.key === 'Enter') go2(); }; $('#kPw').focus();
+    if (C.guest) $('#kGuest').onclick = () => go('guest');
+  }
+  function changePw() {
+    const m = modal(`<h3>🔑 Badili nenosiri / Change password</h3><label class="f">Nenosiri la sasa<input id="cp0" type="password"></label><label class="f">Nenosiri jipya (alama 1 au zaidi)<input id="cp1" type="password"></label><label class="f">Rudia nenosiri jipya<input id="cp2" type="password"></label><p class="er" id="cpE"></p><div class="rw"><button class="btn p" id="cpG">✔ HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+    $('#cpG', m).onclick = async () => { const e = t => $('#cpE', m).textContent = t; if (!(await pwOk($('#cp0', m).value))) return e('Nenosiri la sasa si sahihi.'); const n = $('#cp1', m).value; if (n.length < 1) return e('Andika nenosiri jipya.'); if (n !== $('#cp2', m).value) return e('Manenosiri hayalingani.'); localStorage.setItem(pwKey(), await sha('MASSAI|' + n)); m.close(); toast('Nenosiri limebadilishwa ✔'); };
+  }
+  function theme(t) { if (t) LS.set('theme', t); document.documentElement.classList.toggle('light', LS.get('theme', 'dark') === 'light'); }
+  const lockNow = () => { sessionStorage.removeItem(C.id + '_in'); location.reload(); };
+  function download(name, data, type) { const b = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  const readFile = (f, as) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; as === 'text' ? r.readAsText(f) : as === 'buf' ? r.readAsArrayBuffer(f) : r.readAsDataURL(f); });
+  const pick = (accept, multi) => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept || ''; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click(); });
+  async function backup() { const ks = await db.keys(), o = { app: C.id, at: new Date().toISOString(), kv: {} }; for (const k of ks) o.kv[k] = await db.get(k); download(C.id + '-hifadhi-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(o)); }
+  async function restore() { const [f] = await pick('.json'); if (!f) return; try { const o = JSON.parse(await readFile(f, 'text')); if (o.app !== C.id) throw new Error('Faili hili si la ' + C.name); if (!confirm('Rudisha data kutoka kwenye faili hili? Data za sasa zitaandikwa juu.')) return; for (const [k, v] of Object.entries(o.kv || {})) await db.set(k, v); toast('Data zimerudishwa ✔'); setTimeout(() => location.reload(), 700); } catch (e) { alert('⚠ ' + e.message); } }
+  const phone = p => { let d = String(p || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(d)) d = '255' + d.slice(1); else if (/^[67]\d{8}$/.test(d)) d = '255' + d; return d; };
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
+  const fd = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+  const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function start(main) {
+    theme();
+    if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    const go = mode => { document.body.innerHTML = ''; main(mode || 'admin'); };
+    if (C.open || sessionStorage.getItem(C.id + '_in') === '1') go('admin'); else lockScreen(go);
+  }
+  function header(tabs, cur, onTab, extra) {
+    return `<div class="top noprint"><div class="lg"${C.img ? ' style="background:none;box-shadow:none;width:96px;height:96px"' : ''}>${C.img ? '<img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain">' : C.icon}</div><div><h1>${esc(C.name)}</h1><small>${esc(C.tagline)}</small></div><div class="sp"></div>${extra || ''}
+      <button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')" title="Mwanga / Giza">🌓</button>
+      <button class="btn o s" onclick="K.menu()" title="Zaidi">☰</button></div>
+      ${tabs ? `<div class="tabs noprint">${tabs.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>` : ''}`;
+  }
+  function menu() { const m = modal(`<h3>☰ ${esc(C.name)}</h3><div style="display:grid;gap:8px"><button class="btn k b" id="mPw">🔑 Badili nenosiri</button><button class="btn k b" id="mBk">💾 Hifadhi nakala (backup)</button><button class="btn k b" id="mRs">📂 Rudisha nakala (restore)</button><a class="btn k b" href="../">⌂ MASSAI HUB</a><button class="btn r b" id="mLk">🔒 Funga / Toka</button></div>${footer()}`); $('#mPw', m).onclick = () => { m.close(); changePw(); }; $('#mBk', m).onclick = backup; $('#mRs', m).onclick = restore; $('#mLk', m).onclick = lockNow; }
+  return { C, $, $$, esc, LS, db, toast, modal, sha, footer, changePw, theme, lockNow, download, readFile, pick, backup, restore, phone, today, fd, uid, start, header, menu, wa: (p, t) => 'https://wa.me/' + phone(p) + '?text=' + encodeURIComponent(t), sms: (p, t) => 'sms:+' + phone(p) + '?body=' + encodeURIComponent(t) };
+})();
+
+</script>
+<script>
+/* ======================= MASSAI E-CLASS — msingi ======================= */
+const SRV0 = 'https://massai-eclass.edwinmasai.workers.dev';
+let D = { cfg: { school: 'SHULE YA SEKONDARI MWAMAGEMBE', teacher: '', srv: SRV0 }, classes: [], posts: {}, subs: {}, ob: [] }, TAB = 'cl', CUR = null, CT = 'st', MODE = 'admin';
+const save = () => K.db.set('ecl', D);
+const LET = 'ABCDEFGH';
+const TYPES = { note: ['📘', 'NOTES'], video: ['🎬', 'VIDEO'], asg: ['📝', 'KAZI YA NYUMBANI'], quiz: ['🧪', 'JARIBIO (QUIZ)'] };
+const SUBJ = ['BIOLOGY', 'CHEMISTRY', 'PHYSICS', 'BASIC MATHEMATICS', 'GEOGRAPHY', 'HISTORY', 'HISTORIA YA TANZANIA NA MAADILI', 'CIVICS', 'ENGLISH LANGUAGE', 'KISWAHILI', 'LITERATURE IN ENGLISH', 'BOOK KEEPING', 'COMMERCE', 'BUSINESS STUDIES', 'AGRICULTURE', 'COMPUTER SCIENCE', 'INFORMATION AND COMPUTER STUDIES', 'BIBLE KNOWLEDGE', 'ELIMU YA DINI YA KIISLAMU', 'FOOD AND HUMAN NUTRITION', 'PHYSICAL EDUCATION', 'FINE ART', 'MENGINEYO'];
+const grd = p => p == null || isNaN(p) ? '' : p >= 75 ? 'A' : p >= 65 ? 'B' : p >= 45 ? 'C' : p >= 30 ? 'D' : 'F';
+const norm = s => String(s == null ? '' : s).trim().toUpperCase().replace(/\s+/g, ' ').replace(/[.,;:!?]+$/, '');
+const fdt = t => t ? new Date(t).toLocaleString('sw-TZ', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const dueTxt = d => { if (!d) return ''; const ms = Date.parse(d + 'T23:59:59') - Date.now(), dd = Math.ceil(ms / 86400000); return ms < 0 ? `<span class="bg r">⏰ muda umepita (${K.fd(d)})</span>` : dd <= 1 ? `<span class="bg y">⏰ leo/kesho (${K.fd(d)})</span>` : `<span class="bg b">⏰ hadi ${K.fd(d)} (siku ${dd})</span>`; };
+const late = (d, at) => d && at && at > Date.parse(d + 'T23:59:59');
+const code6 = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; const r = crypto.getRandomValues(new Uint8Array(6)); r.forEach(x => s += A[x % A.length]); return s; };
+const tok = () => [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+function qrSVG(t) { try { const q = qrcode(0, 'M'); q.addData(t); q.make(); const n = q.getModuleCount(); let p = ''; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) p += `M${c},${r}h1v1h-1z`; return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fff"/><path d="${p}" fill="#000"/></svg>`; } catch (e) { return ''; } }
+const joinLink = c => location.origin + location.pathname + '?jiunga=' + c;
+/* ---------- seva ---------- */
+async function api(path, body, base) {
+  base = String(base || D.cfg.srv || SRV0).replace(/\/+$/, '');
+  const r = await fetch(base + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+  let j; try { j = await r.json(); } catch (x) { j = { ok: 0, err: 'Seva haijajibu ipasavyo (' + r.status + ').' }; } return j;
+}
+async function push(path, body) { // mwalimu: tuma au weka kwenye foleni
+  try { const j = await api(path, body); if (j.ok) return j; if (j.err && !/ruhusa|haipo/i.test(j.err)) throw new Error(j.err); return j; }
+  catch (x) { D.ob.push({ path, body, at: Date.now() }); save(); return { ok: 0, queued: 1, err: x.message }; }
+}
+async function flushOb() { if (!D.ob.length || !navigator.onLine) return; const L = D.ob.splice(0); for (const o of L) { try { const j = await api(o.path, o.body); if (!j.ok && !j.err) throw 0; } catch (x) { D.ob.push(o); } } save(); }
+/* ---------- usalama wa HTML ya notes ---------- */
+function clean(html) {
+  const d = new DOMParser().parseFromString('<div>' + (html || '') + '</div>', 'text/html');
+  d.querySelectorAll('script,style,iframe,object,embed,link,meta,form,input,button').forEach(e => e.remove());
+  d.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { const n = a.name.toLowerCase(); if (n.startsWith('on') || ((n === 'href' || n === 'src') && /^\s*javascript:/i.test(a.value)) || !['href', 'src', 'alt', 'colspan', 'rowspan', 'style', 'target'].includes(n)) e.removeAttribute(a.name); if (n === 'style' && /url\(|expression/i.test(a.value)) e.removeAttribute('style'); }));
+  d.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  return d.body.firstChild.innerHTML;
+}
+/* ---------- video ---------- */
+function vEmbed(u) {
+  u = String(u || '').trim(); if (!u) return '';
+  let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+  if (m) return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>`;
+  m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]{20,})/);
+  if (m) return `<div class="vid"><iframe src="https://drive.google.com/file/d/${m[1]}/preview" allowfullscreen></iframe></div>`;
+  if (/^data:video|\.(mp4|webm|ogg|m4v)(\?|$)/i.test(u)) return `<video class="vv" src="${K.esc(u)}" controls playsinline preload="metadata"></video>`;
+  return `<a class="btn k" href="${K.esc(u)}" target="_blank" rel="noopener">▶ Fungua video</a>`;
+}
+/* ---------- picha ---------- */
+function comp(src, max = 1280, q = .7) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }; im.onerror = rej; im.src = typeof src === 'string' ? src : URL.createObjectURL(src); });
+}
+const kb = s => Math.round((s || '').length * .75 / 1024);
+const size = o => kb(JSON.stringify(o));
+/* ---------- kusoma kwa sauti ---------- */
+function speak(txt, lang) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = lang === 'sw' ? 'sw-TZ' : 'en-GB'; u.rate = .95; speechSynthesis.speak(u); } catch (x) { K.toast('Kifaa hiki hakina sauti ya kusoma.'); } }
+const swSubj = s => /KISWAHILI|HISTORIA|DINI YA KIISLAMU/i.test(s || '');
+/* ---------- kusahihisha quiz (nje ya mtandao) ---------- */
+function autoScore(key, ans) { let s = 0, tot = 0; const det = []; (key || []).forEach((k, i) => { const m = +k.m || 1, a = (ans || [])[i]; tot += m; let ok = 0; if (k.t === 'mc') ok = a !== '' && a != null && +a === +k.ans; else if (k.t === 'tf') ok = a === k.ans; else if (k.t === 'sa') ok = String(k.ans || '').split('|').map(norm).filter(Boolean).includes(norm(a)); else { det.push(null); return; } if (ok) s += m; det.push(ok ? 1 : 0); }); return { s, tot, det }; }
+const postMax = p => p.type === 'quiz' ? (p.qs || []).reduce((a, q) => a + (+q.m || 1), 0) : +p.marks || 0;
+/* ---------- kuonyesha swali la quiz ---------- */
+function qView(q, i, ans, name, det, key) {
+  const a = ans == null ? '' : ans, k = key && key[i];
+  const mk = det ? (det[i] === 1 ? ' <span class="bg g">✔</span>' : det[i] === 0 ? ' <span class="bg r">✘</span>' : '') : '';
+  let h = `<div class="qq"><b>${i + 1}. ${K.esc(q.q)}</b> <small class="nt">(alama ${q.m || 1})</small>${mk}`;
+  if (q.t === 'mc') h += (q.opts || []).map((o, j) => `<label class="op ${k && +k.ans === j ? 'ok' : ''}"><input type="radio" name="${name}${i}" value="${j}" ${String(a) === String(j) ? 'checked' : ''} ${name ? '' : 'disabled'}> ${LET[j]}. ${K.esc(o)}</label>`).join('');
+  else if (q.t === 'tf') h += [['T', 'KWELI / TRUE'], ['F', 'SI KWELI / FALSE']].map(([v, l]) => `<label class="op ${k && k.ans === v ? 'ok' : ''}"><input type="radio" name="${name}${i}" value="${v}" ${a === v ? 'checked' : ''} ${name ? '' : 'disabled'}> ${l}</label>`).join('');
+  else h += name ? `<textarea class="i" data-qa="${i}" rows="${q.t === 'sa' ? 1 : 4}" placeholder="Jibu lako…">${K.esc(a)}</textarea>` : `<div class="ans">${K.esc(a) || '<i class="nt">— hakuna jibu —</i>'}</div>${k && k.ans ? `<small class="nt">Jibu sahihi: ${K.esc(k.ans)}</small>` : ''}`;
+  return h + '</div>';
+}
+function readQA(root, qs, name) { return qs.map((q, i) => { if (q.t === 'mc' || q.t === 'tf') { const r = K.$(`input[name="${name}${i}"]:checked`, root); return r ? (q.t === 'mc' ? +r.value : r.value) : ''; } const t = K.$(`[data-qa="${i}"]`, root); return t ? t.value.trim() : ''; }); }
+</script>
+<script>
+/* ======================= MASSAI E-CLASS — MWALIMU ======================= */
+const cls = id => D.classes.find(c => c.id === id);
+const P = c => (D.posts[c.id] = D.posts[c.id] || []);
+const SB = (c, pid) => { const a = (D.subs[c.id] = D.subs[c.id] || {}); return (a[pid] = a[pid] || {}); };
+const roster = c => (c.students || []).slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+const pending = c => P(c).filter(p => p.type === 'asg' || p.type === 'quiz').reduce((n, p) => n + Object.values(SB(c, p.id)).filter(s => !s.st).length, 0);
+function render() {
+  MODE = 'admin';
+  document.body.innerHTML = `<div class="wrap">${K.header([['cl', '📚 MADARASA'], ['set', '⚙ MIPANGILIO'], ['hl', '❓ MAELEKEZO']], TAB)}<div id="bd"></div>${K.footer()}</div>`;
+  K.$$('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; CUR = null; render(); });
+  if (TAB === 'set') return vSet(); if (TAB === 'hl') return vHelp();
+  if (CUR && cls(CUR)) return vClass(cls(CUR)); vClasses();
+}
+function vClasses() {
+  const bd = K.$('#bd'), L = D.classes;
+  const tp = L.reduce((n, c) => n + P(c).length, 0), ts = L.reduce((n, c) => n + (c.students || []).length, 0), tk = L.reduce((n, c) => n + pending(c), 0);
+  bd.innerHTML = `<div class="kp"><div><b>${L.length}</b><span>Madarasa</span></div><div><b>${ts}</b><span>Wanafunzi</span></div><div><b>${tp}</b><span>Machapisho</span></div><div><b style="color:${tk ? '#ffb020' : ''}">${tk}</b><span>Kazi za kusahihisha</span></div></div>
+  <div class="card ac"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">📚 Madarasa yangu</h2><button class="btn p" id="nw">＋ DARASA JIPYA</button><button class="btn k" id="imS">📂 PAKIA KAZI ZA WANAFUNZI (.esub)</button><button class="btn o" id="syA">🔄 SAWAZISHA YOTE</button></div>
+  ${L.length ? `<div class="cg">${L.map(c => `<div class="cc" data-op="${c.id}" style="--c1:${c.c1 || '#ff3b8d'}"><div class="ch"><b>${K.esc(c.name)}</b><small>${K.esc(c.subj)} • Kidato ${c.form}</small></div><div class="rw" style="gap:6px;margin-top:8px"><span class="bg b">🔑 ${c.code}</span><span class="bg">👥 ${(c.students || []).length}</span><span class="bg">📄 ${P(c).length}</span>${pending(c) ? `<span class="bg y">✅ ${pending(c)} za kusahihisha</span>` : ''}${c.reg ? '<span class="bg g">🌐 online</span>' : '<span class="bg">📴 nje ya mtandao</span>'}</div></div>`).join('')}</div>`
+      : '<div class="empty">Bado huna darasa. Bonyeza <b>＋ DARASA JIPYA</b> — mf. "Kidato II A — Biology".</div>'}</div>`;
+  K.$('#nw').onclick = () => clsDlg(); K.$('#imS').onclick = importSubs; K.$('#syA').onclick = async () => { for (const c of D.classes) await syncClass(c, 1); K.toast('🔄 Madarasa yote yamesawazishwa'); render(); };
+  K.$$('[data-op]').forEach(x => x.onclick = () => { CUR = x.dataset.op; CT = 'st'; render(); });
+}
+function clsDlg(c) {
+  const nw = !c; c = c || { id: K.uid('C'), code: code6(), tk: tok(), name: '', subj: 'BIOLOGY', form: 2, students: [], at: Date.now(), c1: ['#ff3b8d', '#1e90ff', '#16a34a', '#c78a00', '#8b5cf6', '#0d9488'][D.classes.length % 6] };
+  const m = K.modal(`<h3>${nw ? '＋ Darasa jipya' : '✎ Hariri darasa'}</h3><label class="f">Jina la darasa<input id="cN" value="${K.esc(c.name)}" placeholder="mf. KIDATO II A — BIOLOGY"></label>
+    <div class="g2"><label class="f">Somo<select id="cS">${SUBJ.map(s => `<option ${c.subj === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label><label class="f">Kidato<select id="cF">${[1, 2, 3, 4, 5, 6].map(f => `<option ${+c.form === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label></div>
+    <label class="f">Code ya kujiunga (wanafunzi wataiandika)<div class="rw"><input class="i" id="cC" value="${c.code}" style="flex:1;font-weight:900;letter-spacing:.2em" maxlength="10"><button class="btn o s" id="cR">🎲 mpya</button></div></label>
+    <div class="rw">${nw ? '' : '<button class="btn r" id="cD">🗑 FUTA DARASA</button>'}<div class="sp"></div><button class="btn p" id="cV">💾 HIFADHI</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#cR', m).onclick = () => K.$('#cC', m).value = code6();
+  K.$('#cV', m).onclick = async () => { const n = K.$('#cN', m).value.trim(), cd = K.$('#cC', m).value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!n) return K.toast('Andika jina la darasa'); if (cd.length < 4) return K.toast('Code iwe herufi/namba 4 au zaidi'); Object.assign(c, { name: n, subj: K.$('#cS', m).value, form: +K.$('#cF', m).value, code: cd }); if (nw) D.classes.push(c); await save(); m.close(); CUR = c.id; render(); regCls(c, 0); };
+  if (!nw) K.$('#cD', m).onclick = async () => { if (!confirm('Futa darasa "' + c.name + '" pamoja na machapisho na kazi zote kwenye kifaa hiki?')) return; D.classes = D.classes.filter(x => x !== c); delete D.posts[c.id]; delete D.subs[c.id]; await save(); m.close(); CUR = null; render(); };
+}
+async function regCls(c, quiet) {
+  try { const j = await api('/cls', { id: c.id, code: c.code, tkh: await K.sha('ECK|' + c.tk), meta: { name: c.name, subj: c.subj, form: c.form, school: D.cfg.school, teacher: D.cfg.teacher } }); if (j.ok) { c.reg = 1; await save(); if (!quiet) K.toast('🌐 Darasa limesajiliwa online — wanafunzi wanaweza kujiunga'); return 1; } if (j.dup) { alert('⚠ ' + j.err); return 0; } throw new Error(j.err); }
+  catch (x) { if (!quiet) K.toast('📴 Seva haipatikani — darasa linafanya kazi nje ya mtandao (tumia faili .eclass)'); return 0; }
+}
+async function syncClass(c, quiet) {
+  if (!navigator.onLine) { if (!quiet) K.toast('📴 Hakuna mtandao'); return; }
+  if (!c.reg && !(await regCls(c, 1))) { if (!quiet) K.toast('📴 Seva haipatikani'); return; }
+  await flushOb();
+  for (const p of P(c)) if (!p.up && size(srvPost(p)) <= 900) { const j = await api('/post', { cls: c.id, k: c.tk, post: srvPost(p), key: srvKey(p) }).catch(() => ({})); if (j.ok) p.up = j.up; }
+  try {
+    let since = c.since || 0, more = 1, n = 0;
+    while (more) { const j = await api(`/subs?cls=${c.id}&k=${c.tk}&since=${since}`); if (!j.ok) throw new Error(j.err);
+      (j.students || []).forEach(s => { const o = (c.students = c.students || []).find(x => x.sid === s.sid); if (o) Object.assign(o, s, { on: 1 }); else c.students.push(Object.assign(s, { on: 1 })); });
+      (j.rows || []).forEach(r => { const S = SB(c, r.post), o = S[r.sid]; if (o && o.lmark && o.lmark > r.up) return; S[r.sid] = Object.assign(o || {}, { data: r.data, auto: r.auto, score: r.score, mark: r.mark, st: r.st, at: r.at, up: r.up, src: 'online' }); n++; since = Math.max(since, r.up); });
+      more = (j.rows || []).length >= 200; }
+    c.since = since; await save(); if (!quiet) K.toast(`🔄 Imesawazishwa • kazi mpya/zilizosasishwa: ${n}`);
+  } catch (x) { if (!quiet) K.toast('⚠ ' + (x.message || x)); }
+}
+const pubPost = p => { const o = Object.assign({}, p); delete o._key; delete o.up; delete o.lf; return o; };
+const srvPost = p => { const o = pubPost(p); if (p.lf) o.video = ''; return o; };
+const srvKey = p => p._key && p._key.length ? p._key.map(k => ({ t: k.t, ans: k.ans, m: k.m })) : null;
+function vClass(c) {
+  const bd = K.$('#bd'), PL = P(c).slice().sort((a, b) => (b.at || 0) - (a.at || 0)), R = roster(c);
+  bd.innerHTML = `<div class="card ac"><div class="rw"><button class="btn o s" id="bk">◀ MADARASA</button><h2 style="margin:0;flex:1">${K.esc(c.name)} <small class="nt">• ${K.esc(c.subj)} • Kidato ${c.form}</small></h2><span class="bg b" style="font-size:15px;letter-spacing:.15em">🔑 ${c.code}</span><button class="btn k s" id="sh">🔗 ALIKA WANAFUNZI</button><button class="btn k s" id="sy">🔄 SAWAZISHA</button><button class="btn k s" id="ex">📦 HAMISHA (.eclass)</button><button class="btn o s" id="ed">✎</button></div>
+    <div class="tabs" style="margin:12px 0 0">${[['st', '📰 MACHAPISHO (' + PL.length + ')'], ['wn', '👥 WANAFUNZI (' + R.length + ')'], ['ka', '📊 ALAMA']].map(([k, l]) => `<button class="${CT === k ? 'on' : ''}" data-ct="${k}">${l}</button>`).join('')}</div></div><div id="cb"></div>`;
+  K.$('#bk').onclick = () => { CUR = null; render(); }; K.$('#ed').onclick = () => clsDlg(c); K.$('#sh').onclick = () => shareDlg(c); K.$('#ex').onclick = () => exportCls(c);
+  K.$('#sy').onclick = async () => { await syncClass(c); render(); };
+  K.$$('[data-ct]').forEach(b => b.onclick = () => { CT = b.dataset.ct; render(); });
+  const cb = K.$('#cb');
+  if (CT === 'wn') return vRoster(c, cb); if (CT === 'ka') return vGrades(c, cb);
+  cb.innerHTML = `<div class="card"><div class="rw"><b style="flex:1">Chapisha kwa darasa:</b>${Object.entries(TYPES).map(([k, [i, l]]) => `<button class="btn ${k === 'note' ? 'p' : k === 'video' ? 't' : k === 'asg' ? 'y' : 'g'}" data-nw="${k}">${i} ${l}</button>`).join('')}</div></div>
+    ${PL.length ? PL.map(p => { const S = Object.values(SB(c, p.id)), sub = S.length, un = S.filter(s => !s.st).length, tk = p.type === 'asg' || p.type === 'quiz';
+      return `<div class="card pc t-${p.type}"><div class="rw"><span class="pi">${TYPES[p.type][0]}</span><div style="flex:1;min-width:0"><b>${K.esc(p.title)}</b><br><small class="nt">${TYPES[p.type][1]}${p.topic ? ' • ' + K.esc(p.topic) : ''} • ${fdt(p.at)}${tk ? ' • alama ' + postMax(p) : ''}</small> ${p.due ? dueTxt(p.due) : ''} ${p.up ? '<span class="bg g">🌐</span>' : c.reg ? '<span class="bg y">⏳ haijatumwa</span>' : ''}</div>
+        ${tk ? `<span class="bg ${sub ? 'b' : ''}">📥 ${sub}/${R.length}</span>${un ? `<span class="bg y">✅ ${un}</span>` : ''}<button class="btn g s" data-mk="${p.id}">✅ SAHIHISHA</button>` : ''}<button class="btn o s" data-vw="${p.id}">👁</button><button class="btn o s" data-pe="${p.id}">✎</button><button class="btn r s" data-pd="${p.id}">🗑</button></div></div>`; }).join('')
+      : '<div class="card empty">Bado hakuna chapisho. Anza na <b>📘 NOTES</b>, <b>🎬 VIDEO</b>, <b>📝 KAZI</b> au <b>🧪 JARIBIO</b>.</div>'}`;
+  K.$$('[data-nw]').forEach(b => b.onclick = () => postDlg(c, { type: b.dataset.nw }));
+  K.$$('[data-pe]').forEach(b => b.onclick = () => postDlg(c, P(c).find(p => p.id === b.dataset.pe)));
+  K.$$('[data-vw]').forEach(b => { const p = P(c).find(x => x.id === b.dataset.vw); b.onclick = () => viewPost(p, c); });
+  K.$$('[data-mk]').forEach(b => b.onclick = () => markList(c, P(c).find(p => p.id === b.dataset.mk)));
+  K.$$('[data-pd]').forEach(b => b.onclick = async () => { const p = P(c).find(x => x.id === b.dataset.pd); if (!confirm('Futa "' + p.title + '"? Wanafunzi hawataliona tena.')) return; D.posts[c.id] = P(c).filter(x => x !== p); delete SB(c, p.id); await save(); render(); if (c.reg) push('/del', { cls: c.id, k: c.tk, id: p.id }); });
+}
+function shareDlg(c) {
+  const L = joinLink(c.code), msg = `📚 *${c.name}* (${c.subj})\nJiunge na darasa letu la mtandaoni MASSAI E-CLASS:\n${L}\nAu fungua MASSAI E-CLASS → 🎓 MWANAFUNZI → andika CODE: *${c.code}*\n— ${D.cfg.teacher || 'Mwalimu'}, ${D.cfg.school}`;
+  const m = K.modal(`<h3>🔗 Alika wanafunzi — ${K.esc(c.name)}</h3><div style="display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center" class="sh"><div class="qr">${qrSVG(L)}</div><div><p class="nt">Wanafunzi wanaweza kuskani QR hii, kubonyeza kiungo, au kuandika code:</p><div style="font-size:34px;font-weight:900;letter-spacing:.25em">${c.code}</div><input class="i" value="${K.esc(L)}" readonly onclick="this.select()"></div></div>
+    ${c.reg ? '' : '<p class="er">⚠ Darasa bado halijasajiliwa online (seva haikupatikana). Wanafunzi hawataweza kujiunga mpaka ubonyeze 🔄 SAWAZISHA ukiwa na mtandao — au wape faili .eclass.</p>'}
+    <div class="rw"><a class="btn g" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank">🟢 TUMA WHATSAPP</a><button class="btn k" id="cp">📋 NAKILI UJUMBE</button><button class="btn k" id="pr">🖨 CHAPISHA BANGO</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#cp', m).onclick = () => { navigator.clipboard.writeText(msg).then(() => K.toast('Ujumbe umenakiliwa ✔')); };
+  K.$('#pr', m).onclick = () => { const w = open('', '_blank'); w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:30px"><h1>${K.esc(D.cfg.school)}</h1><h2>MASSAI E-CLASS — ${K.esc(c.name)}</h2><p>${K.esc(c.subj)} • Kidato ${c.form}</p><div style="width:320px;margin:20px auto">${qrSVG(L)}</div><p style="font-size:20px">CODE YA DARASA</p><div style="font-size:60px;font-weight:900;letter-spacing:.25em">${c.code}</div><p>${K.esc(L)}</p><p>${K.esc(D.cfg.teacher || '')}</p><script>setTimeout(()=>print(),400)<\/script></body></html>`); w.document.close(); };
+}
+/* ---------- MHARIRI WA CHAPISHO ---------- */
+function postDlg(c, p0) {
+  const nw = !p0.id, p = JSON.parse(JSON.stringify(Object.assign({ id: K.uid('P'), title: '', topic: '', body: '', video: '', files: [], due: '', marks: 10, lock: 0, qs: [], _key: [] }, p0))), T = p.type, sw = swSubj(c.subj);
+  if (T === 'quiz' && p._key) p.qs.forEach((q, i) => Object.assign(q, { ans: (p._key[i] || {}).ans }));
+  const m = K.modal(`<h3>${TYPES[T][0]} ${nw ? 'Chapisho jipya' : 'Hariri'} — ${TYPES[T][1]}</h3>
+    <div class="g2"><label class="f">Kichwa (title)<input id="pT" value="${K.esc(p.title)}" placeholder="${T === 'note' ? 'mf. Cell structure' : T === 'video' ? 'mf. Video: Photosynthesis' : T === 'asg' ? 'mf. Assignment 1: Classification' : 'mf. Quiz ya Wiki 3'}"></label><label class="f">Mada (topic)<input id="pP" value="${K.esc(p.topic)}" placeholder="mf. CELL BIOLOGY"></label></div>
+    ${T === 'video' ? `<label class="f">Kiungo cha video (YouTube, Google Drive au .mp4)<input id="pV" value="${K.esc(p.video && !p.video.startsWith('data:') ? p.video : '')}" placeholder="https://youtu.be/..."></label><div class="rw" style="margin:-4px 0 8px"><button class="btn k s" id="pVF">🎞 AU CHAGUA VIDEO KWENYE KIFAA (nje ya mtandao)</button><small class="nt" id="pVN">${p.lf ? '✔ video ya kifaa imeambatishwa (' + p.lf + ')' : ''}</small></div><div id="pVP">${vEmbed(p.video)}</div>` : ''}
+    ${T !== 'quiz' ? `<label class="f">${T === 'asg' ? 'Maelekezo ya kazi' : T === 'video' ? 'Maelezo (si lazima)' : 'Maudhui ya notes'}</label>
+      <div class="tb">${[['bold', '<b>B</b>'], ['italic', '<i>I</i>'], ['underline', '<u>U</u>'], ['h2', 'H1'], ['h3', 'H2'], ['insertUnorderedList', '• orodha'], ['insertOrderedList', '1. orodha'], ['hl', '🖍'], ['removeFormat', '⌫']].map(([k, l]) => `<button class="btn o s" data-cmd="${k}" type="button">${l}</button>`).join('')}<button class="btn o s" id="pIm" type="button">🖼 PICHA</button><button class="btn o s" id="pTb" type="button">▦ JEDWALI</button>${T === 'note' ? '<button class="btn o s" id="pWd" type="button">📄 KUTOKA WORD</button>' : ''}</div>
+      <div class="ed" id="pB" contenteditable="true">${p.body || ''}</div>` : ''}
+    ${T === 'note' || T === 'asg' ? `<div class="rw" style="margin:8px 0"><button class="btn k s" id="pFl">📎 AMBATISHA FAILI (PDF/Word/picha)</button><span id="pFs" class="rw"></span></div>` : ''}
+    ${T === 'asg' || T === 'quiz' ? `<div class="g3"><label class="f">Mwisho wa kuwasilisha<input type="date" id="pD" value="${p.due || ''}"></label>${T === 'asg' ? `<label class="f">Alama za juu<input type="number" id="pM" value="${p.marks || 10}" min="1"></label>` : '<div></div>'}<label class="f">&nbsp;<span class="chip"><input type="checkbox" id="pL" ${p.lock ? 'checked' : ''}> funga baada ya muda kupita</span></label></div>` : ''}
+    ${T === 'quiz' ? `<div class="card" style="padding:12px"><div class="rw"><b style="flex:1">Maswali (<span id="qN">${p.qs.length}</span>) • alama <span id="qM">0</span></b><button class="btn k s" data-aq="mc">＋ KUCHAGUA</button><button class="btn k s" data-aq="tf">＋ KWELI/SI KWELI</button><button class="btn k s" data-aq="sa">＋ JIBU FUPI</button><button class="btn k s" data-aq="open">＋ MAELEZO</button><button class="btn y s" id="qBk">🏦 KUTOKA BENKI YA CBT</button></div><div id="qL"></div><p class="nt">Maswali ya kuchagua, kweli/si kweli na jibu fupi yanasahihishwa na mfumo papo hapo. Majibu hayatumwi kwa wanafunzi. Maswali ya maelezo unayasahihisha wewe.</p></div>` : ''}
+    <div class="rw" style="margin-top:10px"><span class="nt" id="pSz"></span><div class="sp"></div><button class="btn p" id="pS">📤 ${nw ? 'CHAPISHA' : 'HIFADHI'}</button><button class="btn o" data-close>FUNGA</button></div>`, true);
+  const ed = K.$('#pB', m);
+  K.$$('[data-cmd]', m).forEach(b => b.onclick = () => { ed.focus(); const k = b.dataset.cmd; if (k === 'h2' || k === 'h3') document.execCommand('formatBlock', false, k); else if (k === 'hl') document.execCommand('hiliteColor', false, '#fff59d'); else document.execCommand(k); });
+  if (K.$('#pIm', m)) K.$('#pIm', m).onclick = async () => { const fs = await K.pick('image/*', 1); for (const f of fs) { const d = await comp(f, 1000, .7); ed.focus(); document.execCommand('insertHTML', false, `<img src="${d}" alt="">`); } };
+  if (K.$('#pTb', m)) K.$('#pTb', m).onclick = () => { const r = +prompt('Mistari mingapi?', 3), k = +prompt('Safu ngapi?', 3); if (!(r > 0 && k > 0)) return; ed.focus(); document.execCommand('insertHTML', false, '<table>' + Array.from({ length: r }, (_, i) => '<tr>' + Array.from({ length: k }, () => i ? '<td>&nbsp;</td>' : '<th>&nbsp;</th>').join('') + '</tr>').join('') + '</table><p></p>'); };
+  if (K.$('#pWd', m)) K.$('#pWd', m).onclick = async () => { const [f] = await K.pick('.docx'); if (!f) return; try { K.toast('⏳ Inasoma Word…'); if (!window.mammoth) await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'lib/mammoth.min.js'; sc.onload = res; sc.onerror = () => rej(new Error('mammoth haikupakia')); document.head.appendChild(sc); }); const r = await mammoth.convertToHtml({ arrayBuffer: await K.readFile(f, 'buf') }, { convertImage: mammoth.images.imgElement(async im => ({ src: await comp('data:' + im.contentType + ';base64,' + await im.read('base64'), 900, .65) })) }); ed.innerHTML += clean(r.value); if (!K.$('#pT', m).value) K.$('#pT', m).value = f.name.replace(/\.docx$/i, ''); K.toast('✔ Notes zimeingizwa kutoka Word'); sz(); } catch (x) { alert('⚠ Imeshindikana kusoma faili: ' + x.message); } };
+  const drawFiles = () => { const s = K.$('#pFs', m); if (!s) return; s.innerHTML = p.files.map((f, i) => `<span class="chip">📎 ${K.esc(f.n)} <small>${kb(f.d)}KB</small> <a href="#" data-fx="${i}">✕</a></span>`).join(''); K.$$('[data-fx]', m).forEach(a => a.onclick = e => { e.preventDefault(); p.files.splice(+a.dataset.fx, 1); drawFiles(); sz(); }); };
+  if (K.$('#pFl', m)) K.$('#pFl', m).onclick = async () => { const fs = await K.pick('.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*', 1); for (const f of fs) { let d = /^image\//.test(f.type) ? await comp(f, 1400, .7) : await K.readFile(f); if (kb(d) > 4000) { alert(`⚠ "${f.name}" ni kubwa mno (${kb(d)}KB). Kikomo ni 4MB.`); continue; } p.files.push({ n: f.name, t: f.type || 'application/octet-stream', d }); } drawFiles(); sz(); };
+  if (T === 'video') {
+    K.$('#pV', m).oninput = e => { K.$('#pVP', m).innerHTML = vEmbed(e.target.value); };
+    K.$('#pVF', m).onclick = async () => { const [f] = await K.pick('video/*'); if (!f) return; if (f.size > 60e6) return alert('⚠ Video ni kubwa mno (zaidi ya 60MB). Tumia YouTube/Drive kwa video kubwa.'); p.video = await K.readFile(f); p.lf = f.name + ', ' + Math.round(f.size / 1e6) + 'MB'; K.$('#pV', m).value = ''; K.$('#pVN', m).textContent = '✔ ' + p.lf; K.$('#pVP', m).innerHTML = vEmbed(p.video); sz(); };
+  }
+  const qL = K.$('#qL', m);
+  const drawQ = () => { if (!qL) return; K.$('#qN', m).textContent = p.qs.length; K.$('#qM', m).textContent = p.qs.reduce((a, q) => a + (+q.m || 1), 0);
+    qL.innerHTML = p.qs.map((q, i) => `<div class="qe"><div class="rw"><b>${i + 1}.</b><span class="bg">${{ mc: 'Kuchagua', tf: 'Kweli/Si kweli', sa: 'Jibu fupi', open: 'Maelezo' }[q.t]}</span><div class="sp"></div>alama <input type="number" min="1" value="${q.m || 1}" data-qm="${i}" style="width:60px" class="i"><button class="btn o s" data-qu="${i}">▲</button><button class="btn r s" data-qd="${i}">✕</button></div>
+      <textarea class="i" rows="2" data-qq="${i}" placeholder="Swali…">${K.esc(q.q)}</textarea>
+      ${q.t === 'mc' ? `<textarea class="i" rows="4" data-qo="${i}" placeholder="Machaguo — moja kila mstari">${K.esc((q.opts || []).join('\n'))}</textarea><label class="f">Jibu sahihi<select class="i" data-qa="${i}">${(q.opts || []).map((o, j) => `<option value="${j}" ${+q.ans === j ? 'selected' : ''}>${LET[j]}. ${K.esc(o.slice(0, 50))}</option>`).join('')}</select></label>`
+        : q.t === 'tf' ? `<select class="i" data-qa="${i}"><option value="T" ${q.ans === 'T' ? 'selected' : ''}>KWELI / TRUE</option><option value="F" ${q.ans === 'F' ? 'selected' : ''}>SI KWELI / FALSE</option></select>`
+        : q.t === 'sa' ? `<input class="i" data-qa="${i}" value="${K.esc(q.ans || '')}" placeholder="Majibu yanayokubalika (tenganisha kwa | )">`
+        : `<textarea class="i" rows="2" data-qg="${i}" placeholder="Mwongozo wa kusahihisha (wewe tu unauona)">${K.esc(q.guide || '')}</textarea>`}</div>`).join('') || '<div class="empty">Ongeza maswali kwa vitufe vilivyo juu.</div>';
+    K.$$('[data-qq]', m).forEach(x => x.oninput = () => p.qs[+x.dataset.qq].q = x.value);
+    K.$$('[data-qm]', m).forEach(x => x.oninput = () => { p.qs[+x.dataset.qm].m = +x.value || 1; K.$('#qM', m).textContent = p.qs.reduce((a, q) => a + (+q.m || 1), 0); });
+    K.$$('[data-qo]', m).forEach(x => x.onchange = () => { p.qs[+x.dataset.qo].opts = x.value.split('\n').map(s => s.trim()).filter(Boolean); setTimeout(drawQ, 0); });
+    K.$$('[data-qa]', m).forEach(x => x.onchange = x.oninput = () => { const q = p.qs[+x.dataset.qa]; q.ans = q.t === 'mc' ? +x.value : x.value; });
+    K.$$('[data-qg]', m).forEach(x => x.oninput = () => p.qs[+x.dataset.qg].guide = x.value);
+    K.$$('[data-qd]', m).forEach(x => x.onclick = () => { p.qs.splice(+x.dataset.qd, 1); drawQ(); });
+    K.$$('[data-qu]', m).forEach(x => x.onclick = () => { const i = +x.dataset.qu; if (i) { [p.qs[i - 1], p.qs[i]] = [p.qs[i], p.qs[i - 1]]; drawQ(); } });
+  };
+  K.$$('[data-aq]', m).forEach(b => b.onclick = () => { const t = b.dataset.aq; p.qs.push({ t, q: '', m: t === 'open' ? 5 : 1, opts: t === 'mc' ? ['', '', '', ''] : undefined, ans: t === 'mc' ? 0 : t === 'tf' ? 'T' : '' }); drawQ(); });
+  if (K.$('#qBk', m)) K.$('#qBk', m).onclick = () => bankPick(c, qs => { p.qs.push(...qs); drawQ(); });
+  const sz = () => { const s = size(pubPost(Object.assign({}, p, { body: ed ? ed.innerHTML : '' }))); K.$('#pSz', m).innerHTML = `Ukubwa: <b>${s}KB</b>${s > 900 ? ' <span class="er">— zaidi ya 900KB: halitaenda online, litabaki kwenye faili .eclass tu</span>' : ''}`; };
+  if (ed) ed.oninput = () => { clearTimeout(sz.t); sz.t = setTimeout(sz, 600); };
+  drawFiles(); drawQ(); sz();
+  K.$('#pS', m).onclick = async () => {
+    p.title = K.$('#pT', m).value.trim(); p.topic = K.$('#pP', m).value.trim().toUpperCase(); if (!p.title) return K.toast('Andika kichwa cha chapisho');
+    if (ed) p.body = clean(ed.innerHTML); if (T === 'video') { const v = K.$('#pV', m).value.trim(); if (v) { p.video = v; delete p.lf; } if (!p.video) return K.toast('Weka kiungo au chagua video'); }
+    if (K.$('#pD', m)) { p.due = K.$('#pD', m).value; p.lock = K.$('#pL', m).checked ? 1 : 0; }
+    if (K.$('#pM', m)) p.marks = +K.$('#pM', m).value || 10;
+    if (T === 'quiz') { if (!p.qs.length) return K.toast('Ongeza angalau swali moja'); const bad = p.qs.findIndex(q => !q.q.trim() || (q.t === 'mc' && (q.opts || []).filter(Boolean).length < 2)); if (bad >= 0) return K.toast('Swali la ' + (bad + 1) + ' halijakamilika'); p._key = p.qs.map(q => ({ t: q.t, ans: q.ans, m: +q.m || 1, guide: q.guide || '' })); p.qs = p.qs.map(q => ({ t: q.t, q: q.q.trim(), opts: q.t === 'mc' ? q.opts.filter(Boolean) : undefined, m: +q.m || 1 })); p.marks = postMax(p); }
+    p.at = p.at || Date.now(); p.ed = Date.now(); delete p.up;
+    const L = P(c), i = L.findIndex(x => x.id === p.id); if (i >= 0) L[i] = p; else L.push(p); await save(); m.close(); render();
+    if (c.reg || await regCls(c, 1)) { const body = srvPost(p); if (size(body) > 900) return K.toast('📦 Chapisho ni kubwa — limehifadhiwa, litumwe kwa faili .eclass'); const j = await push('/post', { cls: c.id, k: c.tk, post: body, key: srvKey(p) }); if (j.ok) { p.up = j.up; await save(); K.toast('📤 Limechapishwa online ✔'); render(); } else K.toast('⏳ Limehifadhiwa — litatumwa mtandao ukirudi'); }
+    else K.toast('💾 Limehifadhiwa (nje ya mtandao)');
+  };
+}
+/* ---------- maswali kutoka benki ya CBT ---------- */
+async function cbtBank() {
+  try { const d = await new Promise((res, rej) => { const r = indexedDB.open('massai-cbt', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); const v = await new Promise((res, rej) => { const t = d.transaction('kv', 'readonly').objectStore('kv').get('cbt'); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); if (v && v.bank && v.bank.length) return v.bank; } catch (x) { }
+  const o = await (await fetch('../cbt/bank0.json')).json(); return o.qs || [];
+}
+async function bankPick(c, done) {
+  K.toast('⏳ Inapakia benki ya maswali ya CBT…'); let B; try { B = (await cbtBank()).filter(b => ['mc', 'tf', 'sa', 'open'].includes(b.t) && !b.noAns); } catch (x) { return alert('⚠ Benki ya CBT haipatikani: ' + x.message); }
+  const SN = { BIO: 'BIOLOGY', CHE: 'CHEMISTRY', PHY: 'PHYSICS', GEO: 'GEOGRAPHY', HIS: 'HISTORY', HTM: 'HISTORIA YA TANZANIA NA MAADILI', CIV: 'CIVICS', ENG: 'ENGLISH LANGUAGE', KIS: 'KISWAHILI', LIT: 'LITERATURE IN ENGLISH', BKP: 'BOOK KEEPING', COM: 'COMMERCE', BST: 'BUSINESS STUDIES', AGR: 'AGRICULTURE', CSC: 'COMPUTER SCIENCE', ICS: 'INFORMATION AND COMPUTER STUDIES', BIB: 'BIBLE KNOWLEDGE', EDK: 'ELIMU YA DINI YA KIISLAMU', FOD: 'FOOD AND HUMAN NUTRITION', PED: 'PHYSICAL EDUCATION' };
+  const subs = [...new Set(B.map(b => b.subj))].sort(), def = Object.keys(SN).find(k => SN[k] === c.subj) || subs[0];
+  const m = K.modal(`<h3>🏦 Maswali kutoka benki ya MASSAI CBT</h3><div class="g4"><label class="f">Somo<select class="i" id="bS">${subs.map(s => `<option value="${s}" ${s === def ? 'selected' : ''}>${SN[s] || s}</option>`).join('')}</select></label><label class="f">Kidato<select class="i" id="bF"><option value="">Vyote</option>${[1, 2, 3, 4].map(f => `<option ${+c.form === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label><label class="f">Aina<select class="i" id="bT"><option value="mc">Kuchagua</option><option value="">Zote</option><option value="open">Maelezo</option></select></label><label class="f">Tafuta<input class="i" id="bQ" placeholder="neno…"></label></div>
+    <div class="rw"><button class="btn k s" id="bR">🎲 CHAGUA 10 KWA BAHATI</button><span class="nt" id="bC"></span></div><div id="bL" style="max-height:52vh;overflow:auto;margin:8px 0"></div><div class="rw"><div class="sp"></div><button class="btn p" id="bG">＋ ONGEZA YALIYOCHAGULIWA</button><button class="btn o" data-close>FUNGA</button></div>`, true);
+  let L = [];
+  const draw = () => { const s = K.$('#bS', m).value, f = K.$('#bF', m).value, t = K.$('#bT', m).value, q = norm(K.$('#bQ', m).value); L = B.filter(b => b.subj === s && (!f || +b.form === +f) && (!t || b.t === t) && (!q || norm(b.q).includes(q))); K.$('#bC', m).textContent = L.length + ' yanalingana' + (L.length > 300 ? ' (yanaonyeshwa 300 ya kwanza)' : '');
+    K.$('#bL', m).innerHTML = L.slice(0, 300).map((b, i) => `<label class="rv" style="display:flex;gap:8px"><input type="checkbox" data-bi="${i}"><div><b>${K.esc(b.q.slice(0, 220))}</b><br><small class="nt">K${b.form} • ${b.t}${b.ai ? ' • 🤖' : ''} • ${K.esc(b.src || '')}</small></div></label>`).join('') || '<div class="empty">Hakuna maswali yanayolingana.</div>'; };
+  ['#bS', '#bF', '#bT'].forEach(x => K.$(x, m).onchange = draw); K.$('#bQ', m).oninput = () => { clearTimeout(draw.t); draw.t = setTimeout(draw, 350); };
+  K.$('#bR', m).onclick = () => { const cb = K.$$('[data-bi]', m); cb.forEach(x => x.checked = false); const idx = [...cb.keys()].sort(() => Math.random() - .5).slice(0, 10); idx.forEach(i => cb[i].checked = true); };
+  K.$('#bG', m).onclick = () => { const S = K.$$('[data-bi]:checked', m).map(x => L[+x.dataset.bi]); if (!S.length) return K.toast('Chagua maswali kwanza'); done(S.map(b => ({ t: b.t, q: b.q, opts: b.t === 'mc' ? (b.opts || []).slice() : undefined, ans: b.ans, m: b.t === 'open' ? (b.m || 5) : 1, guide: b.guide || '' }))); m.close(); K.toast(S.length + ' yameongezwa ✔'); };
+  draw();
+}
+/* ---------- kuona chapisho ---------- */
+function postHTML(p, keyView) {
+  let h = '';
+  if (p.type === 'video') h += vEmbed(p.video);
+  if (p.body) h += `<div class="nb">${clean(p.body)}</div>`;
+  if (p.files && p.files.length) h += `<div class="rw" style="margin:8px 0">${p.files.map((f, i) => `<a class="btn k s" download="${K.esc(f.n)}" href="${f.d}">📎 ${K.esc(f.n)}</a>`).join('')}</div>`;
+  if (p.type === 'quiz') h += (p.qs || []).map((q, i) => qView(q, i, null, '', null, keyView)).join('');
+  return h;
+}
+function viewPost(p, c) {
+  const m = K.modal(`<div class="rw"><h3 style="flex:1;margin:0">${TYPES[p.type][0]} ${K.esc(p.title)}</h3><button class="btn o s" id="vS">🔊 SOMA</button><button class="btn o s" id="vP">🖨</button><button class="btn o s" data-close>✕</button></div><p class="nt">${TYPES[p.type][1]}${p.topic ? ' • ' + K.esc(p.topic) : ''} • ${fdt(p.at)} ${p.due ? dueTxt(p.due) : ''}</p><div id="vB">${postHTML(p, p._key)}</div>`, true);
+  K.$('#vS', m).onclick = () => speak(K.$('#vB', m).innerText, swSubj(c && c.subj) ? 'sw' : 'en');
+  K.$('#vP', m).onclick = () => printPost(p, c);
+}
+function printPost(p, c) { const w = open('', '_blank'); w.document.write(`<html><head><title>${K.esc(p.title)}</title><style>body{font-family:Cambria,serif;padding:24px;max-width:800px;margin:auto}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.qq{margin:10px 0}.op{display:block;margin-left:18px}.vid,iframe,video{display:none}</style></head><body><h3 style="text-align:center">${K.esc(D.cfg.school)}<br>${K.esc(c ? c.name + ' — ' + c.subj : '')}</h3><h2>${K.esc(p.title)}</h2>${postHTML(p)}<script>setTimeout(()=>print(),500)<\/script></body></html>`); w.document.close(); }
+/* ---------- WANAFUNZI ---------- */
+function vRoster(c, cb) {
+  const R = roster(c), PL = P(c).filter(p => p.type === 'asg' || p.type === 'quiz');
+  cb.innerHTML = `<div class="card"><div class="rw" style="margin-bottom:8px"><b style="flex:1">👥 Wanafunzi ${R.length}</b><button class="btn k s" id="aS">＋ ONGEZA MWANAFUNZI</button><button class="btn k s" id="aL">📋 BANDIKA ORODHA</button><button class="btn o s" id="sh2">🔗 CODE ${c.code}</button></div>
+    ${R.length ? `<div class="tw"><table class="t"><tr><th>#</th><th>Jina</th><th>Namba</th><th>Amejiunga</th><th>Kazi</th><th>Wastani</th><th></th></tr>${R.map((s, i) => { const st = stuStats(c, s.sid, PL); return `<tr><td>${i + 1}</td><td><b>${K.esc(s.name)}</b> ${s.on ? '<span class="bg g">🌐</span>' : ''}</td><td>${K.esc(s.adm || '')}</td><td>${s.at ? fdt(s.at) : '—'}</td><td>${st.n}/${PL.length}</td><td>${st.p == null ? '—' : st.p + '% ' + grd(st.p)}</td><td>${s.on ? '' : `<button class="btn r s" data-rm="${s.sid}">✕</button>`}</td></tr>`; }).join('')}</table></div>` : `<div class="empty">Bado hakuna mwanafunzi. Wape code <b>${c.code}</b> (🔗 ALIKA WANAFUNZI), au ongeza majina mwenyewe kwa kazi za karatasi.</div>`}</div>`;
+  K.$('#sh2').onclick = () => shareDlg(c);
+  K.$('#aS').onclick = async () => { const n = prompt('Jina la mwanafunzi:'); if (!n) return; const a = prompt('Namba ya usajili (si lazima):', '') || ''; (c.students = c.students || []).push({ sid: 'M' + K.uid(), name: n.trim().toUpperCase(), adm: a.trim(), at: Date.now() }); await save(); render(); };
+  K.$('#aL').onclick = () => { const m = K.modal(`<h3>📋 Bandika orodha ya majina</h3><p class="nt">Jina moja kila mstari. Ukipenda weka namba ya usajili kwanza kisha koma, mf. <code>S0123, ASHA JUMA</code></p><textarea class="i" id="lT" rows="12"></textarea><div class="rw" style="margin-top:8px"><button class="btn p" id="lG">＋ ONGEZA</button><button class="btn o" data-close>FUNGA</button></div>`); K.$('#lG', m).onclick = async () => { let n = 0; K.$('#lT', m).value.split('\n').map(s => s.trim()).filter(Boolean).forEach(l => { const [a, b] = l.includes(',') ? l.split(',').map(s => s.trim()) : ['', l]; (c.students = c.students || []).push({ sid: 'M' + K.uid(), name: (b || a).toUpperCase(), adm: b ? a : '', at: Date.now() }); n++; }); await save(); m.close(); render(); K.toast(n + ' wameongezwa'); }; };
+  K.$$('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm('Ondoa mwanafunzi huyu?')) return; c.students = c.students.filter(s => s.sid !== b.dataset.rm); await save(); render(); });
+}
+function stuStats(c, sid, PL) { let n = 0, got = 0, max = 0; PL.forEach(p => { const s = SB(c, p.id)[sid]; if (s && !s.data?.paper) n++; if (s && s.score != null) { got += +s.score; max += postMax(p); } }); return { n, p: max ? Math.round(got / max * 100) : null }; }
+/* ---------- ALAMA (gradebook) ---------- */
+function vGrades(c, cb) {
+  const R = roster(c), PL = P(c).filter(p => p.type === 'asg' || p.type === 'quiz').sort((a, b) => a.at - b.at);
+  const rows = R.map(s => { let got = 0, max = 0; const cells = PL.map(p => { const x = SB(c, p.id)[s.sid]; if (x && x.score != null) { got += +x.score; max += postMax(p); } return x; }); const pc = max ? Math.round(got / max * 100) : null; return { s, cells, got, max, pc }; }).sort((a, b) => (b.pc ?? -1) - (a.pc ?? -1));
+  rows.forEach((r, i) => r.pos = r.pc == null ? '' : i + 1);
+  cb.innerHTML = `<div class="card"><div class="rw" style="margin-bottom:8px"><b style="flex:1">📊 Daftari la alama — ${K.esc(c.name)}</b><button class="btn k s" id="gC">⬇ CSV/EXCEL</button><button class="btn k s" id="gP">🖨 CHAPISHA</button></div>
+    ${PL.length && R.length ? `<div class="tw"><table class="t" id="gT"><tr><th>Nafasi</th><th>Jina</th>${PL.map((p, i) => `<th title="${K.esc(p.title)}">${TYPES[p.type][0]}${i + 1}<br><small>/${postMax(p)}</small></th>`).join('')}<th>Jumla</th><th>%</th><th>Daraja</th></tr>
+      ${rows.map(r => `<tr><td>${r.pos}</td><td><b>${K.esc(r.s.name)}</b></td>${r.cells.map((x, j) => `<td class="gc" data-g="${PL[j].id}|${r.s.sid}" style="cursor:pointer;text-align:center">${x ? (x.score != null ? `<b>${+x.score}</b>` : '<span class="bg y">✅?</span>') + (late(PL[j].due, x.at) ? ' <small title="amechelewa">⏰</small>' : '') : '<span class="nt">—</span>'}</td>`).join('')}<td>${r.max ? r.got + '/' + r.max : '—'}</td><td>${r.pc ?? '—'}</td><td><b>${grd(r.pc)}</b></td></tr>`).join('')}
+      <tr><th></th><th>Wastani wa darasa</th>${PL.map(p => { const v = Object.values(SB(c, p.id)).filter(x => x.score != null); return `<th>${v.length ? Math.round(v.reduce((a, x) => a + +x.score, 0) / v.length / (postMax(p) || 1) * 100) + '%' : '—'}</th>`; }).join('')}<th></th><th></th><th></th></tr></table></div>
+      <p class="nt">${PL.map((p, i) => `${TYPES[p.type][0]}${i + 1} = ${K.esc(p.title)}`).join(' • ')}<br>Bonyeza kisanduku kusahihisha au kuweka alama ya kazi ya karatasi. Madaraja: A 75–100, B 65–74, C 45–64, D 30–44, F 0–29.</p>` : '<div class="empty">Daftari litajaa ukishapata wanafunzi na kazi/majaribio.</div>'}</div>`;
+  K.$$('[data-g]').forEach(td => td.onclick = () => { const [pid, sid] = td.dataset.g.split('|'); markOne(c, P(c).find(p => p.id === pid), sid, () => render()); });
+  K.$('#gC').onclick = () => { const L = [['Nafasi', 'Jina', 'Namba', ...PL.map(p => p.title + ' (/' + postMax(p) + ')'), 'Jumla', 'Kati ya', '%', 'Daraja']].concat(rows.map(r => [r.pos, r.s.name, r.s.adm || '', ...r.cells.map(x => x && x.score != null ? x.score : ''), r.got, r.max, r.pc ?? '', grd(r.pc)])); K.download(c.name.replace(/[^\w-]+/g, '_') + '_alama.csv', '\ufeff' + L.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv;charset=utf-8'); };
+  K.$('#gP').onclick = () => { const w = open('', '_blank'); w.document.write(`<html><head><title>Alama</title><style>body{font-family:Arial;padding:18px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #444;padding:4px;text-align:center}td:nth-child(2){text-align:left}</style></head><body><h3 style="text-align:center">${K.esc(D.cfg.school)}<br>DAFTARI LA ALAMA — ${K.esc(c.name)} (${K.esc(c.subj)})</h3>${K.$('#gT') ? K.$('#gT').outerHTML.replace(/<span[^>]*>✅\?<\/span>/g, '…') : ''}<p>Mwalimu: ${K.esc(D.cfg.teacher || '')} ...................... Sahihi .............</p><script>setTimeout(()=>print(),400)<\/script></body></html>`); w.document.close(); };
+}
+/* ---------- KUSAHIHISHA ---------- */
+function markList(c, p) {
+  const R = roster(c), S = SB(c, p.id);
+  const ids = new Set(R.map(s => s.sid)); Object.keys(S).forEach(sid => { if (!ids.has(sid)) R.push({ sid, name: S[sid].name || '(haijulikani)' }); });
+  const m = K.modal(`<div class="rw"><h3 style="flex:1;margin:0">✅ Kusahihisha — ${K.esc(p.title)}</h3><button class="btn k s" id="mS">🔄 SAWAZISHA</button><button class="btn o s" data-close>✕</button></div>
+    <p class="nt">Waliowasilisha ${Object.values(S).filter(x => !x.data?.paper).length}/${R.length} • wanaosubiri kusahihishwa ${Object.values(S).filter(x => !x.st).length} • alama za juu ${postMax(p)} ${p.due ? dueTxt(p.due) : ''}</p>
+    <div class="tw"><table class="t"><tr><th>Mwanafunzi</th><th>Hali</th><th>Ilifika</th><th>Alama</th><th></th></tr>${R.map(s => { const x = S[s.sid]; return `<tr><td><b>${K.esc(s.name)}</b><br><small class="nt">${K.esc(s.adm || '')}</small></td><td>${!x ? '<span class="bg r">haijawasilishwa</span>' : x.st ? '<span class="bg g">✔ imesahihishwa</span>' : '<span class="bg y">⏳ inasubiri</span>'}${x && late(p.due, x.at) ? ' <span class="bg r">⏰ imechelewa</span>' : ''}</td><td>${x && x.at ? fdt(x.at) : '—'}</td><td>${x && x.score != null ? `<b>${+x.score}/${postMax(p)}</b>` : x && x.auto != null ? `🤖 ${x.auto}` : '—'}</td><td><button class="btn ${x && !x.st ? 'g' : 'o'} s" data-m1="${s.sid}">${x ? (x.st ? '👁 ONA' : '✅ SAHIHISHA') : '✎ ALAMA YA KARATASI'}</button></td></tr>`; }).join('')}</table></div>`, true);
+  K.$('#mS', m).onclick = async () => { await syncClass(c); m.close(); markList(c, p); };
+  K.$$('[data-m1]', m).forEach(b => b.onclick = () => markOne(c, p, b.dataset.m1, () => { m.close(); markList(c, p); }));
+}
+function markOne(c, p, sid, done) {
+  const S = SB(c, p.id), x = S[sid] || null, st = (c.students || []).find(s => s.sid === sid) || { name: x && x.name || '' }, d = (x && x.data) || {}, mk = (x && x.mark) || {}, max = postMax(p);
+  const key = p._key || [], qs = p.qs || [];
+  let auto = null; if (p.type === 'quiz' && d.ans) auto = autoScore(key, d.ans);
+  const imgs = (mk.imgs && mk.imgs.length ? mk.imgs : d.imgs || []).slice();
+  const openQ = qs.map((q, i) => q.t === 'open' ? i : -1).filter(i => i >= 0);
+  const m = K.modal(`<div class="rw"><h3 style="flex:1;margin:0">✅ ${K.esc(st.name)} — ${K.esc(p.title)}</h3><button class="btn o s" data-close>✕</button></div>
+    <p class="nt">${x && x.at ? 'Iliwasilishwa ' + fdt(x.at) + (late(p.due, x.at) ? ' <span class="bg r">⏰ imechelewa</span>' : '') : '<span class="bg">Haijawasilishwa — weka alama ya kazi ya karatasi</span>'}</p>
+    ${p.type === 'asg' ? `${d.txt ? `<div class="ans" style="white-space:pre-wrap">${K.esc(d.txt)}</div>` : ''}${imgs.length ? `<p class="nt">Picha ${imgs.length} — bonyeza picha kuandika alama (✔ ✘ kalamu):</p><div class="ig">${imgs.map((s, i) => `<img src="${s}" data-an="${i}">`).join('')}</div>` : ''}${d.files && d.files.length ? `<div class="rw">${d.files.map(f => `<a class="btn k s" download="${K.esc(f.n)}" href="${f.d}">📎 ${K.esc(f.n)}</a>`).join('')}</div>` : ''}` : ''}
+    ${p.type === 'quiz' && d.ans ? `<div>${qs.map((q, i) => qView(q, i, d.ans[i], '', auto && auto.det, key) + (q.t === 'open' ? `<div class="rw" style="margin:-4px 0 10px 18px"><small class="nt">${K.esc(key[i]?.guide || '')}</small><div class="sp"></div>alama <input type="number" class="i" style="width:70px" min="0" max="${q.m}" data-om="${i}" value="${(mk.om || {})[i] ?? ''}"> /${q.m}</div>` : '')).join('')}</div><p><b>🤖 Mfumo: ${auto ? auto.s : 0}</b> ${openQ.length ? '+ maswali ya maelezo unayoyasahihisha wewe' : ''}</p>` : ''}
+    <div class="g2" style="margin-top:10px"><label class="f">Alama (kati ya ${max})<input type="number" id="mSc" min="0" max="${max}" step="0.5" value="${x && x.score != null ? x.score : auto && !openQ.length ? auto.s : ''}"></label><label class="f">Daraja<input id="mGr" readonly></label></div>
+    <label class="f">Maoni kwa mwanafunzi<textarea id="mFb" rows="3">${K.esc(mk.fb || '')}</textarea></label>
+    <div class="rw" style="margin:-4px 0 10px">${['Vizuri sana! 👏', 'Kazi nzuri, endelea hivyo.', 'Ongeza bidii.', 'Jibu halijakamilika.', 'Soma tena mada hii.', 'Andika kwa mwandiko unaosomeka.', 'Umechelewa kuwasilisha.'].map(t => `<button class="btn o s" data-fb="${K.esc(t)}">${t}</button>`).join('')}</div>
+    <div class="rw"><span class="nt" id="mNx"></span><div class="sp"></div><button class="btn p" id="mV">💾 HIFADHI NA RUDISHA</button><button class="btn g" id="mVN">💾 HIFADHI ▶ INAYOFUATA</button></div>`, true);
+  const sc = K.$('#mSc', m), gr = () => { const v = parseFloat(sc.value); K.$('#mGr', m).value = isNaN(v) ? '' : Math.round(v / (max || 1) * 100) + '% — ' + grd(v / (max || 1) * 100); }; sc.oninput = gr; gr();
+  K.$$('[data-om]', m).forEach(i => i.oninput = () => { const om = K.$$('[data-om]', m).reduce((a, x) => a + (parseFloat(x.value) || 0), 0); sc.value = (auto ? auto.s : 0) + om; gr(); });
+  K.$$('[data-fb]', m).forEach(b => b.onclick = () => { const t = K.$('#mFb', m); t.value = (t.value ? t.value.trim() + ' ' : '') + b.dataset.fb; });
+  K.$$('[data-an]', m).forEach(im => im.onclick = () => annotate(imgs[+im.dataset.an], out => { imgs[+im.dataset.an] = out; im.src = out; }));
+  const next = () => { const R = roster(c), i = R.findIndex(s => s.sid === sid); return R.slice(i + 1).find(s => S[s.sid] && !S[s.sid].st); };
+  const nx = next(); K.$('#mNx', m).textContent = nx ? 'Inayofuata: ' + nx.name : 'Hakuna nyingine inayosubiri'; if (!nx) K.$('#mVN', m).disabled = true;
+  const doSave = async () => { const v = sc.value === '' ? null : Math.max(0, Math.min(max, parseFloat(sc.value))); if (v == null && !confirm('Hujaweka alama. Hifadhi maoni tu?')) return 0;
+    const om = {}; K.$$('[data-om]', m).forEach(i => { if (i.value !== '') om[i.dataset.om] = +i.value; });
+    const changed = imgs.some((s, i) => s !== (d.imgs || [])[i]);
+    const mark = { fb: K.$('#mFb', m).value.trim(), om, det: auto ? auto.det : undefined, tot: max, imgs: changed ? imgs : undefined, at: Date.now() };
+    S[sid] = Object.assign(x || { data: { paper: 1 }, at: Date.now() }, { score: v, mark, st: 1, lmark: Date.now(), name: st.name }); await save();
+    if (c.reg && !String(sid).startsWith('M')) { const j = await push('/mark', { cls: c.id, k: c.tk, post: p.id, sid, score: v, mark }); K.toast(j.ok ? '✔ Alama imerudishwa kwa mwanafunzi' : '⏳ Imehifadhiwa — itatumwa mtandao ukirudi'); } else K.toast('✔ Imehifadhiwa');
+    return 1; };
+  K.$('#mV', m).onclick = async () => { if (await doSave()) { m.close(); done && done(); } };
+  K.$('#mVN', m).onclick = async () => { if (await doSave()) { m.close(); markOne(c, p, nx.sid, done); } };
+}
+function annotate(src, done) {
+  const m = K.modal(`<div class="rw"><b style="flex:1">✍ Sahihisha picha</b>${[['pen', '✏️ Kalamu'], ['ok', '✔'], ['no', '✘'], ['txt', 'T Maandishi']].map(([k, l]) => `<button class="btn o s" data-tl="${k}">${l}</button>`).join('')}<button class="btn o s" id="aU">↶</button><button class="btn p s" id="aV">💾 HIFADHI</button><button class="btn o s" data-close>✕</button></div><div style="overflow:auto;max-height:78vh;margin-top:8px;text-align:center"><canvas id="aC" style="max-width:100%;touch-action:none;background:#fff;border-radius:8px"></canvas></div>`, true);
+  const cv = K.$('#aC', m), x = cv.getContext('2d'), im = new Image(), H = []; let tool = 'pen', dr = 0;
+  const sel = t => { tool = t; K.$$('[data-tl]', m).forEach(b => b.className = 'btn s ' + (b.dataset.tl === t ? 'p' : 'o')); }; K.$$('[data-tl]', m).forEach(b => b.onclick = () => sel(b.dataset.tl)); sel('pen');
+  im.onload = () => { cv.width = im.width; cv.height = im.height; x.drawImage(im, 0, 0); H.push(cv.toDataURL('image/jpeg', .8)); };
+  im.src = src;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  const lw = () => Math.max(3, cv.width / 220);
+  cv.onpointerdown = e => { const [a, b] = pt(e); x.strokeStyle = x.fillStyle = '#e11d48'; x.lineWidth = lw(); x.lineCap = x.lineJoin = 'round';
+    if (tool === 'pen') { dr = 1; x.beginPath(); x.moveTo(a, b); cv.setPointerCapture(e.pointerId); return; }
+    const s = lw() * 8; x.beginPath();
+    if (tool === 'ok') { x.lineWidth = lw() * 1.6; x.strokeStyle = '#16a34a'; x.moveTo(a - s, b); x.lineTo(a - s / 3, b + s * .7); x.lineTo(a + s, b - s * .8); x.stroke(); }
+    else if (tool === 'no') { x.lineWidth = lw() * 1.6; x.moveTo(a - s * .7, b - s * .7); x.lineTo(a + s * .7, b + s * .7); x.moveTo(a + s * .7, b - s * .7); x.lineTo(a - s * .7, b + s * .7); x.stroke(); }
+    else if (tool === 'txt') { const t = prompt('Maandishi:'); if (t) { x.font = `bold ${Math.round(lw() * 7)}px sans-serif`; x.fillText(t, a, b); } }
+    H.push(cv.toDataURL('image/jpeg', .8)); };
+  cv.onpointermove = e => { if (!dr) return; const [a, b] = pt(e); x.lineTo(a, b); x.stroke(); };
+  cv.onpointerup = () => { if (dr) { dr = 0; H.push(cv.toDataURL('image/jpeg', .8)); } };
+  K.$('#aU', m).onclick = () => { if (H.length < 2) return; H.pop(); const i2 = new Image(); i2.onload = () => x.drawImage(i2, 0, 0); i2.src = H[H.length - 1]; };
+  K.$('#aV', m).onclick = async () => { done(await comp(cv.toDataURL('image/jpeg', .85), 1100, .6)); m.close(); };
+}
+/* ---------- FAILI (nje ya mtandao) ---------- */
+function exportCls(c) {
+  const posts = P(c).map(p => { const o = pubPost(p); if (p.lf) o.video = p.video; return o; });
+  K.download(c.name.replace(/[^\w-]+/g, '_') + '.eclass', JSON.stringify({ app: 'massai-eclass', v: 1, at: Date.now(), cls: { id: c.id, code: c.code, name: c.name, subj: c.subj, form: c.form, school: D.cfg.school, teacher: D.cfg.teacher, reg: c.reg ? 1 : 0, srv: D.cfg.srv }, posts }));
+  K.toast('📦 Faili la darasa limehifadhiwa — wape wanafunzi (WhatsApp/flash). Majibu ya quiz hayamo.');
+}
+async function importSubs() {
+  const fs = await K.pick('.esub,.json', 1); let n = 0, bad = 0;
+  for (const f of fs) { try { const o = JSON.parse(await K.readFile(f, 'text')); if (o.app !== 'massai-eclass-sub') throw 0; const c = cls(o.cls); if (!c) { bad++; continue; } const p = P(c).find(x => x.id === o.post); if (!p) { bad++; continue; }
+      if (!(c.students || []).some(s => s.sid === o.sid)) (c.students = c.students || []).push({ sid: o.sid, name: o.name, adm: o.adm || '', at: o.at });
+      const S = SB(c, p.id), old = S[o.sid]; if (old && old.st) { bad++; continue; }
+      const d = o.data || {}; let auto = null, st = 0, score = null, mark = null; if (p.type === 'quiz' && p._key) { const r = autoScore(p._key, d.ans); auto = r.s; if (r.det.every(v => v !== null)) { st = 1; score = r.s; mark = { auto: 1, det: r.det, tot: r.tot }; } }
+      S[o.sid] = { data: d, auto, score, mark, st, at: o.at, src: 'file', name: o.name }; n++; } catch (x) { bad++; } }
+  await save(); render(); K.toast(`📂 Kazi ${n} zimepokelewa${bad ? ' • ' + bad + ' hazikuingia (faili si sahihi/darasa halipo/imeshasahihishwa)' : ''}`);
+}
+/* ---------- MIPANGILIO & MAELEKEZO ---------- */
+function vSet() {
+  K.$('#bd').innerHTML = `<div class="card ac"><h2>⚙ Mipangilio</h2><div class="g2"><label class="f">Jina la shule<input id="sS" value="${K.esc(D.cfg.school)}"></label><label class="f">Jina la mwalimu<input id="sT" value="${K.esc(D.cfg.teacher)}" placeholder="mf. Mwl. Edwin Massai"></label></div>
+    <label class="f">Seva ya E-CLASS (Cloudflare Worker)<div class="rw"><input class="i" id="sV" value="${K.esc(D.cfg.srv)}" style="flex:1"><button class="btn k" id="sX">🩺 JARIBU</button></div></label><p class="nt" id="sXo"></p>
+    <div class="rw"><button class="btn p" id="sG">💾 HIFADHI</button><span class="nt">Foleni ya kutuma: ${D.ob.length}</span>${D.ob.length ? '<button class="btn k s" id="sF">📤 TUMA SASA</button>' : ''}</div></div>`;
+  K.$('#sX').onclick = async () => { const o = K.$('#sXo'); o.textContent = '⏳…'; try { const j = await api('/', null, K.$('#sV').value.trim()); o.innerHTML = j.ok ? `✅ Seva iko hai — ${K.esc(j.app)} • hifadhi: <b>${K.esc(j.db)}</b>` : '⚠ ' + K.esc(j.err || 'haijajibu'); } catch (x) { o.innerHTML = '❌ Seva haipatikani. Hakikisha umeweka Worker (angalia ❓ MAELEKEZO).'; } };
+  K.$('#sG').onclick = async () => { D.cfg.school = K.$('#sS').value.trim().toUpperCase(); D.cfg.teacher = K.$('#sT').value.trim(); D.cfg.srv = K.$('#sV').value.trim() || SRV0; await save(); K.toast('✔ Imehifadhiwa'); };
+  if (K.$('#sF')) K.$('#sF').onclick = async () => { await flushOb(); vSet(); };
+}
+function vHelp() {
+  K.$('#bd').innerHTML = `<div class="card ac hl"><h2>❓ Maelekezo — MASSAI E-CLASS</h2>
+  <h3>👩‍🏫 Mwalimu</h3><ol><li><b>Tengeneza darasa</b> (＋ DARASA JIPYA): jina, somo, kidato. Mfumo unatoa <b>code</b> ya kujiunga.</li><li><b>Alika wanafunzi</b> (🔗): tuma kiungo kwa WhatsApp, chapisha bango lenye QR, au wape code.</li><li><b>Chapisha</b>: 📘 Notes (andika, weka picha/jedwali, au ingiza kutoka Word), 🎬 Video (YouTube/Drive/MP4), 📝 Kazi ya nyumbani (wanafunzi wanaandika jibu au wanapiga picha ya daftari), 🧪 Jaribio (unaandika maswali au unachukua kutoka benki ya MASSAI CBT — yanasahihishwa papo hapo).</li><li><b>Sahihisha</b> (✅): ona jibu, andika ✔ ✘ kwenye picha, weka alama na maoni, bonyeza <b>HIFADHI NA RUDISHA</b> — mwanafunzi anaona alama mara moja.</li><li><b>📊 ALAMA</b>: daftari la alama lenye jumla, %, daraja na nafasi; pakua Excel au chapisha.</li></ol>
+  <h3>🎓 Mwanafunzi</h3><ol><li>Fungua MASSAI E-CLASS → <b>🎓 MWANAFUNZI: INGIA DARASANI</b>.</li><li>Andika code ya darasa, jina, namba ya usajili na PIN ya tarakimu 4 (ukumbuke).</li><li>Soma notes, tazama video, fanya kazi na majaribio; ona alama na maoni ya mwalimu.</li></ol>
+  <h3>📴 Bila mtandao</h3><p class="nt">Mwalimu: <b>📦 HAMISHA (.eclass)</b> → tuma faili kwa WhatsApp/flash. Mwanafunzi: <b>📂 FUNGUA FAILI LA DARASA</b>, fanya kazi, kisha <b>📤 HIFADHI FAILI LA KAZI (.esub)</b> na umtumie mwalimu. Mwalimu: <b>📂 PAKIA KAZI ZA WANAFUNZI</b> — majaribio yanasahihishwa yenyewe.</p>
+  <h3>🌐 Kuweka seva (mara moja tu, bure)</h3><ol><li>Cloudflare → Workers & Pages → Create → Worker, jina <b>massai-eclass</b> → Deploy.</li><li>Edit code → bandika msimbo wa <b>massai-eclass-worker.js</b> → Deploy.</li><li>Storage & Databases → D1 → Create database <b>massai-eclass-db</b>.</li><li>Worker → Settings → Bindings → Add → D1 database → Variable name <b>DB</b> → massai-eclass-db.</li><li>⚙ MIPANGILIO → 🩺 JARIBU — lazima uone "Seva iko hai".</li></ol></div>`;
+}
+</script>
+<script>
+/* ======================= MASSAI E-CLASS — MWANAFUNZI ======================= */
+let S = { cls: [], ob: [] }, SC = null, SF = '';
+const ssave = () => K.db.set('ecl_st', S);
+const sidOf = a => 'S' + String(a || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 40);
+const sc = code => S.cls.find(c => c.code === code);
+const myPosts = c => Object.values(c.posts || {}).filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0));
+function sShell(inner) {
+  MODE = 'student';
+  document.body.innerHTML = `<div class="wrap"><div class="top"><div class="lg" style="background:none;box-shadow:none;width:64px;height:64px"><img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain"></div><div><h1>MASSAI E-CLASS</h1><small>🎓 Darasa la mtandaoni — mwanafunzi</small></div><div class="sp"></div><button class="btn o s" onclick="K.theme(document.documentElement.classList.contains('light')?'dark':'light')">🌓</button><button class="btn o s" id="sOut" title="Toka">🚪</button></div><div id="sb">${inner}</div>${K.footer()}</div>`;
+  K.$('#sOut').onclick = () => { history.replaceState(null, '', location.pathname); sessionStorage.removeItem(K.C.id + '_in'); location.reload(); };
+}
+function sHome() {
+  SC = null;
+  sShell(`<div class="card ac"><div class="rw" style="margin-bottom:10px"><h2 style="margin:0;flex:1">📚 Madarasa yangu</h2><button class="btn p" id="jn">＋ JIUNGA NA DARASA</button><button class="btn k" id="fo">📂 FUNGUA FAILI LA DARASA</button></div>
+    ${S.cls.length ? `<div class="cg">${S.cls.map(c => { const ps = myPosts(c), td = ps.filter(p => (p.type === 'asg' || p.type === 'quiz') && !(c.mine || {})[p.id]).length; return `<div class="cc" data-sc="${c.code}"><div class="ch"><b>${K.esc(c.meta.name)}</b><small>${K.esc(c.meta.subj || '')} • ${K.esc(c.meta.teacher || '')}</small></div><div class="rw" style="gap:6px;margin-top:8px"><span class="bg b">🔑 ${c.code}</span><span class="bg">📄 ${ps.length}</span>${td ? `<span class="bg y">📝 ${td} za kufanya</span>` : ''}${c.off ? '<span class="bg">📴 faili</span>' : '<span class="bg g">🌐</span>'}</div><small class="nt">👤 ${K.esc(c.name)}</small></div>`; }).join('')}</div>`
+      : '<div class="empty">Bado hujajiunga na darasa. Bonyeza <b>＋ JIUNGA NA DARASA</b> na uandike code uliyopewa na mwalimu.</div>'}</div>`);
+  K.$('#jn').onclick = () => joinDlg(''); K.$('#fo').onclick = openFile;
+  K.$$('[data-sc]').forEach(x => x.onclick = () => sClass(sc(x.dataset.sc)));
+  sFlush();
+}
+function joinDlg(code, off) {
+  const m = K.modal(`<h3>🎓 Jiunga na darasa</h3>${off ? `<p class="nt">Darasa: <b>${K.esc(off.cls.name)}</b> (${K.esc(off.cls.subj)})</p>` : `<label class="f">Code ya darasa<input id="jC" value="${K.esc(code)}" style="text-transform:uppercase;font-weight:900;letter-spacing:.2em" placeholder="mf. K7P2QX"></label>`}
+    <label class="f">Jina kamili<input id="jN" value="${K.esc(S.me?.name || '')}" placeholder="mf. ASHA JUMA MOHAMEDI"></label><div class="g2"><label class="f">Namba ya usajili / mtihani<input id="jA" value="${K.esc(S.me?.adm || '')}" placeholder="mf. S1234/0045"></label><label class="f">PIN (tarakimu 4 — ikumbuke)<input id="jP" type="password" inputmode="numeric" maxlength="8"></label></div>
+    <p class="er" id="jE"></p><div class="rw"><button class="btn p" id="jG">✔ JIUNGE</button><button class="btn o" data-close>FUNGA</button></div>`);
+  K.$('#jG', m).onclick = async () => {
+    const e = t => K.$('#jE', m).textContent = t, cd = off ? off.cls.code : K.$('#jC', m).value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), nm = K.$('#jN', m).value.trim().toUpperCase(), ad = K.$('#jA', m).value.trim(), pin = K.$('#jP', m).value.trim();
+    if (!off && cd.length < 4) return e('Andika code ya darasa.'); if (nm.length < 3) return e('Andika jina kamili.'); if (sidOf(ad).length < 3) return e('Andika namba ya usajili.'); if (!/^\d{4,8}$/.test(pin)) return e('PIN iwe tarakimu 4 hadi 8.');
+    const sid = sidOf(ad), pinh = await K.sha('ECP|' + cd + '|' + pin); S.me = { name: nm, adm: ad };
+    if (off) { const o = sc(cd) || { code: cd, posts: {}, mine: {} }; Object.assign(o, { id: off.cls.id, meta: off.cls, sid, name: nm, adm: ad, pinh, off: 1 }); off.posts.forEach(p => o.posts[p.id] = p); if (!sc(cd)) S.cls.push(o);
+      if (off.cls.reg && navigator.onLine) { try { const j = await api('/join', { code: cd, sid, name: nm, adm: ad, pinh }, off.cls.srv); if (j.ok) { o.off = 0; o.srv = off.cls.srv; } } catch (x) { } }
+      await ssave(); m.close(); return sClass(o); }
+    K.$('#jG', m).disabled = true; e('⏳ Inaunganisha…');
+    try { const j = await api('/join', { code: cd, sid, name: nm, adm: ad, pinh }); if (!j.ok) { K.$('#jG', m).disabled = false; return e(j.err || 'Imeshindikana.'); }
+      const o = sc(cd) || { code: cd, posts: {}, mine: {}, since: 0 }; Object.assign(o, { id: j.cls, meta: j.meta, sid, name: nm, adm: ad, pinh, off: 0 }); if (!sc(cd)) S.cls.push(o); await ssave(); m.close(); K.toast('🎉 Umejiunga na ' + j.meta.name); history.replaceState(null, '', location.pathname); sClass(o, 1);
+    } catch (x) { K.$('#jG', m).disabled = false; e('📴 Hakuna mtandao au seva haipatikani. Jaribu tena, au muombe mwalimu faili la darasa (.eclass).'); }
+  };
+}
+async function openFile() {
+  const [f] = await K.pick('.eclass,.json'); if (!f) return;
+  try { const o = JSON.parse(await K.readFile(f, 'text')); if (o.app !== 'massai-eclass' || !o.cls) throw new Error('Faili hili si la darasa la MASSAI E-CLASS.');
+    const ex = sc(o.cls.code); if (ex) { o.posts.forEach(p => ex.posts[p.id] = p); Object.keys(ex.posts).forEach(id => { if (!o.posts.some(p => p.id === id) && ex.off) delete ex.posts[id]; }); ex.meta = o.cls; await ssave(); K.toast('✔ Darasa limesasishwa kutoka faili'); return sClass(ex); }
+    joinDlg('', o);
+  } catch (x) { alert('⚠ ' + x.message); }
+}
+async function sSync(c, quiet) {
+  if (c.off || !navigator.onLine) return;
+  const base = c.srv;
+  try { let more = 1, n = 0;
+    while (more) { const j = await api(`/feed?code=${c.code}&since=${c.since || 0}`, null, base); if (!j.ok) throw new Error(j.err); c.meta = Object.assign(c.meta || {}, j.meta); (j.posts || []).forEach(x => { if (x.del) delete c.posts[x.id]; else { c.posts[x.id] = x.post; n++; } c.since = Math.max(c.since || 0, x.up); }); more = (j.posts || []).length >= 300; }
+    const r = await api(`/mine?code=${c.code}&sid=${c.sid}&pinh=${c.pinh}`, null, base); if (r.ok) { c.mine = c.mine || {}; r.rows.forEach(x => { c.mine[x.post] = Object.assign(c.mine[x.post] || {}, { at: x.at, st: x.st, score: x.score, auto: x.auto, mark: x.mark, sent: 1 }); }); }
+    await ssave(); if (!quiet && n) K.toast(`📥 Machapisho mapya ${n}`); return 1;
+  } catch (x) { if (!quiet) K.toast('📴 ' + (x.message || 'Hakuna mtandao — unaona nakala iliyohifadhiwa')); }
+}
+async function sFlush() { if (!S.ob.length || !navigator.onLine) return; const L = S.ob.splice(0); for (const o of L) { try { const c = sc(o.body.code); const j = await api('/sub', o.body, c && c.srv); if (j.ok) { if (c) { c.mine[o.body.post] = Object.assign(c.mine[o.body.post] || {}, { sent: 1, auto: j.auto, st: j.marked }); } } else if (!j.err) throw 0; } catch (x) { S.ob.push(o); } } await ssave(); }
+async function sClass(c, fresh) {
+  SC = c.code; const draw = () => {
+    const ps = myPosts(c).filter(p => !SF || (SF === 'kazi' ? (p.type === 'asg' || p.type === 'quiz') : p.type === SF)), mine = c.mine || {}, rd = c.read || {};
+    const all = myPosts(c), work = all.filter(p => p.type === 'asg' || p.type === 'quiz'), done = work.filter(p => mine[p.id]).length, got = work.reduce((a, p) => a + (mine[p.id]?.score ?? 0), 0), mx = work.filter(p => mine[p.id]?.score != null).reduce((a, p) => a + postMax(p), 0);
+    sShell(`<div class="card ac"><div class="rw"><button class="btn o s" id="bk">◀</button><h2 style="margin:0;flex:1">${K.esc(c.meta.name)}<br><small class="nt">${K.esc(c.meta.subj || '')} • ${K.esc(c.meta.teacher || '')} • ${K.esc(c.meta.school || '')}</small></h2>${c.off ? '<button class="btn k s" id="up">📂 SASISHA KWA FAILI</button>' : '<button class="btn k s" id="sy">🔄</button>'}</div>
+      <div class="kp" style="margin:12px 0 4px"><div><b>${all.length}</b><span>Machapisho</span></div><div><b>${all.filter(p => (p.type === 'note' || p.type === 'video') && rd[p.id]).length}/${all.filter(p => p.type === 'note' || p.type === 'video').length}</b><span>Nimesoma/tazama</span></div><div><b>${done}/${work.length}</b><span>Kazi nilizowasilisha</span></div><div><b>${mx ? Math.round(got / mx * 100) + '%' : '—'}</b><span>Wastani ${mx ? grd(got / mx * 100) : ''}</span></div></div>
+      <div class="tabs" style="margin:8px 0 0">${[['', 'ZOTE'], ['note', '📘 NOTES'], ['video', '🎬 VIDEO'], ['kazi', '📝 KAZI & MAJARIBIO']].map(([k, l]) => `<button class="${SF === k ? 'on' : ''}" data-sf="${k}">${l}</button>`).join('')}</div></div>
+      ${ps.length ? ps.map(p => { const x = mine[p.id], tk = p.type === 'asg' || p.type === 'quiz';
+        const stt = tk ? (x ? (x.st ? `<span class="bg g">✅ ${x.score != null ? x.score + '/' + postMax(p) : 'imesahihishwa'}</span>` : x.sent ? '<span class="bg b">📤 imewasilishwa</span>' : '<span class="bg y">⏳ inasubiri kutumwa</span>') : (p.due && Date.now() > Date.parse(p.due + 'T23:59:59') ? '<span class="bg r">❗ haijafanyika</span>' : '<span class="bg y">📝 ifanye</span>')) : rd[p.id] ? '<span class="bg g">✔</span>' : '<span class="bg b">mpya</span>';
+        return `<div class="card pc t-${p.type}" data-sp="${p.id}" style="cursor:pointer"><div class="rw"><span class="pi">${TYPES[p.type][0]}</span><div style="flex:1;min-width:0"><b>${K.esc(p.title)}</b><br><small class="nt">${TYPES[p.type][1]}${p.topic ? ' • ' + K.esc(p.topic) : ''} • ${fdt(p.at)}</small> ${tk && p.due ? dueTxt(p.due) : ''}</div>${stt}</div></div>`; }).join('')
+        : `<div class="card empty">${c.off ? 'Hakuna machapisho kwenye faili hili.' : 'Bado mwalimu hajachapisha kitu. Bonyeza 🔄 baadaye.'}</div>`}`);
+    K.$('#bk').onclick = sHome; K.$$('[data-sf]').forEach(b => b.onclick = () => { SF = b.dataset.sf; draw(); });
+    if (K.$('#sy')) K.$('#sy').onclick = async () => { await sSync(c); await sFlush(); draw(); };
+    if (K.$('#up')) K.$('#up').onclick = openFile;
+    K.$$('[data-sp]').forEach(x => x.onclick = () => sPost(c, c.posts[x.dataset.sp]));
+  };
+  draw(); if (!c.off) { await sSync(c, !fresh); if (SC === c.code && !document.querySelector('.kM')) draw(); }
+}
+function sPost(c, p) {
+  const x = (c.mine = c.mine || {})[p.id], tk = p.type === 'asg' || p.type === 'quiz', sw = swSubj(c.meta.subj), closed = p.lock && p.due && Date.now() > Date.parse(p.due + 'T23:59:59') + 86400000;
+  const dr = (S.dr = S.dr || {})[c.code + p.id] || {}; let imgs = (x && x.data && x.data.imgs) || dr.imgs || [];
+  const mk = x && x.mark || {}, canSend = tk && !(x && x.st) && !closed;
+  const m = K.modal(`<div class="rw"><h3 style="flex:1;margin:0">${TYPES[p.type][0]} ${K.esc(p.title)}</h3>${p.type === 'note' ? '<button class="btn o s" id="rS">🔊 SOMA</button>' : ''}<button class="btn o s" data-close>✕</button></div>
+    <p class="nt">${TYPES[p.type][1]}${p.topic ? ' • ' + K.esc(p.topic) : ''} • ${fdt(p.at)} ${tk ? '• alama ' + postMax(p) : ''} ${tk && p.due ? dueTxt(p.due) : ''}</p>
+    ${x && x.st ? `<div class="card" style="border-color:#16a34a"><b style="font-size:20px">✅ Alama: ${x.score != null ? x.score + ' / ' + postMax(p) + ' (' + Math.round(x.score / (postMax(p) || 1) * 100) + '% — ' + grd(x.score / (postMax(p) || 1) * 100) + ')' : '—'}</b>${mk.fb ? `<p>💬 <b>Maoni ya mwalimu:</b> ${K.esc(mk.fb)}</p>` : ''}${mk.imgs && mk.imgs.length ? `<div class="ig">${mk.imgs.map(s => `<img src="${s}" data-zm>`).join('')}</div>` : ''}</div>` : x && x.sent ? '<div class="card" style="border-color:#1e90ff">📤 Kazi yako imewasilishwa. Subiri mwalimu asahihishe.</div>' : ''}
+    <div id="pB">${p.type === 'video' ? (p.video ? vEmbed(p.video) : '<p class="er">Video hii iko kwenye faili la darasa (.eclass) — muombe mwalimu.</p>') : ''}${p.body ? `<div class="nb">${clean(p.body)}</div>` : ''}${p.files && p.files.length ? `<div class="rw" style="margin:8px 0">${p.files.map(f => `<a class="btn k s" download="${K.esc(f.n)}" href="${f.d}">📎 ${K.esc(f.n)}</a>`).join('')}</div>` : ''}</div>
+    ${p.type === 'quiz' ? `<div id="qz">${(p.qs || []).map((q, i) => qView(q, i, x && x.data ? x.data.ans?.[i] : (dr.ans || [])[i], canSend ? 'a' : '', x && x.mark ? x.mark.det : null)).join('')}</div>` : ''}
+    ${p.type === 'asg' ? `<label class="f">Jibu lako ${canSend ? '' : '(limewasilishwa)'}<textarea id="aT" rows="6" ${canSend ? '' : 'readonly'} placeholder="Andika jibu hapa… au piga picha ya daftari lako hapo chini">${K.esc(x && x.data ? x.data.txt || '' : dr.txt || '')}</textarea></label>
+      <div class="ig" id="aI"></div>${canSend ? '<div class="rw"><button class="btn k" id="aC">📷 PIGA/WEKA PICHA YA KAZI</button><small class="nt">picha hadi 5</small></div>' : ''}` : ''}
+    <div class="rw" style="margin-top:12px">${tk ? (canSend ? `<button class="btn p" id="sG">📤 ${x ? 'WASILISHA TENA' : 'WASILISHA'}</button>${p.type === 'asg' ? '<button class="btn o" id="sD">💾 HIFADHI RASIMU</button>' : ''}` : closed && !x ? '<span class="er">⛔ Muda wa kuwasilisha umekwisha.</span>' : '') : `<button class="btn g" id="rD">✔ ${p.type === 'video' ? 'NIMETAZAMA' : 'NIMESOMA'}</button>`}${x && !x.sent && x.data ? '<button class="btn k" id="sF">📤 HIFADHI FAILI LA KAZI (.esub)</button>' : ''}</div>`, true);
+  const drawI = () => { const b = K.$('#aI', m); if (!b) return; b.innerHTML = imgs.map((s, i) => `<span style="position:relative;display:inline-block"><img src="${s}" data-zm>${canSend ? `<button class="btn r s" data-ix="${i}" style="position:absolute;top:4px;right:4px">✕</button>` : ''}</span>`).join(''); K.$$('[data-ix]', m).forEach(a => a.onclick = () => { imgs.splice(+a.dataset.ix, 1); drawI(); }); zoom(); };
+  const zoom = () => K.$$('[data-zm]', m).forEach(im => im.onclick = () => { const z = K.modal(`<img src="${im.src}" style="width:100%;border-radius:10px"><div class="rw" style="margin-top:8px"><button class="btn o" data-close>FUNGA</button></div>`, true); });
+  drawI(); zoom();
+  if (K.$('#rS', m)) K.$('#rS', m).onclick = () => speak(K.$('#pB', m).innerText, sw ? 'sw' : 'en');
+  if (K.$('#rD', m)) K.$('#rD', m).onclick = async () => { (c.read = c.read || {})[p.id] = Date.now(); await ssave(); m.close(); sClass(c); };
+  if (K.$('#aC', m)) K.$('#aC', m).onclick = async () => { const fs = await K.pick('image/*', 1); for (const f of fs.slice(0, 5 - imgs.length)) imgs.push(await comp(f, 1280, .62)); drawI(); };
+  const collect = () => p.type === 'quiz' ? { ans: readQA(K.$('#qz', m), p.qs || [], 'a') } : { txt: (K.$('#aT', m) || {}).value?.trim() || '', imgs };
+  if (K.$('#sD', m)) K.$('#sD', m).onclick = async () => { S.dr[c.code + p.id] = collect(); await ssave(); K.toast('💾 Rasimu imehifadhiwa'); };
+  const esub = data => K.download(`${p.title.replace(/[^\w-]+/g, '_')}_${c.name.replace(/[^\w-]+/g, '_')}.esub`, JSON.stringify({ app: 'massai-eclass-sub', v: 1, cls: c.id, code: c.code, post: p.id, sid: c.sid, name: c.name, adm: c.adm, at: Date.now(), data }));
+  if (K.$('#sF', m)) K.$('#sF', m).onclick = () => esub(x.data);
+  if (K.$('#sG', m)) K.$('#sG', m).onclick = async () => {
+    const data = collect();
+    if (p.type === 'quiz') { const blank = data.ans.filter(a => a === '' || a == null).length; if (blank && !confirm(`Hujajibu maswali ${blank}. Wasilisha hivyo hivyo?`)) return; }
+    else if (!data.txt && !data.imgs.length) return K.toast('Andika jibu au weka picha ya kazi');
+    if (!confirm('Wasilisha kazi hii kwa mwalimu?')) return;
+    const rec = c.mine[p.id] = { data, at: Date.now(), sent: 0 }; delete S.dr[c.code + p.id]; await ssave();
+    if (c.off) { esub(data); m.close(); K.toast('📤 Faili la kazi limehifadhiwa — mtumie mwalimu kwa WhatsApp/flash'); return sClass(c); }
+    const body = { code: c.code, sid: c.sid, pinh: c.pinh, post: p.id, data };
+    if (size(body) > 900) { esub(data); m.close(); K.toast('Picha ni nyingi/kubwa — faili la kazi limehifadhiwa, mtumie mwalimu'); return sClass(c); }
+    K.$('#sG', m).disabled = true;
+    try { const j = await api('/sub', body, c.srv); if (!j.ok) { if (j.err && /hujasajiliwa|PIN/i.test(j.err)) throw new Error(j.err); if (j.closed || j.marked) { alert('⚠ ' + j.err); m.close(); return sClass(c); } throw new Error(j.err || 'Imeshindikana'); }
+      Object.assign(rec, { sent: 1, auto: j.auto, st: j.marked, score: j.marked ? j.auto : null, mark: j.marked ? { auto: 1, det: j.det, tot: j.tot } : null }); await ssave(); m.close();
+      if (p.type === 'quiz' && j.auto != null) K.modal(`<h3>🧪 Matokeo ya jaribio</h3><div style="font-size:42px;font-weight:900;text-align:center">${j.auto} / ${postMax(p)}</div><p class="nt" style="text-align:center">${j.marked ? 'Umesahihishwa na mfumo ✔' : 'Maswali ya maelezo yatasahihishwa na mwalimu.'}</p><div class="rw"><button class="btn p b" data-close>SAWA</button></div>`);
+      else K.toast('📤 Kazi imewasilishwa ✔');
+      sClass(c);
+    } catch (x2) { if (/hujasajiliwa|PIN/i.test(x2.message)) { alert('⚠ ' + x2.message); K.$('#sG', m).disabled = false; return; } S.ob.push({ body, at: Date.now() }); await ssave(); m.close(); K.toast('📴 Hakuna mtandao — kazi imehifadhiwa, itatumwa mtandao ukirudi'); sClass(c); }
+  };
+}
+/* ======================= KUANZA ======================= */
+(async () => {
+  const d = (await K.db.get('ecl').catch(() => null)) || {}; D = Object.assign(D, d); D.cfg = Object.assign({ school: 'SHULE YA SEKONDARI MWAMAGEMBE', teacher: '', srv: SRV0 }, d.cfg || {}); D.ob = D.ob || [];
+  S = Object.assign(S, (await K.db.get('ecl_st').catch(() => null)) || {}); S.ob = S.ob || []; S.cls = S.cls || [];
+  addEventListener('online', () => { flushOb(); sFlush(); });
+  const q = new URLSearchParams(location.search).get('jiunga');
+  if (q) { K.theme(); if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { }); const ex = sc(q.toUpperCase()); if (ex) return sClass(ex); sHome(); return joinDlg(q.toUpperCase()); }
+  K.start(mode => { if (mode === 'guest') return sHome(); render(); setInterval(() => { if (MODE === 'admin' && CUR && navigator.onLine && !document.querySelector('.kM')) { const c = cls(CUR); if (c && c.reg) syncClass(c, 1).then(() => { if (!document.querySelector('.kM') && CUR === c.id) render(); }); } }, 90000); });
+})();
+</script>
+
+</body></html>
